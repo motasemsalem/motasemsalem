@@ -146,3 +146,7 @@ Structure posts (`SPOSTS`), same license:
 | `s-columns-inside` | [Pixabay 4839276](https://pixabay.com/photos/buildings-concrete-construction-4839276/) by ds_30 |
 | `s-engineers` | [Pixabay 2762319](https://pixabay.com/photos/building-professional-employee-2762319/) by jarmoluk |
 | `s-engineer-site` | [Pixabay 2578410](https://pixabay.com/photos/construction-worker-safety-2578410/) by bridgesward |
+
+## Editorial posts, December (`src/posts/Editorial.tsx`, `public/post-photos/v-*.jpg`)
+
+Poster frames of [Pexels](https://www.pexels.com/) videos, under the [Pexels License](https://www.pexels.com/license/): `v-board` [6474074](https://www.pexels.com/video/6474074/), `v-building` [36515303](https://www.pexels.com/video/36515303/), `v-ceiling` [6473925](https://www.pexels.com/video/6473925/), `v-closet` [15887130](https://www.pexels.com/video/15887130/), `v-kitchen` [40187587](https://www.pexels.com/video/40187587/), `v-plans` [8688105](https://www.pexels.com/video/8688105/), `v-plug` [5090779](https://www.pexels.com/video/5090779/), `v-rcpour` [39924258](https://www.pexels.com/video/39924258/), `v-samples` [6583394](https://www.pexels.com/video/6583394/), `v-slider` [8045174](https://www.pexels.com/video/8045174/), `v-stirrups` [39924255](https://www.pexels.com/video/39924255/), `v-wires` [5090777](https://www.pexels.com/video/5090777/). Download each with `https://images.pexels.com/videos/<id>/pexels-photo-<id>.jpeg?auto=compress&w=1600`. The `p-*` keys reuse the Pixabay photos in `public/photos/` credited above.
