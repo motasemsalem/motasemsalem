@@ -833,7 +833,10 @@
    "id": "1170767848781861",
    "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18126089143944442",
+   "state": "published"
+  },
   "at": "2026-12-06T14:00:00+02:00"
  },
  {
@@ -842,7 +845,10 @@
    "id": "1170767902115189",
    "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "17876515374640449",
+   "state": "published"
+  },
   "at": "2026-12-06T21:00:00+02:00"
  },
  {
@@ -851,7 +857,10 @@
    "id": "1170767972115182",
    "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "17932493829184620",
+   "state": "published"
+  },
   "at": "2026-12-07T14:00:00+02:00"
  },
  {
@@ -860,7 +869,10 @@
    "id": "1170768025448510",
    "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18107658905538966",
+   "state": "published"
+  },
   "at": "2026-12-07T21:00:00+02:00"
  },
  {
@@ -869,7 +881,10 @@
    "id": "1170768088781837",
    "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18142188944502598",
+   "state": "published"
+  },
   "at": "2026-12-08T14:00:00+02:00"
  },
  {
@@ -878,7 +893,10 @@
    "id": "1170768125448500",
    "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18120279038014733",
+   "state": "published"
+  },
   "at": "2026-12-08T21:00:00+02:00"
  },
  {
@@ -973,49 +991,73 @@
  },
  {
   "id": "ed-props",
-  "facebook": null,
+  "facebook": {
+   "id": "1174135961778383",
+   "state": "scheduled"
+  },
   "instagram": null,
   "at": "2026-12-14T14:00:00+02:00"
  },
  {
   "id": "ed-tilesize",
-  "facebook": null,
+  "facebook": {
+   "id": "1174136005111712",
+   "state": "scheduled"
+  },
   "instagram": null,
   "at": "2026-12-14T21:00:00+02:00"
  },
  {
   "id": "ed-beamhole",
-  "facebook": null,
+  "facebook": {
+   "id": "1174136071778372",
+   "state": "scheduled"
+  },
   "instagram": null,
   "at": "2026-12-15T14:00:00+02:00"
  },
  {
   "id": "ed-doorlevel",
-  "facebook": null,
+  "facebook": {
+   "id": "1174136115111701",
+   "state": "scheduled"
+  },
   "instagram": null,
   "at": "2026-12-15T21:00:00+02:00"
  },
  {
   "id": "ed-readymix",
-  "facebook": null,
+  "facebook": {
+   "id": "1174136158445030",
+   "state": "scheduled"
+  },
   "instagram": null,
   "at": "2026-12-16T14:00:00+02:00"
  },
  {
   "id": "ed-lighttemp",
-  "facebook": null,
+  "facebook": {
+   "id": "1174136201778359",
+   "state": "scheduled"
+  },
   "instagram": null,
   "at": "2026-12-16T21:00:00+02:00"
  },
  {
   "id": "ed-elevator",
-  "facebook": null,
+  "facebook": {
+   "id": "1174136255111687",
+   "state": "scheduled"
+  },
   "instagram": null,
   "at": "2026-12-17T14:00:00+02:00"
  },
  {
   "id": "ed-drainsmell",
-  "facebook": null,
+  "facebook": {
+   "id": "1174136318445014",
+   "state": "scheduled"
+  },
   "instagram": null,
   "at": "2026-12-17T21:00:00+02:00"
  }
