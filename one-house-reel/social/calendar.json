@@ -831,7 +831,7 @@
   "id": "ed-soiltest",
   "facebook": {
    "id": "1170767848781861",
-   "state": "scheduled"
+   "state": "published"
   },
   "instagram": null,
   "at": "2026-12-06T14:00:00+02:00"
@@ -840,7 +840,7 @@
   "id": "ed-panel",
   "facebook": {
    "id": "1170767902115189",
-   "state": "scheduled"
+   "state": "published"
   },
   "instagram": null,
   "at": "2026-12-06T21:00:00+02:00"
@@ -849,7 +849,7 @@
   "id": "ed-water",
   "facebook": {
    "id": "1170767972115182",
-   "state": "scheduled"
+   "state": "published"
   },
   "instagram": null,
   "at": "2026-12-07T14:00:00+02:00"
@@ -858,7 +858,7 @@
   "id": "ed-board",
   "facebook": {
    "id": "1170768025448510",
-   "state": "scheduled"
+   "state": "published"
   },
   "instagram": null,
   "at": "2026-12-07T21:00:00+02:00"
@@ -867,7 +867,7 @@
   "id": "ed-permit",
   "facebook": {
    "id": "1170768088781837",
-   "state": "scheduled"
+   "state": "published"
   },
   "instagram": null,
   "at": "2026-12-08T14:00:00+02:00"
@@ -876,7 +876,7 @@
   "id": "ed-sockets",
   "facebook": {
    "id": "1170768125448500",
-   "state": "scheduled"
+   "state": "published"
   },
   "instagram": null,
   "at": "2026-12-08T21:00:00+02:00"
@@ -970,5 +970,53 @@
   },
   "instagram": null,
   "at": "2026-12-13T21:00:00+02:00"
+ },
+ {
+  "id": "ed-props",
+  "facebook": null,
+  "instagram": null,
+  "at": "2026-12-14T14:00:00+02:00"
+ },
+ {
+  "id": "ed-tilesize",
+  "facebook": null,
+  "instagram": null,
+  "at": "2026-12-14T21:00:00+02:00"
+ },
+ {
+  "id": "ed-beamhole",
+  "facebook": null,
+  "instagram": null,
+  "at": "2026-12-15T14:00:00+02:00"
+ },
+ {
+  "id": "ed-doorlevel",
+  "facebook": null,
+  "instagram": null,
+  "at": "2026-12-15T21:00:00+02:00"
+ },
+ {
+  "id": "ed-readymix",
+  "facebook": null,
+  "instagram": null,
+  "at": "2026-12-16T14:00:00+02:00"
+ },
+ {
+  "id": "ed-lighttemp",
+  "facebook": null,
+  "instagram": null,
+  "at": "2026-12-16T21:00:00+02:00"
+ },
+ {
+  "id": "ed-elevator",
+  "facebook": null,
+  "instagram": null,
+  "at": "2026-12-17T14:00:00+02:00"
+ },
+ {
+  "id": "ed-drainsmell",
+  "facebook": null,
+  "instagram": null,
+  "at": "2026-12-17T21:00:00+02:00"
  }
 ]

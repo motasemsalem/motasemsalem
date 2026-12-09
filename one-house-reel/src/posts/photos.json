@@ -238,5 +238,50 @@
   "file": "photos/site-columns.jpg",
   "w": 1280,
   "h": 853
+ },
+ "v-beam": {
+  "file": "post-photos/v-beam.jpg",
+  "w": 2889,
+  "h": 1625
+ },
+ "v-props": {
+  "file": "post-photos/v-props.jpg",
+  "w": 1300,
+  "h": 2311
+ },
+ "v-siteaerial": {
+  "file": "post-photos/v-siteaerial.jpg",
+  "w": 1600,
+  "h": 2844
+ },
+ "v-door": {
+  "file": "post-photos/v-door.jpg",
+  "w": 1600,
+  "h": 3737
+ },
+ "v-lights": {
+  "file": "post-photos/v-lights.jpg",
+  "w": 1600,
+  "h": 2844
+ },
+ "v-pump": {
+  "file": "post-photos/v-pump.jpg",
+  "w": 1600,
+  "h": 2844
+ },
+ "v-floor": {
+  "file": "post-photos/v-floor.jpg",
+  "w": 1600,
+  "h": 2844
+ },
+ "v-marblefloor": {
+  "file": "post-photos/v-marblefloor.jpg",
+  "w": 1600,
+  "h": 2844
+ },
+ "v-skim": {
+  "file": "post-photos/v-skim.jpg",
+  "w": 1600,
+  "h": 2844
  }
 }
