@@ -1,6 +1,7 @@
 import { Composition, Folder, Still } from "remotion";
 import { SAMPLES, StudioPost } from "./posts/Studio";
 import { EditorialPost, EPOST_H, EPOST_W, EPOSTS, ESAMPLES } from "./posts/Editorial";
+import { TPOST_H, TPOST_W, TrendyPost, TSAMPLES } from "./posts/Trendy";
 import { Avatar, Cover, COVER_H, COVER_W, Highlight, HIGHLIGHTS } from "./brand/Identity";
 import { PAGE_H, PAGE_W, PROFILE_PAGES, ProfilePage } from "./brand/Profile";
 import { FinishingReel } from "./finishing/FinishingReel";
@@ -91,6 +92,11 @@ export const RemotionRoot: React.FC = () => {
       <Folder name="EditorialPosts">
         {Object.entries(ESAMPLES).map(([id, post]) => (
           <Still key={id} id={`editorial-${id}`} component={EditorialPost} defaultProps={{ post }} width={EPOST_W} height={EPOST_H} />
+        ))}
+      </Folder>
+      <Folder name="TrendyPosts">
+        {Object.entries(TSAMPLES).map(([id, post]) => (
+          <Still key={id} id={`trendy-${id}`} component={TrendyPost} defaultProps={{ post }} width={TPOST_W} height={TPOST_H} />
         ))}
       </Folder>
       <Folder name="EditorialFeed">
