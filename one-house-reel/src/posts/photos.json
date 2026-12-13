@@ -283,5 +283,15 @@
   "file": "post-photos/v-skim.jpg",
   "w": 1600,
   "h": 2844
+ },
+ "p-crack": {
+  "file": "photos/crack.jpg",
+  "w": 1280,
+  "h": 720
+ },
+ "p-skeleton": {
+  "file": "photos/skeleton.jpg",
+  "w": 1280,
+  "h": 720
  }
 }
