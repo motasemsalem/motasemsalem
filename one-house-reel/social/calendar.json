@@ -999,54 +999,72 @@
   "id": "ed-stairs",
   "facebook": {
    "id": "1170768628781783",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18115239566245796",
+   "state": "published"
+  },
   "at": "2026-12-13T14:00:00+02:00"
  },
  {
   "id": "ed-wardrobe",
   "facebook": {
    "id": "1170768692115110",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "17963961933264666",
+   "state": "published"
+  },
   "at": "2026-12-13T21:00:00+02:00"
  },
  {
   "id": "ed-props",
   "facebook": {
    "id": "1174135961778383",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18142163536729143",
+   "state": "published"
+  },
   "at": "2026-12-14T14:00:00+02:00"
  },
  {
   "id": "ed-tilesize",
   "facebook": {
    "id": "1174136005111712",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18128025791297013",
+   "state": "published"
+  },
   "at": "2026-12-14T21:00:00+02:00"
  },
  {
   "id": "ed-beamhole",
   "facebook": {
    "id": "1174136071778372",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18112443692364209",
+   "state": "published"
+  },
   "at": "2026-12-15T14:00:00+02:00"
  },
  {
   "id": "ed-doorlevel",
   "facebook": {
    "id": "1174136115111701",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18481942765138518",
+   "state": "published"
+  },
   "at": "2026-12-15T21:00:00+02:00"
  },
  {
@@ -1156,5 +1174,59 @@
   },
   "instagram": null,
   "at": "2026-12-21T21:00:00+02:00"
+ },
+ {
+  "id": "ed-lastcourse",
+  "facebook": {
+   "id": "1181996650992314",
+   "state": "scheduled"
+  },
+  "instagram": null,
+  "at": "2026-12-22T14:00:00+02:00"
+ },
+ {
+  "id": "ed-sidelight",
+  "facebook": {
+   "id": "1181996697658976",
+   "state": "scheduled"
+  },
+  "instagram": null,
+  "at": "2026-12-22T21:00:00+02:00"
+ },
+ {
+  "id": "ed-weldrebar",
+  "facebook": {
+   "id": "1181996740992305",
+   "state": "scheduled"
+  },
+  "instagram": null,
+  "at": "2026-12-23T14:00:00+02:00"
+ },
+ {
+  "id": "ed-backsplash",
+  "facebook": {
+   "id": "1181996780992301",
+   "state": "scheduled"
+  },
+  "instagram": null,
+  "at": "2026-12-23T21:00:00+02:00"
+ },
+ {
+  "id": "ed-starterbars",
+  "facebook": {
+   "id": "1181996827658963",
+   "state": "scheduled"
+  },
+  "instagram": null,
+  "at": "2026-12-24T14:00:00+02:00"
+ },
+ {
+  "id": "ed-datalines",
+  "facebook": {
+   "id": "1181996867658959",
+   "state": "scheduled"
+  },
+  "instagram": null,
+  "at": "2026-12-24T21:00:00+02:00"
  }
 ]

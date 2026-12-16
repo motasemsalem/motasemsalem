@@ -293,5 +293,10 @@
   "file": "photos/skeleton.jpg",
   "w": 1280,
   "h": 720
+ },
+ "p-building": {
+  "file": "photos/building.jpg",
+  "w": 1280,
+  "h": 953
  }
 }
