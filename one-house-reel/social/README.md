@@ -49,8 +49,15 @@ The page should read like a big, confident brand. Never like a hard sell.
   - Structure (المسلّح والصبّات: foundations, columns, slabs, concrete), on real site photos (`SPOSTS`, `renders/structure-posts/`).
   - Finishing and renovation, on photos (`renders/finishing-posts/`).
   - Both close on «احجز معاينتك المجانية».
-- Bathroom units are paused by the owner: no unit posts until they say so (`UPOSTS` stays in the code).
-- **New posts use the "engineer's eye" looks in `src/posts/Editorial.tsx` (spec, measure, report, bignum, cutout) and follow `social/BRAND.md`.** Older posts keep their look.
+- Product offers (bathroom sets and units) are back on: the owner's own offer images may carry their prices and «ضمان مدى الحياة» as he made them, but the caption never mentions a price or a warranty.
+- **Weekly mix (from 25 Dec 2026; the owner asked for variety and fewer single images).** Each week of 14 posts holds:
+  - 3 carousels (`CPOSTS` in `src/posts/Carousel.tsx`, stills `car-<id>-<n>` → `renders/carousels/<id>-<n>.png`): a process in 4–6 steps, cover + steps + end slide. A step either shows a layers cross-section (`layers`) or its own photo.
+  - 4 trendy posts (`TPOSTS` in `src/posts/Trendy.tsx`, stills `tr-<id>` → `renders/trendy-posts/<id>.png`), one of each look: chat (a funny site chat), tweet (a phrase everyone has heard), pov, myth. Light and close to people, but the fact line is always correct.
+  - 4 editorial engineer posts (`EPOSTS`, below).
+  - 2 product-offer posts, from the owner's offer images in `social/offers/` when he sends new ones; otherwise an extra editorial or trendy post.
+  - At least 1 reel when the owner sends recordings.
+  - Never two posts of the same kind in a row. New entries go in `MIX` at the end of `social/posts.py`; a carousel uses `"files": [...]` (a Facebook album and an Instagram carousel), everything else `"file"`.
+- **Editorial posts use the "engineer's eye" looks in `src/posts/Editorial.tsx` (spec, measure, report, bignum, cutout) and follow `social/BRAND.md`.** Older posts keep their look.
 - Images keep the shared frame from `src/posts/Finishing.tsx`: full-bleed photo, logo, gold rule, footer. Most posts now use one of the looks in `src/posts/Studio.tsx` (diagonal, circle, type, facts, panel, card, frame), chosen per post in `LOOKS` in `src/posts/Finishing.tsx`. Give every new post a look there, and never the same look as the post right before it.
 - Canva (connected) is for layout ideas only: look at its designs for structure and graphic touches, then build the post here. Never post a Canva-generated image, and never use its AI pictures: every photo is a real one (Pexels / Pixabay or the owner's own).
 - Every post is designed as a post. Never use a frame or a drawing from one of the videos: on its own it explains nothing.
@@ -113,8 +120,8 @@ Scheduled tasks clone this repository on branch `claude/company-motion-graphics-
 **Weekly run (Sunday morning):**
 1. Run `python3 social/publish.py report` and write the week's numbers into a short report for the owner. Include what worked best and what you will do differently.
 2. Keep at least two weeks of posts queued:
-   - Write new posts into `posts.py`, alternating structure and finishing.
-   - Build the images as new entries in `src/posts/Finishing.tsx` (`SPOSTS` for structure, `FPOSTS` for finishing), and render them with `npx remotion still`.
+   - Write new posts into `MIX` in `posts.py` following the weekly mix above, alternating structure and finishing.
+   - Build the images in `Carousel.tsx`, `Trendy.tsx` or `Editorial.tsx`, and render them with `npx remotion still`. Make a contact sheet of each carousel and check every slide.
    - Photos: the posts' own photos come from Pixabay (`scripts/prepare-post-photos.py`, needs `PIXABAY_KEY`). Without that key, use Pexels: find photos with a web fetch of `https://www.pexels.com/search/<query>/?orientation=portrait`, then download `https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg` into `public/post-photos/` and add it to `src/posts/photos.json`. Credit new photos in `CREDITS.md`. New stock photos are fine (Pexels or Pixabay), but never commit an API key.
    - Look at each render before queuing it.
 3. Run `plan` and `run`, then commit and push.

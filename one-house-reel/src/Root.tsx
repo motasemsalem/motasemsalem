@@ -1,7 +1,7 @@
 import { Composition, Folder, Still } from "remotion";
 import { SAMPLES, StudioPost } from "./posts/Studio";
 import { EditorialPost, EPOST_H, EPOST_W, EPOSTS, ESAMPLES } from "./posts/Editorial";
-import { TPOST_H, TPOST_W, TrendyPost, TSAMPLES } from "./posts/Trendy";
+import { TPOST_H, TPOST_W, TrendyPost, TSAMPLES, TPOSTS } from "./posts/Trendy";
 import { CarouselSlide, CPOSTS, CSLIDE_H, CSLIDE_W, slideCount } from "./posts/Carousel";
 import { Avatar, Cover, COVER_H, COVER_W, Highlight, HIGHLIGHTS } from "./brand/Identity";
 import { PAGE_H, PAGE_W, PROFILE_PAGES, ProfilePage } from "./brand/Profile";
@@ -98,6 +98,11 @@ export const RemotionRoot: React.FC = () => {
       <Folder name="TrendyPosts">
         {Object.entries(TSAMPLES).map(([id, post]) => (
           <Still key={id} id={`trendy-${id}`} component={TrendyPost} defaultProps={{ post }} width={TPOST_W} height={TPOST_H} />
+        ))}
+      </Folder>
+      <Folder name="TrendyFeed">
+        {Object.entries(TPOSTS).map(([id, post]) => (
+          <Still key={id} id={`tr-${id}`} component={TrendyPost} defaultProps={{ post }} width={TPOST_W} height={TPOST_H} />
         ))}
       </Folder>
       <Folder name="Carousels">

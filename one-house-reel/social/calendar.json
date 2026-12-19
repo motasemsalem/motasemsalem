@@ -1071,63 +1071,84 @@
   "id": "ed-readymix",
   "facebook": {
    "id": "1174136158445030",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18124382938960642",
+   "state": "published"
+  },
   "at": "2026-12-16T14:00:00+02:00"
  },
  {
   "id": "ed-lighttemp",
   "facebook": {
    "id": "1174136201778359",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18350085085260767",
+   "state": "published"
+  },
   "at": "2026-12-16T21:00:00+02:00"
  },
  {
   "id": "ed-elevator",
   "facebook": {
    "id": "1174136255111687",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18123650633003946",
+   "state": "published"
+  },
   "at": "2026-12-17T14:00:00+02:00"
  },
  {
   "id": "ed-drainsmell",
   "facebook": {
    "id": "1174136318445014",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18139618861593942",
+   "state": "published"
+  },
   "at": "2026-12-17T21:00:00+02:00"
  },
  {
   "id": "ed-hotpour",
   "facebook": {
    "id": "1178458308012815",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18119791931023253",
+   "state": "published"
+  },
   "at": "2026-12-18T14:00:00+02:00"
  },
  {
   "id": "ed-bathsweat",
   "facebook": {
    "id": "1178458361346143",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18206914648383353",
+   "state": "published"
+  },
   "at": "2026-12-18T21:00:00+02:00"
  },
  {
   "id": "ed-backfill",
   "facebook": {
    "id": "1178458414679471",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18025391438950503",
+   "state": "published"
+  },
   "at": "2026-12-19T14:00:00+02:00"
  },
  {
@@ -1228,5 +1249,77 @@
   },
   "instagram": null,
   "at": "2026-12-24T21:00:00+02:00"
+ },
+ {
+  "id": "car-bathlayers",
+  "facebook": {
+   "id": "111210318028466_1185301713995141",
+   "state": "scheduled"
+  },
+  "instagram": null,
+  "at": "2026-12-25T14:00:00+02:00"
+ },
+ {
+  "id": "tr-chat-column",
+  "facebook": {
+   "id": "1185301753995137",
+   "state": "scheduled"
+  },
+  "instagram": null,
+  "at": "2026-12-25T21:00:00+02:00"
+ },
+ {
+  "id": "ed-smallbath",
+  "facebook": {
+   "id": "1185301837328462",
+   "state": "scheduled"
+  },
+  "instagram": null,
+  "at": "2026-12-26T14:00:00+02:00"
+ },
+ {
+  "id": "car-slabsteps",
+  "facebook": {
+   "id": "111210318028466_1185302153995097",
+   "state": "scheduled"
+  },
+  "instagram": null,
+  "at": "2026-12-26T21:00:00+02:00"
+ },
+ {
+  "id": "tr-tweet-sofa",
+  "facebook": {
+   "id": "1185302200661759",
+   "state": "scheduled"
+  },
+  "instagram": null,
+  "at": "2026-12-27T14:00:00+02:00"
+ },
+ {
+  "id": "tr-pov-balcony",
+  "facebook": {
+   "id": "1185302247328421",
+   "state": "scheduled"
+  },
+  "instagram": null,
+  "at": "2026-12-27T21:00:00+02:00"
+ },
+ {
+  "id": "tr-myth-gypsum",
+  "facebook": {
+   "id": "1185302330661746",
+   "state": "scheduled"
+  },
+  "instagram": null,
+  "at": "2026-12-28T14:00:00+02:00"
+ },
+ {
+  "id": "ed-extwall",
+  "facebook": {
+   "id": "1185302420661737",
+   "state": "scheduled"
+  },
+  "instagram": null,
+  "at": "2026-12-28T21:00:00+02:00"
  }
 ]
