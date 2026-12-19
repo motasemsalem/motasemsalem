@@ -2,6 +2,7 @@ import { Composition, Folder, Still } from "remotion";
 import { SAMPLES, StudioPost } from "./posts/Studio";
 import { EditorialPost, EPOST_H, EPOST_W, EPOSTS, ESAMPLES } from "./posts/Editorial";
 import { TPOST_H, TPOST_W, TrendyPost, TSAMPLES } from "./posts/Trendy";
+import { CarouselSlide, CPOSTS, CSLIDE_H, CSLIDE_W, slideCount } from "./posts/Carousel";
 import { Avatar, Cover, COVER_H, COVER_W, Highlight, HIGHLIGHTS } from "./brand/Identity";
 import { PAGE_H, PAGE_W, PROFILE_PAGES, ProfilePage } from "./brand/Profile";
 import { FinishingReel } from "./finishing/FinishingReel";
@@ -98,6 +99,13 @@ export const RemotionRoot: React.FC = () => {
         {Object.entries(TSAMPLES).map(([id, post]) => (
           <Still key={id} id={`trendy-${id}`} component={TrendyPost} defaultProps={{ post }} width={TPOST_W} height={TPOST_H} />
         ))}
+      </Folder>
+      <Folder name="Carousels">
+        {Object.entries(CPOSTS).flatMap(([id, post]) =>
+          Array.from({ length: slideCount(post) }, (_, n) => (
+            <Still key={`${id}-${n}`} id={`car-${id}-${n}`} component={CarouselSlide} defaultProps={{ post, slide: n }} width={CSLIDE_W} height={CSLIDE_H} />
+          )),
+        )}
       </Folder>
       <Folder name="EditorialFeed">
         {Object.entries(EPOSTS).map(([id, post]) => (

@@ -101,6 +101,19 @@ def fb_photo(post, at=None):
     return r.get("post_id") or r["id"]
 
 
+def fb_album(post, at=None):
+    """A multi-photo post (a carousel on Instagram): upload every slide unpublished, then one feed post that carries them."""
+    t = page_token()
+    ids = [graph("POST", f"{PAGE_ID}/photos", t, files={"source": f}, published="false", temporary="true" if at else "false")["id"] for f in post["files"]]
+    extra = {"published": "false", "scheduled_publish_time": int(at.timestamp())} if at else {}
+    media = json.dumps([{"media_fbid": i} for i in ids])
+    return graph("POST", f"{PAGE_ID}/feed", t, message=post["caption"], attached_media=media, **extra)["id"]
+
+
+def fb_post(post, at=None):
+    return (fb_reel if post.get("video") else fb_album if post.get("files") else fb_photo)(post, at)
+
+
 def fb_reel(post, at=None):
     t = page_token()
     vid = graph("POST", f"{PAGE_ID}/video_reels", t, upload_phase="start")["video_id"]
@@ -137,6 +150,27 @@ def ig_photo(post):
         return graph("POST", f"{IG_ID}/media_publish", t, creation_id=c)["id"]
     finally:
         graph("DELETE", tmp, t)
+
+
+def ig_carousel(post):
+    """Instagram carousel: same trick as ig_photo for every slide, then a CAROUSEL container."""
+    t = ig_token()
+    tmps = []
+    try:
+        kids = []
+        for f in post["files"][:10]:
+            tmp = graph("POST", f"{PAGE_ID}/photos", t, files={"source": f}, published="false")["id"]
+            tmps.append(tmp)
+            url = graph("GET", tmp, t, fields="images")["images"][0]["source"]
+            kids.append(graph("POST", f"{IG_ID}/media", t, image_url=url, is_carousel_item="true")["id"])
+        for k in kids:
+            ig_wait(k)
+        c = graph("POST", f"{IG_ID}/media", t, media_type="CAROUSEL", children=",".join(kids), caption=post["caption"])["id"]
+        ig_wait(c)
+        return graph("POST", f"{IG_ID}/media_publish", t, creation_id=c)["id"]
+    finally:
+        for tmp in tmps:
+            graph("DELETE", tmp, t)
 
 
 def ig_file(path):
@@ -282,10 +316,10 @@ def publish(item, now):
         print("instagram already has", item["id"], flush=True)
     if not item["facebook"]:
         if at <= now + timedelta(minutes=15):
-            pid = (fb_reel if post.get("video") else fb_photo)(post)
+            pid = fb_post(post)
             item["facebook"] = {"id": pid, "state": "published"}
         elif at <= now + FB_AHEAD:
-            pid = (fb_reel if post.get("video") else fb_photo)(post, at)
+            pid = fb_post(post, at)
             item["facebook"] = {"id": pid, "state": "scheduled"}
         if item["facebook"]:
             print("facebook", item["facebook"]["state"], item["id"], flush=True)
@@ -299,6 +333,8 @@ def publish(item, now):
     if (not ig or ig.get("state") == "processing") and at <= now + timedelta(minutes=15):
         if post.get("video"):
             mid = ig_reel(post, ig.get("container") if ig else None)
+        elif post.get("files"):
+            mid = ig_carousel(post)
         else:
             mid = ig_photo(post)
         if isinstance(mid, tuple):
