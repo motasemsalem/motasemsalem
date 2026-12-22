@@ -86,3 +86,9 @@ The older looks (`src/posts/Studio.tsx`, `Finishing.tsx`) stay in the code for t
 - Cuts every 1.5–3 s, captions burned in (most people watch muted).
 - End card: logo, «احجز معاينتك المجانية», tagline. 2–3 seconds.
 - Ad cuts: 20–30 s, vertical 1080×1920, safe zone 250 px top and bottom.
+
+## Beeto («بيتو»), the mascot
+
+A site engineer whose head is the logo's house: white walls, the red gable roof, the navy trim and the four red panes. Navy uniform with the white and red bands, brass ONE HOUSE plate on the chest (the same plate that goes on the bathroom units), white gloves, red shoes. Friendly, quick and sure of himself; he explains, he never shouts.
+
+Built in 3D in code (`scripts/mascot/beeto.py`, Blender via `pip install bpy`; props and water in `props.py`). Always use this model: never redraw him, recolour him or make him with an image generator.
