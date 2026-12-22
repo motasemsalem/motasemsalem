@@ -2,23 +2,25 @@ import { Audio } from "@remotion/media";
 import { AbsoluteFill, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { backOut, clamp, easeInOut, pop } from "../cues";
 import { bodyFont, BRAND, headingFont } from "../theme";
+import V from "./voice.json";
 
 // "خط واحد": one red line draws a house, the house gets built and finished, and the line ends as the logo.
-// Everything is drawn in code. When the owner's voice arrives, only the frames in T need to move.
+// Everything is drawn in code. Every scene is timed to a phrase of the owner's voice (voice.json, from scripts/motion-voice.py).
 export const T = {
   line: 0,
-  flip: 100,
-  footings: 195,
-  columns: 265,
-  slabs: 335,
-  bricks: 395,
-  electric: 440,
-  plumbing: 505,
-  tiles: 570,
-  paint: 635,
-  facade: 700,
-  steps: 790,
-  logo: 955,
+  flip: V.diff[0] - 2,
+  footings: V.below[0] + 16,
+  columns: V.columns[0] - 4,
+  slabs: V.slabs[0] - 4,
+  review: V.review[0],
+  bricks: V.then[0] - 8,
+  electric: V.electric[0] - 7,
+  plumbing: V.plumbing[0] - 6,
+  tiles: V.tiles[0] - 6,
+  paint: V.paint[0] - 6,
+  facade: V.first[0] - 2,
+  steps: V.team[0] - 8,
+  logo: V.brand[0] - 14,
   end: 1110,
 };
 export const MOTION_FRAMES = T.end;
@@ -201,11 +203,11 @@ const Structure: React.FC = () => {
       {/* columns: steel first, then the pour climbs over it */}
       {[
         { y: GROUND, h: GROUND - MID, at: T.columns },
-        { y: MID, h: MID - TOP, at: T.slabs + 24 },
+        { y: MID, h: MID - TOP, at: T.slabs + 16 },
       ].map((fl, k) =>
         COLS.map((x, i) => {
-          const s = pop(f, fl.at + i * 4, 14);
-          const c = pop(f, fl.at + 14 + i * 5, 20, easeInOut);
+          const s = pop(f, fl.at + i * 3, 10);
+          const c = pop(f, fl.at + 9 + i * 3, 17, easeInOut);
           return (
             <g key={`${k}-${i}`}>
               {s > 0 && c < 1 ? (
@@ -224,7 +226,7 @@ const Structure: React.FC = () => {
       )}
       {[
         { y: MID, at: T.slabs },
-        { y: TOP, at: T.slabs + 44 },
+        { y: TOP, at: T.slabs + 38 },
       ].map((s, i) => {
         const p = pop(f, s.at, 24, easeInOut);
         return p > 0 ? (
@@ -238,7 +240,31 @@ const Structure: React.FC = () => {
   );
 };
 
+// The engineer signs off the footings, the columns and the slab, in that order.
+const Review: React.FC = () => {
+  const f = useCurrentFrame();
+  const out = pop(f, T.bricks, 10, easeInOut);
+  const y = interpolate(f, [T.review, T.review + 40], [1500, TOP - 20], { ...clamp, easing: easeInOut });
+  return (
+    <g opacity={1 - out}>
+      <rect x={L - 60} y={y} width={R - L + 120} height={90} fill="url(#scan)" />
+      <path d={`M${L - 60} ${y} H${R + 60}`} stroke={BRAND.blueprint} strokeWidth={6} />
+      {[1465, 1205, 841].map((cy, i) => {
+        const at = T.review + 6 + i * 14;
+        return (
+          <g key={cy} transform={`translate(540 ${cy}) scale(${pop(f, at, 12, backOut)})`}>
+            <circle r={50} fill={BRAND.red} stroke="white" strokeWidth={6} />
+            <g transform="translate(-27 -27)"><Draw d="M10 28 L23 41 L45 14" p={pop(f, at + 4, 10)} color="white" w={9} /></g>
+          </g>
+        );
+      })}
+      <defs><linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={BRAND.blueprint} stopOpacity="0.45" /><stop offset="1" stopColor={BRAND.blueprint} stopOpacity="0" /></linearGradient></defs>
+    </g>
+  );
+};
+
 // Four rooms, 2 x 2, behind the columns.
+const ROOM_SPEED = 1.45;
 const ROOM = { w: 320, h: 228 };
 const ROOMS = {
   electric: { x: 220, y: TOP + SLAB },
@@ -268,11 +294,11 @@ const Bricks: React.FC<{ id: RoomId; delay: number }> = ({ id, delay }) => {
 };
 
 const Electric: React.FC = () => {
-  const f = useCurrentFrame();
   const { x, y } = ROOMS.electric;
   const a = T.electric;
+  const f = a + (useCurrentFrame() - a) * ROOM_SPEED;
   const plaster = pop(f, a + 30, 16, easeInOut);
-  const on = pop(f, a + 46, 5);
+  const on = pop(f, a + 42, 5);
   const bulb = y + 62;
   return (
     <g>
@@ -305,9 +331,9 @@ const Electric: React.FC = () => {
 };
 
 const Plumbing: React.FC = () => {
-  const f = useCurrentFrame();
   const { x, y } = ROOMS.plumbing;
   const a = T.plumbing;
+  const f = a + (useCurrentFrame() - a) * ROOM_SPEED;
   const wall = pop(f, a + 32, 16, easeInOut);
   const drop = (f - a) % 16;
   return (
@@ -340,9 +366,9 @@ const Plumbing: React.FC = () => {
 };
 
 const Tiles: React.FC = () => {
-  const f = useCurrentFrame();
   const { x, y } = ROOMS.tiles;
   const a = T.tiles;
+  const f = a + (useCurrentFrame() - a) * ROOM_SPEED;
   return (
     <g clipPath="url(#clip-tiles)">
       <rect x={x} y={y} width={ROOM.w} height={ROOM.h} fill={PLASTER} opacity={pop(f, a, 10)} />
@@ -371,9 +397,9 @@ const Tiles: React.FC = () => {
 };
 
 const Paint: React.FC = () => {
-  const f = useCurrentFrame();
   const { x, y } = ROOMS.paint;
   const a = T.paint;
+  const f = a + (useCurrentFrame() - a) * ROOM_SPEED;
   // The roller goes down, across, up: four passes.
   const pass = interpolate(f, [a + 6, a + 42], [0, 4], { ...clamp });
   const n = Math.min(3, Math.floor(pass));
@@ -516,13 +542,13 @@ const Tag: React.FC<{ from: number; to: number; text: string }> = ({ from, to, t
   if (f < from || f > to) return null;
   const p = pop(f, from, 12, backOut);
   const out = pop(f, to - 7, 7, easeInOut);
-  const tick = pop(f, from + 24, 10, backOut);
+  const tick = pop(f, from + 14, 9, backOut);
   return (
     <div dir="rtl" style={{ position: "absolute", top: 292, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: 1 - out, transform: `translateY(${-30 * out}px)` }}>
       <div style={{ display: "flex", alignItems: "center", gap: 30, transform: `scale(${mix(0.7, 1, p)})`, opacity: Math.min(1, p) }}>
         <div style={{ fontFamily: headingFont, fontWeight: 800, fontSize: 138, lineHeight: 1.3, color: "white", textShadow: "0 6px 30px rgba(2,13,28,0.6)" }}>{text}</div>
         <div style={{ width: 92, height: 92, borderRadius: 46, background: BRAND.red, transform: `scale(${tick})`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <svg width={54} height={54} viewBox="0 0 54 54"><Draw d="M10 28 L23 41 L45 14" p={pop(f, from + 27, 9)} color="white" w={9} /></svg>
+          <svg width={54} height={54} viewBox="0 0 54 54"><Draw d="M10 28 L23 41 L45 14" p={pop(f, from + 17, 8)} color="white" w={9} /></svg>
         </div>
       </div>
     </div>
@@ -541,7 +567,7 @@ const HouseScene: React.FC = () => {
           <Grid bg={BRAND.paper} color="rgba(6,36,72,0.07)" />
           <World><LineArt dark={false} /></World>
           <SheetHeader dark={false} index={0} />
-          <Headline lines={["كل بيت", "بيبدأ بخط"]} accent="بخط" from={14} to={T.flip + 26} color={BRAND.navy} size={128} />
+          <Headline lines={["كل بيت", "بيبدأ بخط"]} accent="بخط" from={V.line[0]} gap={13} to={T.flip + 26} color={BRAND.navy} size={128} />
           <AbsoluteFill style={{ background: BRAND.red, clipPath: `circle(${r * 1.06 + (flip > 0 ? 26 : 0)}px at 540px 1080px)` }} />
         </>
       ) : null}
@@ -552,6 +578,7 @@ const HouseScene: React.FC = () => {
         <World>
           {f < T.electric ? <g opacity={1 - pop(f, T.bricks, 24)}><LineArt dark /></g> : null}
           {f >= T.footings ? <Structure /> : null}
+          {f >= T.review && f < T.electric ? <Review /> : null}
           {f >= T.bricks ? (["plumbing", "tiles", "electric", "paint"] as RoomId[]).map((id, i) => <Bricks key={id} id={id} delay={i * 4} />) : null}
           {f >= T.electric ? <Electric /> : null}
           {f >= T.plumbing ? <Plumbing /> : null}
@@ -564,15 +591,18 @@ const HouseScene: React.FC = () => {
         {/* keeps the headline readable over the zoomed rooms */}
         <AbsoluteFill style={{ opacity: seg(f, T.electric - 6, T.facade + 10, 12, 14), background: "linear-gradient(rgba(6,36,72,1) 0%, rgba(6,36,72,1) 24%, rgba(6,36,72,0) 33%)" }} />
         <SheetHeader dark index={f < T.footings ? 0 : f < T.electric ? 1 : 2} />
-        <Headline lines={["والفرق في", "اللي بينفّذه"]} accent="بينفّذه" from={T.flip + 16} to={T.footings + 4} color="white" size={128} />
-        <Tag from={T.footings + 10} to={T.columns + 2} text="الأساسات" />
-        <Tag from={T.columns + 6} to={T.slabs + 2} text="الأعمدة" />
-        <Tag from={T.slabs + 6} to={T.electric - 4} text="الأسقف" />
+        <Headline lines={["والفرق في", "اللي بينفّذه"]} accent="بينفّذه" from={V.diff[0]} gap={11} to={V.below[0] - 2} color="white" size={128} />
+        <Headline lines={["بنبدأ من تحت"]} accent="تحت" from={V.below[0]} gap={13} to={V.footings[0] - 3} color="white" size={108} top={300} />
+        <Tag from={V.footings[0] - 3} to={T.columns} text="الأساسات" />
+        <Tag from={T.columns + 1} to={T.slabs} text="الأعمدة" />
+        <Tag from={T.slabs + 1} to={T.review - 2} text="الأسقف" />
+        <Headline lines={["المهندس بيراجع", "كل مرحلة"]} accent="بيراجع" from={T.review} gap={10} to={V.then[0] - 2} color="white" size={96} />
+        <Headline lines={["وبعدها", "التشطيب"]} accent="التشطيب" from={V.then[0]} gap={22} to={T.electric + 1} color="white" size={128} />
         <Tag from={T.electric + 4} to={T.plumbing} text="الكهربا" />
         <Tag from={T.plumbing + 4} to={T.tiles} text="السباكة" />
         <Tag from={T.tiles + 4} to={T.paint} text="السيراميك" />
         <Tag from={T.paint + 4} to={T.facade + 2} text="الدهان" />
-        <Headline lines={["من أول خط", "لحد المفتاح"]} accent="" from={T.facade + 14} to={T.steps + 40} color="white" size={128} />
+        <Headline lines={["من أول خط", "لحد المفتاح"]} accent="" from={V.first[0]} gap={13} to={T.steps + 40} color="white" size={128} />
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -592,6 +622,7 @@ const STEPS = [
   { icon: "build", title: "تنفيذ", sub: "إشراف على كل مرحلة" },
   { icon: "key", title: "تسليم", sub: "وتستلم المفتاح" },
 ];
+const STEP_AT = [V.s1[0], V.s2[0], V.s3[0], V.s4[0]].map((x) => x - 4);
 const Steps: React.FC = () => {
   const f = useCurrentFrame();
   const a = T.steps + 22;
@@ -601,13 +632,13 @@ const Steps: React.FC = () => {
     <AbsoluteFill>
       <Grid bg={BRAND.paper} color="rgba(6,36,72,0.07)" />
       <SheetHeader dark={false} index={3} />
-      <Headline lines={["فريق واحد", "في ٤ خطوات"]} accent="واحد" from={a - 8} to={T.end} color={BRAND.navy} size={112} top={272} />
+      <Headline lines={["فريق واحد", "في ٤ خطوات"]} accent="واحد" from={a - 12} gap={8} to={T.end} color={BRAND.navy} size={112} top={272} />
       <svg width={W} height={H} style={{ position: "absolute" }}>
         <path d={`M${X} 690 V1960`} stroke="rgba(6,36,72,0.12)" strokeWidth={10} />
-        <Draw d={`M${X} 690 V1960`} p={interpolate(f, [a, a + 100, a + 128], [0, 0.55, 1], { ...clamp })} color={BRAND.red} w={12} />
+        <Draw d={`M${X} 690 V1960`} p={interpolate(f, [a + 20, ...STEP_AT, T.logo + 4], [0, 0.04, 0.2, 0.36, 0.52, 1], { ...clamp })} color={BRAND.red} w={12} />
       </svg>
       {STEPS.map((s, i) => {
-        const at = a + 4 + i * 22;
+        const at = STEP_AT[i];
         const p = pop(f, at, 14, backOut);
         const t = pop(f, at + 4, 16);
         return (
@@ -643,13 +674,15 @@ const LOGO = {
 const Logo: React.FC = () => {
   const f = useCurrentFrame();
   const a = T.logo;
-  const art = pop(f, a + 46, 8);
-  const hit = pop(f, a + 46, 20);
+  const art = pop(f, a + 42, 8);
+  const hit = pop(f, a + 42, 20);
   const LW = 800;
   const k = LW / 1578;
   const out = 1 - art;
-  const cta = pop(f, a + 84, 16, backOut);
-  const pulse = f > a + 104 ? 1 + 0.025 * Math.sin((f - a - 104) / 6) : 1;
+  const c0 = V.book[0];
+  const cta = pop(f, c0, 16, backOut);
+  const msg = pop(f, c0 + 42, 14);
+  const pulse = f > c0 + 20 ? 1 + 0.025 * Math.sin((f - c0 - 20) / 6) : 1;
   return (
     <AbsoluteFill>
       <Grid bg={BRAND.navy} color="rgba(95,168,255,0.10)" shift={(f - a) * 0.4} />
@@ -662,10 +695,11 @@ const Logo: React.FC = () => {
         </svg>
         <Img src={staticFile("brand/logo-white.png")} style={{ position: "absolute", width: LW, opacity: art }} />
       </div>
-      <Headline lines={["اتبنى صح", "من أول طوبة"]} accent="صح" from={a + 58} to={T.end + 30} color="white" size={112} top={980} />
+      <Headline lines={["اتبنى صح", "من أول طوبة"]} accent="صح" from={V.built[0]} gap={9} to={T.end + 30} color="white" size={112} top={980} />
       <div dir="rtl" style={{ position: "absolute", top: 1330, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 26, opacity: Math.min(1, cta) }}>
         <div style={{ fontFamily: headingFont, fontWeight: 800, fontSize: 58, color: "white", background: BRAND.red, padding: "24px 56px", transform: `scale(${mix(0.6, 1, cta) * pulse})` }}>احجز معاينتك المجانية</div>
-        <div style={{ fontFamily: bodyFont, fontWeight: 600, fontSize: 42, color: "#c9d6e8" }}>ون هاوس للمقاولات والتشطيبات</div>
+        <div style={{ fontFamily: bodyFont, fontWeight: 600, fontSize: 54, color: "white", opacity: msg, transform: `translateY(${(1 - msg) * 30}px)` }}>ابعتلنا رسالة</div>
+        <div style={{ fontFamily: bodyFont, fontWeight: 600, fontSize: 38, color: "#c9d6e8" }}>ون هاوس للمقاولات والتشطيبات</div>
       </div>
     </AbsoluteFill>
   );
@@ -679,7 +713,8 @@ const SFX: [string, number, number][] = [
   ...COLS.map((_, i): [string, number, number] => ["hammer", T.footings + 16 + i * 7, 0.45]),
   ["swoosh", T.columns + 12, 0.45],
   ["impact", T.slabs + 14, 0.35],
-  ["impact", T.slabs + 58, 0.35],
+  ["impact", T.slabs + 52, 0.35],
+  ...[0, 1, 2].map((i): [string, number, number] => ["stamp", T.review + 6 + i * 14, 0.4]),
   ["whoosh", T.electric - 8, 0.45],
   ["blip", T.electric + 46, 0.6],
   ["whoosh", T.plumbing - 6, 0.45],
@@ -689,11 +724,14 @@ const SFX: [string, number, number][] = [
   ["whoosh", T.facade, 0.5],
   ["chime", T.facade + 42, 0.4],
   ["whoosh", T.steps, 0.7],
-  ...STEPS.map((_, i): [string, number, number] => ["pop", T.steps + 27 + i * 22, 0.6]),
+  ...STEPS.map((_, i): [string, number, number] => ["pop", STEP_AT[i], 0.6]),
   ["whoosh", T.logo, 0.7],
-  ["stamp", T.logo + 46, 0.7],
-  ["pop", T.logo + 84, 0.6],
+  ["stamp", T.logo + 42, 0.7],
+  ["pop", V.book[0], 0.6],
 ];
+// Music sits low under the voice and lifts in the gaps longer than half a second.
+const SPOKEN = Object.values(V) as number[][];
+const musicAt = (k: number) => 0.42 - 0.28 * Math.max(...SPOKEN.map(([a, b]) => interpolate(k, [a - 8, a, b + 4, b + 16], [0, 1, 1, 0], clamp)));
 const FINAL_HIT = 94.2; // the track's last hit, in seconds; it lands on the logo
 
 export const BrandMotion: React.FC = () => {
@@ -703,9 +741,10 @@ export const BrandMotion: React.FC = () => {
       {f < T.steps + 26 ? <HouseScene /> : null}
       {f < T.logo + 26 ? <RoofReveal at={T.steps}><Steps /></RoofReveal> : null}
       <RoofReveal at={T.logo}><Logo /></RoofReveal>
-      <Audio src={staticFile("music/epical-drums-01.mp3")} trimBefore={Math.round(FINAL_HIT * 30) - (T.logo + 46)} volume={(k) => interpolate(k, [0, 12, T.end - 40, T.end], [0, 0.55, 0.55, 0], clamp)} />
+      <Audio src={staticFile("music/epical-drums-01.mp3")} trimBefore={Math.round(FINAL_HIT * 30) - (T.logo + 42)} volume={(k) => musicAt(k) * interpolate(k, [0, 12, T.end - 40, T.end], [0, 1, 1, 0], clamp)} />
+      <Audio src={staticFile("voiceover/brand-motion/timed.mp3")} />
       {SFX.map(([name, at, volume], i) => (
-        <Sequence key={i} from={at} layout="none"><Audio src={staticFile(`sfx/${name}.wav`)} volume={volume} /></Sequence>
+        <Sequence key={i} from={at} layout="none"><Audio src={staticFile(`sfx/${name}.wav`)} volume={volume * 0.6} /></Sequence>
       ))}
     </AbsoluteFill>
   );
