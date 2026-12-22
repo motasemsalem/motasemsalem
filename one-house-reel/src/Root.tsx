@@ -23,7 +23,7 @@ import timeline from "./timeline.json";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition id="HouseFilm" component={HouseFilm} durationInFrames={HOUSE_FILM_FRAMES} fps={HOUSE_FILM_FPS} width={1080} height={1920} />
+      <Composition id="HouseFilm" component={HouseFilm} durationInFrames={HOUSE_FILM_FRAMES} fps={HOUSE_FILM_FPS} width={1080} height={1920} defaultProps={{ score: "oud" as const }} />
       <Composition id="BrandMotion" component={BrandMotion} durationInFrames={MOTION_FRAMES} fps={30} width={1080} height={1920} />
       <Composition
         id="OneHouseReel"

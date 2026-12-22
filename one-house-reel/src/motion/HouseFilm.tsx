@@ -4,12 +4,11 @@ import { clamp, easeInOut, easeOut, ramp } from "../cues";
 import { bodyFont, BRAND, headingFont } from "../theme";
 import V from "./film-voice.json";
 
-// The 3D company film: shots from scripts/film/shots.py (24 fps), played at 24 fps so no frame repeats; titles and sound timed to the owner's voice (film-voice.json, from scripts/film/voice.py).
+// The 3D company film: shots from scripts/film/shots.py (24 fps), played at 24 fps so no frame repeats; titles and sound timed to the owner's voice (film-voice.json, from scripts/film/voice.py). Score and material sounds come from scripts/film/sound.py.
 export const HOUSE_FILM_FPS = 24;
 export const HOUSE_FILM_FRAMES = 900;
 // Times below are in 30ths of a second, like the voice cues; the film itself runs at 24.
 const K = 30 / HOUSE_FILM_FPS;
-const LENGTH = HOUSE_FILM_FRAMES * K;
 const frame = (t: number) => Math.round(t / K);
 const useTime = () => useCurrentFrame() * K;
 const s = (t: number) => Math.round(t * 30);
@@ -42,19 +41,13 @@ const Title: React.FC<{ to: number; small?: Line; lines: Line[]; size?: number }
 };
 
 const talk = Object.values(V) as [number, number][];
-const music = (n: number) => {
-  const f = n * K;
-  const near = Math.min(...talk.map(([a, b]) => (f < a ? a - f : f > b ? f - b : 0)));
-  return interpolate(near, [4, 16], [0.2, 0.42], clamp) * interpolate(f, [0, 8, LENGTH - 45, LENGTH], [0, 1, 1, 0], clamp);
+// Score level under the voice and between its phrases; the piano take is mastered louder than the oud.
+const LEVEL = { oud: [0.3, 0.62], piano: [0.22, 0.46] };
+export type Score = keyof typeof LEVEL;
+const music = (score: Score) => (n: number) => {
+  const near = Math.min(...talk.map(([a, b]) => (n * K < a ? a - n * K : n * K > b ? n * K - b : 0)));
+  return interpolate(near, [4, 20], LEVEL[score], clamp);
 };
-
-const SFX: [string, number, number][] = [
-  ["whoosh", s(2.8), 0.4], ["pop", s(4.62), 0.4], ["swoosh", s(5.35), 0.35], ["pop", s(6.6), 0.25], ["pop", s(6.85), 0.25], ["whoosh", s(8), 0.45],
-  ["impact", s(9.5), 0.3], ["impact", s(10.25), 0.25], ["impact", s(11), 0.25], ["impact", s(11.7), 0.25], ["swoosh", s(12.2), 0.3], ["chime", s(13.3), 0.3],
-  ["swoosh", s(16.3), 0.3], ["whoosh", s(17.4), 0.35], ["swoosh", s(18.3), 0.3], ["impact", s(19.4), 0.22], ["chime", s(20.15), 0.35], ["whoosh", s(20.85), 0.3], ["whoosh", s(21.95), 0.3],
-  ["whoosh", s(22.95), 0.4], ["pop", s(24.2), 0.25], ["pop", s(24.5), 0.25], ["pop", s(24.9), 0.25], ["swoosh", s(25.4), 0.25], ["chime", s(26.5), 0.3], ["swoosh", s(27.1), 0.35], ["swoosh", s(27.95), 0.35],
-  ["whoosh", s(28.7), 0.35], ["impact", END, 0.45], ["chime", END + 8, 0.35],
-];
 
 const EndCard: React.FC = () => {
   const f = useTime() - END;
@@ -73,7 +66,7 @@ const EndCard: React.FC = () => {
   );
 };
 
-export const HouseFilm: React.FC = () => {
+export const HouseFilm: React.FC<{ score: Score }> = ({ score }) => {
   const f = useTime();
   return (
     <AbsoluteFill style={{ background: BRAND.navy }}>
@@ -95,9 +88,9 @@ export const HouseFilm: React.FC = () => {
       <Title to={END} small={{ text: "فريق واحد", at: V.team[0] }} lines={[{ text: "من أول خط", at: V.line[0] }, { text: "لآخر لمسة", at: V.touch[0], accent: true }]} />
       {f >= END ? <EndCard /> : null}
       <AbsoluteFill style={{ background: BRAND.navy, opacity: 1 - ramp(f, 0, 6) }} />
-      <Audio src={staticFile("music/finishing-score.mp3")} volume={music} />
+      <Audio src={staticFile(`music/one-house-film/${score}.mp3`)} volume={music(score)} />
+      <Audio src={staticFile("music/one-house-film/foley.mp3")} volume={1.8} />
       <Audio src={staticFile("voiceover/one-house-film/timed.mp3")} />
-      {SFX.map(([n, at, v], i) => <Sequence key={i} from={frame(at)} layout="none"><Audio src={staticFile(`sfx/${n}.wav`)} volume={v * 0.55} /></Sequence>)}
     </AbsoluteFill>
   );
 };
