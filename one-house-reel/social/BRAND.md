@@ -89,4 +89,4 @@ The older looks (`src/posts/Studio.tsx`, `Finishing.tsx`) stay in the code for t
 
 ## 3D films
 
-The owner rejected the cartoon mascot (Beeto): the look must be strong, professional and modern, never childish, and films talk about the whole company, not only the bathroom units. 3D films show realistic spaces built with real scanned materials and furniture (`scripts/film/`, Poly Haven CC0), such as a flat that goes from bare brick to handover in one shot. They are 3D visuals: never present them as photos of the company's own projects.
+The owner rejected the cartoon mascot (Beeto): the look must be strong, professional and modern, never childish, and films talk about the whole company, not only the bathroom units. 3D films show realistic spaces built with real scanned materials and furniture (`scripts/film/`, Poly Haven CC0), such as a flat that goes from bare brick to handover in one shot. The website's design studio (`/studio`: draw the flat's plan, send it to an engineer) belongs in company films, on the owner's request; hide its cost estimate. They are 3D visuals: never present them as photos of the company's own projects.

@@ -394,7 +394,7 @@ class Room:
         self.cam.rotation_euler = (Vector((-.18 + .04 * k, 2.0, 1.22 - .12 * k)) - c).to_track_quat('-Z', 'Y').to_euler()
 
 
-if __name__ == '__main__':
+def main(Scene):
     out, pct, samples = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
     s = reset(samples=samples, pct=pct)
     c = s.cycles
@@ -404,15 +404,19 @@ if __name__ == '__main__':
     s.view_settings.look = 'AgX - Medium High Contrast'
     s.view_settings.exposure = float(os.environ.get('EXP', 0))
     s.render.film_transparent = False
-    r = Room()
+    r = Scene()
     os.makedirs(out, exist_ok=True)
     if sys.argv[4].startswith('t='):
         for t in map(float, sys.argv[4][2:].split(',')):
             r.pose(t)
-            render(f'{out}/room-{t:.1f}.png')
+            render(f'{out}/t{t:.1f}.png')
     else:
         for f in range(int(sys.argv[4]), int(sys.argv[5])):
             p = f'{out}/f{f:04d}.png'
             if not os.path.exists(p):
                 r.pose(f / FPS)
                 render(p)
+
+
+if __name__ == '__main__':
+    main(Room)
