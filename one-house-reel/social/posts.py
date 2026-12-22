@@ -1269,5 +1269,22 @@ OWNER_REELS = [
 
 #ون_هاوس #مقاولات #تشطيبات #بناء""",
     },
+    {
+        "id": "reel-house-film",
+        "file": "renders/reels/one-house-film-piano.mp4",
+        "cover": "renders/reels/one-house-film-cover.jpg",
+        "video": True,
+        "facebook_only": True,  # the owner asked for the page, with a button and link to the design studio
+        "link": "https://onehouse-eg.web.app/studio",
+        "caption": """عندك شقة ومش عارف تبدأ منين؟
+ابدأ من المخطط: افتح استوديو التصميم، اختار نموذج قريب من شقتك أو ارسمها من الصفر، وابعت المخطط لمهندس من عندنا.
+
+استوديو التصميم من هنا:
+https://onehouse-eg.web.app/studio
+
+ارسم شقتك… وسيب الباقي علينا.
+
+#ون_هاوس #تشطيبات #مقاولات #تصميم_داخلي""",
+    },
 ]
 POSTS += OWNER_REELS

@@ -110,8 +110,17 @@ def fb_album(post, at=None):
     return graph("POST", f"{PAGE_ID}/feed", t, message=post["caption"], attached_media=media, **extra)["id"]
 
 
+def fb_link_video(post, at=None):
+    """A video with a Learn More button to post["link"]. Reels take no button, so this goes through the page's videos."""
+    t = page_token()
+    cta = json.dumps({"type": "LEARN_MORE", "value": {"link": post["link"]}})
+    extra = {"scheduled_publish_time": int(at.timestamp())} if at else {}
+    files = {"source": post["file"]} | ({"thumb": post["cover"]} if post.get("cover") else {})
+    return graph("POST", f"https://graph-video.facebook.com/v21.0/{PAGE_ID}/videos", t, files=files, description=post["caption"], call_to_action=cta, published="false" if at else "true", **extra)["id"]
+
+
 def fb_post(post, at=None):
-    return (fb_reel if post.get("video") else fb_album if post.get("files") else fb_photo)(post, at)
+    return (fb_link_video if post.get("link") else fb_reel if post.get("video") else fb_album if post.get("files") else fb_photo)(post, at)
 
 
 def fb_reel(post, at=None):
@@ -330,6 +339,8 @@ def publish(item, now):
         graph("POST", f"{item['facebook']['id']}/comments", page_token(), message=post["comment"])
         item["commented"] = True
     ig = item["instagram"]
+    if post.get("facebook_only"):
+        return
     if (not ig or ig.get("state") == "processing") and at <= now + timedelta(minutes=15):
         if post.get("video"):
             mid = ig_reel(post, ig.get("container") if ig else None)
