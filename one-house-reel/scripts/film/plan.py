@@ -30,6 +30,12 @@ class Plan:
         b, t = nt.nodes['Principled BSDF'], next(n for n in nt.nodes if n.type == 'TEX_IMAGE')
         nt.links.new(t.outputs[0], b.inputs['Emission Color'])
         b.inputs['Emission Strength'].default_value = .35
+        t2, mx = nt.nodes.new('ShaderNodeTexImage'), nt.nodes.new('ShaderNodeMix')  # the studio's opening sheet, before the plan
+        t2.image, mx.data_type = bpy.data.images.load(f'{ROOT}/public/film/studio-start.png'), 'RGBA'
+        nt.links.new(t2.outputs[0], mx.inputs[6]); nt.links.new(t.outputs[0], mx.inputs[7])
+        for s_ in ('Base Color', 'Emission Color'):
+            nt.links.new(mx.outputs[2], b.inputs[s_])
+        self.page = mx.inputs[0]
         self.walls, self.floors, self.items = [], [], []
         wm, cap = mat('wm', '#f5f2ec', .6), mat('capm', '#0b3468', .5)
         ht = 2.5 * S
@@ -104,6 +110,7 @@ class Plan:
         self.put(u, 236, 438, 0, 2.5)
 
     def pose(self, t):
+        self.page.default_value = inout((t - .05) / .25)
         for e, t0 in self.walls:
             k = ease((t - t0) / .7)
             e.scale = (1, 1, max(.0001, k))
@@ -118,7 +125,7 @@ class Plan:
             ob.location = rest + Vector((0, 0, .28 * (1 - k)))
             for o in [ob, *ob.children_recursive]:
                 o.hide_render = t < t0
-        a, d = inout(t / 3.4), inout((t - 3.3) / 1.7) ** 1.5
+        a, d = inout((t + 1.7) / 5.0), inout((t - 3.3) / 1.7) ** 1.5
         hx, hy = P(180, 325)
         p0, q0 = Vector((.06, -.62, 2.30)), Vector((0, .02, 0))
         p1, q1 = Vector((.30, -.62, 1.22)), Vector((.02, .24, .04))

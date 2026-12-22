@@ -2,9 +2,9 @@
 import json, os, subprocess
 from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.join(os.path.dirname(__file__), '../../assets/ph')
-MODELS = 'mid_century_lounge_chair modern_wooden_cabinet modern_ceiling_lamp_01 coffee_table_round_01 pachira_aquatica_01 ceramic_vase_03 ladder_sectioned_01'.split()
-TEX = 'herringbone_parquet walnut_veneer red_brick_03 concrete_floor_worn_001 concrete_wall_008 poly_wool_herringbone marble_01 grey_plaster_02'.split()
-HDRI = ['sunset_jhbcentral']
+MODELS = 'mid_century_lounge_chair modern_wooden_cabinet modern_ceiling_lamp_01 coffee_table_round_01 pachira_aquatica_01 ceramic_vase_03 ladder_sectioned_01 jacaranda_tree'.split()
+TEX = 'herringbone_parquet walnut_veneer red_brick_03 concrete_floor_worn_001 concrete_wall_008 poly_wool_herringbone marble_01 grey_plaster_02 leafy_grass concrete_pavement white_plaster_rough_01'.split()
+HDRI = ['sunset_jhbcentral', 'belfast_sunset_puresky']
 
 
 def get(url, path):

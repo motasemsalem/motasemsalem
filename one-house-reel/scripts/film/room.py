@@ -1,7 +1,6 @@
 """One flat, from bare brick to handover, in a single camera move. Real scanned materials and furniture (Poly Haven, CC0; run fetch.py first).
 
-    python3 scripts/film/room.py <out dir> <pct> <samples> t=1.5,4,8        stills at those seconds
-    python3 scripts/film/room.py <out dir> <pct> <samples> <first> <last>   frames at 24 fps, skipping ones already there
+    python3 scripts/film/room.py <out dir> <pct> <samples> t=1.5,4,8        stills at those seconds (shots.py renders the film)
 """
 import math, os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../mascot'))
@@ -233,16 +232,16 @@ def asset(n, at=(0, 0, 0), turn=0, scale=1, pick=None, dx=0):
     return g
 
 
-def sky():
+def sky(name='sunset_jhbcentral', turn=None):
     w = bpy.context.scene.world.node_tree
     e = w.nodes.new('ShaderNodeTexEnvironment')
-    e.image = bpy.data.images.load(f'{PH}/sunset_jhbcentral.hdr')
+    e.image = bpy.data.images.load(f'{PH}/{name}.hdr')
     mp, tc = w.nodes.new('ShaderNodeMapping'), w.nodes.new('ShaderNodeTexCoord')
     mp.name = 'sky'
     w.links.new(tc.outputs['Generated'], mp.inputs[0])
     w.links.new(mp.outputs[0], e.inputs[0])
     w.links.new(e.outputs[0], w.nodes['Background'].inputs[0])
-    mp.inputs['Rotation'].default_value = (0, 0, math.radians(float(os.environ.get('SKY', 180))))
+    mp.inputs['Rotation'].default_value = (0, 0, math.radians(float(os.environ.get('SKY', 180 if turn is None else turn))))
 
 
 class Room:
@@ -394,28 +393,22 @@ class Room:
         self.cam.rotation_euler = (Vector((-.18 + .04 * k, 2.0, 1.22 - .12 * k)) - c).to_track_quat('-Z', 'Y').to_euler()
 
 
-def main(Scene):
-    out, pct, samples = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+def setup(pct, samples):
     s = reset(samples=samples, pct=pct)
     c = s.cycles
     c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transparent_max_bounces = 5, 4, 3, 8
     c.sample_clamp_indirect, c.adaptive_threshold = 4, .04
-    s.view_settings.view_transform = 'AgX'
-    s.view_settings.look = 'AgX - Medium High Contrast'
-    s.view_settings.exposure = float(os.environ.get('EXP', 0))
-    s.render.film_transparent = False
+    s.view_settings.view_transform, s.view_settings.look = 'AgX', 'AgX - Medium High Contrast'
+
+
+def main(Scene):  # also used by the other scenes
+    out, pct, samples = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+    setup(pct, samples)
     r = Scene()
     os.makedirs(out, exist_ok=True)
-    if sys.argv[4].startswith('t='):
-        for t in map(float, sys.argv[4][2:].split(',')):
-            r.pose(t)
-            render(f'{out}/t{t:.1f}.png')
-    else:
-        for f in range(int(sys.argv[4]), int(sys.argv[5])):
-            p = f'{out}/f{f:04d}.png'
-            if not os.path.exists(p):
-                r.pose(f / FPS)
-                render(p)
+    for t in map(float, sys.argv[4][2:].split(',')):
+        r.pose(t)
+        render(f'{out}/t{t:.1f}.png')
 
 
 if __name__ == '__main__':
