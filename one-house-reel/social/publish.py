@@ -111,7 +111,7 @@ def fb_album(post, at=None):
 
 
 def fb_link_video(post, at=None):
-    """A video with a Learn More button to post["link"]. Reels take no button, so this goes through the page's videos."""
+    """A video with a Learn More button to post["link"]. Facebook turned the one vertical video sent this way into a reel, and no button could be seen on it."""
     t = page_token()
     cta = json.dumps({"type": "LEARN_MORE", "value": {"link": post["link"]}})
     extra = {"scheduled_publish_time": int(at.timestamp())} if at else {}
