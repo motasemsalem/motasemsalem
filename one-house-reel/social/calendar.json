@@ -1266,9 +1266,12 @@
   "id": "car-bathlayers",
   "facebook": {
    "id": "111210318028466_1187383220453657",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18122147713835248",
+   "state": "published"
+  },
   "at": "2026-12-21T21:00:00+02:00"
  },
  {
@@ -1369,5 +1372,17 @@
   },
   "instagram": null,
   "at": "2026-12-30T14:00:00+02:00"
+ },
+ {
+  "id": "reel-units-vanity",
+  "facebook": {
+   "id": "1725161335944752",
+   "state": "published"
+  },
+  "instagram": {
+   "id": "18422550538093906",
+   "state": "published"
+  },
+  "at": "2026-12-22T04:38:56+02:00"
  }
 ]
