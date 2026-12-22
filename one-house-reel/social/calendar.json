@@ -1203,19 +1203,22 @@
   "id": "ed-switchheight",
   "facebook": {
    "id": "1187383243786988",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18445925245194913",
+   "state": "published"
+  },
   "at": "2026-12-22T14:00:00+02:00"
  },
  {
   "id": "ed-lastcourse",
   "facebook": {
-   "id": "1187383327120313",
+   "id": "1188447797013866",
    "state": "scheduled"
   },
   "instagram": null,
-  "at": "2026-12-22T21:00:00+02:00"
+  "at": "2026-12-31T14:00:00+02:00"
  },
  {
   "id": "ed-sidelight",
@@ -1384,5 +1387,14 @@
    "state": "published"
   },
   "at": "2026-12-22T04:38:56+02:00"
+ },
+ {
+  "id": "reel-brand-motion",
+  "facebook": {
+   "id": "1129766933368050",
+   "state": "scheduled"
+  },
+  "instagram": null,
+  "at": "2026-12-22T21:00:00+02:00"
  }
 ]
