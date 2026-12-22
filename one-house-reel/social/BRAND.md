@@ -87,8 +87,6 @@ The older looks (`src/posts/Studio.tsx`, `Finishing.tsx`) stay in the code for t
 - End card: logo, «احجز معاينتك المجانية», tagline. 2–3 seconds.
 - Ad cuts: 20–30 s, vertical 1080×1920, safe zone 250 px top and bottom.
 
-## Beeto («بيتو»), the mascot
+## 3D films
 
-A site engineer whose head is the logo's house: white walls, the red gable roof, the navy trim and the four red panes. Navy uniform with the white and red bands, brass ONE HOUSE plate on the chest (the same plate that goes on the bathroom units), white gloves, red shoes. Friendly, quick and sure of himself; he explains, he never shouts.
-
-Built in 3D in code (`scripts/mascot/beeto.py`, Blender via `pip install bpy`; props and water in `props.py`). Always use this model: never redraw him, recolour him or make him with an image generator.
+The owner rejected the cartoon mascot (Beeto): the look must be strong, professional and modern, never childish, and films talk about the whole company, not only the bathroom units. 3D films show realistic spaces built with real scanned materials and furniture (`scripts/film/`, Poly Haven CC0), such as a flat that goes from bare brick to handover in one shot. They are 3D visuals: never present them as photos of the company's own projects.

@@ -16,14 +16,14 @@ import { ADS, type AdId, FacebookAd } from "./posts/Ads";
 import { FinishingPost, FPOST_H, FPOST_W, FPOSTS, type FPostId, UnitPost, UPOSTS, type UPostId, StructurePost, SPOSTS, type SPostId } from "./posts/Finishing";
 import { FacebookPost, POST_H, POST_W, POSTS, type PostId } from "./posts/Posts";
 import { BrandMotion, MOTION_FRAMES } from "./motion/BrandMotion";
-import { BEETO_SAMPLE_FRAMES, BeetoSample } from "./motion/BeetoSample";
+import { FILM_SAMPLE_FRAMES, FilmSample } from "./motion/FilmSample";
 import "./theme";
 import timeline from "./timeline.json";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition id="BeetoSample" component={BeetoSample} durationInFrames={BEETO_SAMPLE_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="FilmSample" component={FilmSample} durationInFrames={FILM_SAMPLE_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="BrandMotion" component={BrandMotion} durationInFrames={MOTION_FRAMES} fps={30} width={1080} height={1920} />
       <Composition
         id="OneHouseReel"

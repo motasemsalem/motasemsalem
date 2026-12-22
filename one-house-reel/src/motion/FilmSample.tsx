@@ -3,9 +3,8 @@ import { AbsoluteFill, Img, interpolate, Sequence, staticFile, useCurrentFrame }
 import { backOut, clamp, easeInOut, pop } from "../cues";
 import { bodyFont, BRAND, headingFont } from "../theme";
 
-// Look test for Beeto, the mascot (3D from scripts/mascot). 30 fps over 24 fps renders.
-export const BEETO_SAMPLE_FRAMES = 240;
-const CUT = 99;
+// Look test for the 3D company film: one flat from bare brick to handover (frames from scripts/film/room.py). 30 fps over 24 fps renders.
+export const FILM_SAMPLE_FRAMES = 255;
 
 const Title: React.FC<{ from: number; to: number; top: string; big: string; accent?: string }> = ({ from, to, top, big, accent }) => {
   const f = useCurrentFrame();
@@ -23,18 +22,19 @@ const Title: React.FC<{ from: number; to: number; top: string; big: string; acce
   );
 };
 
-const SFX: [string, number, number][] = [["whoosh", 0, 0.6], ["impact", 11, 0.45], ["pop", 30, 0.6], ["whoosh", CUT - 6, 0.5], ["pop", CUT + 12, 0.5], ["swoosh", CUT + 42, 0.8], ["chime", CUT + 94, 0.5]];
+const SFX: [string, number, number][] = [["whoosh", 30, 0.4], ["swoosh", 52, 0.5], ["whoosh", 90, 0.5], ["swoosh", 105, 0.4], ["impact", 160, 0.4], ["pop", 170, 0.4], ["pop", 176, 0.35], ["chime", 188, 0.5]];
 
-export const BeetoSample: React.FC = () => {
+export const FilmSample: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: BRAND.navy }}>
-      <Video src={staticFile("reels/beeto-sample.mp4")} muted style={{ width: 1080, height: 1920 }} />
-      <AbsoluteFill style={{ background: "linear-gradient(rgba(2,13,28,0.45), rgba(2,13,28,0) 32%)" }} />
+      <Video src={staticFile("reels/film-sample.mp4")} muted style={{ width: 1080, height: 1920 }} />
+      <AbsoluteFill style={{ background: "linear-gradient(rgba(2,13,28,0.72), rgba(2,13,28,0) 38%)" }} />
       <Img src={staticFile("brand/logo-white.png")} style={{ position: "absolute", top: 112, right: 60, height: 92 }} />
-      <Title from={30} to={CUT} top="أهلاً، أنا" big="بيتو" />
-      <Title from={CUT + 8} to={CUT + 200} top="من مصنع ون هاوس" big="وحدات" accent="بورديوم" />
-      <Audio src={staticFile("music/finishing-score.mp3")} volume={(k) => interpolate(k, [0, 6, 215, 240], [0, 0.6, 0.6, 0], clamp)} />
+      <Title from={6} to={76} top="كل بيت بيبدأ من هنا" big="على" accent="الطوب" />
+      <Title from={84} to={158} top="إحنا بنمسكه من الأساس" big="بنبني" accent="ونشطّب" />
+      <Title from={168} to={400} top="وتستلمه منّنا" big="على" accent="المفتاح" />
+      <Audio src={staticFile("music/finishing-score.mp3")} volume={(k) => interpolate(k, [0, 6, 228, 254], [0, 0.7, 0.7, 0], clamp)} />
       {SFX.map(([n, at, v], i) => <Sequence key={i} from={at} layout="none"><Audio src={staticFile(`sfx/${n}.wav`)} volume={v} /></Sequence>)}
       <AbsoluteFill style={{ background: BRAND.navy, opacity: 1 - pop(f, 0, 4) }} />
     </AbsoluteFill>
