@@ -1223,38 +1223,38 @@
  {
   "id": "ed-sidelight",
   "facebook": {
-   "id": "1187383430453636",
+   "id": "1189066640285315",
    "state": "scheduled"
   },
   "instagram": null,
-  "at": "2026-12-23T21:00:00+02:00"
+  "at": "2026-12-23T18:00:00+02:00"
  },
  {
   "id": "ed-weldrebar",
   "facebook": {
-   "id": "1187383930453586",
+   "id": "1189066680285311",
    "state": "scheduled"
   },
   "instagram": null,
-  "at": "2026-12-24T21:00:00+02:00"
+  "at": "2026-12-24T18:00:00+02:00"
  },
  {
   "id": "ed-backsplash",
   "facebook": {
-   "id": "1187384063786906",
+   "id": "1189066720285307",
    "state": "scheduled"
   },
   "instagram": null,
-  "at": "2026-12-25T21:00:00+02:00"
+  "at": "2026-12-25T18:00:00+02:00"
  },
  {
   "id": "ed-starterbars",
   "facebook": {
-   "id": "1187384293786883",
+   "id": "1189066826951963",
    "state": "scheduled"
   },
   "instagram": null,
-  "at": "2026-12-27T21:00:00+02:00"
+  "at": "2026-12-27T18:00:00+02:00"
  },
  {
   "id": "ed-datalines",
@@ -1289,11 +1289,11 @@
  {
   "id": "ed-smallbath",
   "facebook": {
-   "id": "1187384180453561",
+   "id": "1189066773618635",
    "state": "scheduled"
   },
   "instagram": null,
-  "at": "2026-12-26T21:00:00+02:00"
+  "at": "2026-12-26T18:00:00+02:00"
  },
  {
   "id": "car-slabsteps",
@@ -1334,11 +1334,11 @@
  {
   "id": "ed-extwall",
   "facebook": {
-   "id": "1187384800453499",
+   "id": "1189066903618622",
    "state": "scheduled"
   },
   "instagram": null,
-  "at": "2026-12-28T21:00:00+02:00"
+  "at": "2026-12-28T18:00:00+02:00"
  },
  {
   "id": "car-wiresteps",
@@ -1392,9 +1392,12 @@
   "id": "reel-brand-motion",
   "facebook": {
    "id": "1129766933368050",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18660649870021271",
+   "state": "published"
+  },
   "at": "2026-12-22T21:00:00+02:00"
  },
  {
