@@ -5,6 +5,8 @@
 # question now and then, three or four hashtags. Never: warranties, payment in instalments, maintenance after
 # handover, client testimonials, phone or WhatsApp numbers, prices.
 
+import os
+
 FINISHING = "renders/finishing-posts/finishing-{}.png"
 # Bathroom-unit posts (renders/unit-posts) are paused by the owner: structure and finishing only for now.
 STRUCTURE = "renders/structure-posts/{}.png"
@@ -1371,4 +1373,5 @@ DAILY_REELS = [
 #ون_هاوس #مقايسة #تشطيب_شقق #تشطيبات""",
     },
 ]
-POSTS += DAILY_REELS
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+POSTS += [p for p in DAILY_REELS if os.path.exists(os.path.join(_ROOT, p["file"]))]  # not before its video is rendered

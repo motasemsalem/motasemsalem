@@ -1,0 +1,10 @@
+# Reel: a bathroom with five fitting mistakes (~14 s of voice, spread over the cut by mistakes_sound.py).
+الحمام ده فيه خمس غلطات.
+هتلاقي كام؟
+الباب بيخبط في الوحدة.
+الفيشة جنب الدش.
+المياه بعيد عن الصفاية.
+الخلاط مش في النص.
+والمراية عالية.
+لقيت كام؟
+اكتبها في كومنت.
