@@ -17,6 +17,20 @@ const SHOTS: { id: string; from: number; to: number; tag?: { text: string; says?
   { id: "end", from: 584, to: EXTRA_FLOOR_FRAMES },
 ];
 
+// Slides the picture down so the added floor clears the caption; the gap above is the shot's own plain sky, mirrored.
+const drop = (id: string) =>
+  id === "hook" ? 190 : id === "right" || id === "end" ? 100 : 0;
+const Shot: React.FC<{ id: string }> = ({ id }) => {
+  const y = drop(id);
+  const src = staticFile(`reels/floor/${id}.mp4`);
+  return (
+    <>
+      {y > 0 ? <Video src={src} muted style={{ position: "absolute", top: y - 1919, width: 1080, height: 1920, transform: "scaleY(-1)" }} /> : null}
+      <Video src={src} muted style={{ position: "absolute", top: y, width: 1080, height: 1920 }} />
+    </>
+  );
+};
+
 export const ExtraFloor: React.FC<{ score: boolean }> = ({ score }) => {
   const f = useCurrentFrame();
   const s = SHOTS.find((q) => f < q.to) ?? SHOTS[SHOTS.length - 1];
@@ -25,7 +39,7 @@ export const ExtraFloor: React.FC<{ score: boolean }> = ({ score }) => {
     <AbsoluteFill style={{ background: BRAND.navy }}>
       {SHOTS.map((q) => (
         <Sequence key={q.id} from={q.from} durationInFrames={q.to - q.from} layout="none">
-          <Video src={staticFile(`reels/floor/${q.id}.mp4`)} muted style={{ width: 1080, height: 1920 }} />
+          <Shot id={q.id} />
         </Sequence>
       ))}
       {s.id === "hook" ? <Big f={u} first="ناوي تعلّي دور؟" second="استنى قبل أول طوبة" at={48} from={-1} /> : null}
