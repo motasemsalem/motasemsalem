@@ -139,6 +139,7 @@ Credits are limited, so a voiceover is generated **once, when the script is fina
 1. Write the script in `social/voice/<name>.txt`, one sentence per line. Get it right first: read it aloud in your head as an Egyptian announcer would say it, and keep it short.
 2. Add diacritics only where Egyptian pronunciation is at risk, never on every letter. Full tashkeel pushes the voice towards formal Arabic. Mark:
    - brand and foreign words: وَن هاوْس، بورْدْيوم، سوفْت كْلوز، سْمارْت هوم
+   - المحارة: always write it محَارَه / المحَارَه (the owner corrected this; the plain spelling is mispronounced)
    - words the model has misread before: نِتّ
    - a shadda or vowel wherever a word could be read two ways.
 3. Run `python3 social/voice.py check <file>`. It is free, and it shows the cost, the credits left, and lines that still need diacritics.
