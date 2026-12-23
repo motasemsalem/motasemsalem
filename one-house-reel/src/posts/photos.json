@@ -298,5 +298,65 @@
   "file": "photos/building.jpg",
   "w": 1280,
   "h": 953
+ },
+ "n-footing-iron": {
+  "file": "post-photos/n-footing-iron.jpg",
+  "w": 1300,
+  "h": 1942
+ },
+ "n-footing-crew": {
+  "file": "post-photos/n-footing-crew.jpg",
+  "w": 1300,
+  "h": 1625
+ },
+ "n-footing-wrap": {
+  "file": "post-photos/n-footing-wrap.jpg",
+  "w": 1300,
+  "h": 1951
+ },
+ "n-pump-sky": {
+  "file": "post-photos/n-pump-sky.jpg",
+  "w": 1300,
+  "h": 1733
+ },
+ "n-valves": {
+  "file": "post-photos/n-valves.jpg",
+  "w": 1300,
+  "h": 1950
+ },
+ "n-brick-column": {
+  "file": "post-photos/n-brick-column.jpg",
+  "w": 1300,
+  "h": 1950
+ },
+ "n-paint-pole": {
+  "file": "post-photos/n-paint-pole.jpg",
+  "w": 1300,
+  "h": 1947
+ },
+ "n-scraper": {
+  "file": "post-photos/n-scraper.jpg",
+  "w": 1300,
+  "h": 1947
+ },
+ "n-primer": {
+  "file": "post-photos/n-primer.jpg",
+  "w": 1300,
+  "h": 1950
+ },
+ "n-putty": {
+  "file": "post-photos/n-putty.jpg",
+  "w": 1300,
+  "h": 1947
+ },
+ "n-sanding": {
+  "file": "post-photos/n-sanding.jpg",
+  "w": 1300,
+  "h": 1950
+ },
+ "n-green-roller": {
+  "file": "post-photos/n-green-roller.jpg",
+  "w": 1300,
+  "h": 1947
  }
 }

@@ -31,7 +31,7 @@ const Rich: React.FC<{ readonly text: string; readonly hl?: string; readonly ink
       <div key={li}>
         {line.split(/(\*[^*]+\*)/).map((part, i) =>
           part.startsWith("*") ? (
-            <span key={i} style={{ background: hl, color: ink, padding: "0 10px", borderRadius: 8, boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}>
+            <span key={i} style={{ background: hl, color: ink, textShadow: "none", padding: "0 10px", borderRadius: 8, boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}>
               {part.slice(1, -1)}
             </span>
           ) : (
@@ -252,5 +252,23 @@ export const TPOSTS: Record<string, TPost> = {
     look: "tweet",
     title: "«الشقة دي هتخلص في *أسبوعين*»|قالها قبل ما يشوف الشقة 🙂",
     fact: "مدة التشطيب بتتحسب *بعد المعاينة والمقايسة*|بند بند، مش من على التليفون.",
+  },
+  "tweet-silicone": {
+    look: "tweet",
+    title: "«ماتقلقش من الفرق ده،|*السيليكون هيداريه*»|والفرق 3 سم 🙂",
+    fact: "السيليكون بيقفل *فاصل صغير*،|مش بيصلّح مقاس غلط.",
+  },
+  "pov-truck": {
+    look: "pov",
+    photo: "n-pump-sky",
+    pos: "50% 40%",
+    title: "المضخة وصلت الموقع…|والنجار *لسه بيقفل الشدة*",
+    fact: "الخرسانة ليها *وقت محدود* من الخلط للصب.|الشدة والحديد بيتسلّموا قبل ما تتطلب.",
+  },
+  "myth-oldtiles": {
+    look: "myth",
+    title: "تغيير *بلاط الأرض*",
+    myth: "عشان تغيّر البلاط لازم تكسّر القديم كله",
+    fact: "لو القديم ثابت ومستوي، ممكن تركّب فوقه بلاصق مناسب، بعد ما تحسب ارتفاع الأبواب",
   },
 };
