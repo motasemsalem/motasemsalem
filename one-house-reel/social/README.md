@@ -129,7 +129,7 @@ Scheduled tasks clone this repository on branch `claude/company-motion-graphics-
 
 ## Voiceover (ElevenLabs)
 
-**For now the owner generates every voiceover himself on the ElevenLabs website.** The API keys are free accounts, which can't use library voices. So never call the API. Write the script in `social/voice/<name>.txt`, send him the text ready to paste, and wait for the file. When it arrives, `check` and `verify` still apply: Whisper listens to his file the same way.
+**The owner connected ElevenLabs (23 Dec 2026), so generate voiceovers through the ElevenLabs connector** (`creative_generate_speech`, model `eleven_v4`, voice «Mostafa – Bold and Spirited» `QvNF0qyyt1Tuy1YAmnzH`, `generations_count` 1), not with the API keys: those are free accounts, which can't use library voices over the API. A 20 s script costs about 215 of the 10,000 monthly credits. Generate once, when the script is final, then transcribe the file to check it. If the connector isn't available, write the script in `social/voice/<name>.txt` and ask the owner for the file.
 
 
 `social/voice.py` makes the reels' narration. The voice is «Mostafa – Bold and Spirited» on model `eleven_v4`, the voice of the finishing reel. The keys are `ELEVENLABS_API_KEY`, `ELEVENLABS_API_KEY2` and onwards in the environment. When one key runs out, the next one is used.

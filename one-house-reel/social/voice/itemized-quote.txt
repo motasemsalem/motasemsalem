@@ -1,4 +1,4 @@
-# Reel: ask for an itemized quote, not a one-line offer (~22 s). For the owner to generate.
+# Reel: ask for an itemized quote, not a one-line offer (~22 s).
 عرض تشطيب مكتوب فيه سطر واحد… «تشطيب الشقة كاملة»؟
 يعني مش هتعرف إنت دافع في إيه… ولا إيه اللي مش داخل.
 اطلب مقايسة… كل بند لوحده بكميته… والخامة بالماركة والموديل… والمصنعية لوحدها.
