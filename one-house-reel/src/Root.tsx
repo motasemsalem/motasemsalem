@@ -17,6 +17,7 @@ import { FinishingPost, FPOST_H, FPOST_W, FPOSTS, type FPostId, UnitPost, UPOSTS
 import { FacebookPost, POST_H, POST_W, POSTS, type PostId } from "./posts/Posts";
 import { BrandMotion, MOTION_FRAMES } from "./motion/BrandMotion";
 import { HOUSE_FILM_FPS, HOUSE_FILM_FRAMES, HouseFilm } from "./motion/HouseFilm";
+import { FIVE_MISTAKES_FRAMES, FiveMistakes } from "./motion/FiveMistakes";
 import "./theme";
 import timeline from "./timeline.json";
 
@@ -24,6 +25,7 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition id="HouseFilm" component={HouseFilm} durationInFrames={HOUSE_FILM_FRAMES} fps={HOUSE_FILM_FPS} width={1080} height={1920} defaultProps={{ score: "oud" as const }} />
+      <Composition id="FiveMistakes" component={FiveMistakes} durationInFrames={FIVE_MISTAKES_FRAMES} fps={24} width={1080} height={1920} />
       <Composition id="BrandMotion" component={BrandMotion} durationInFrames={MOTION_FRAMES} fps={30} width={1080} height={1920} />
       <Composition
         id="OneHouseReel"

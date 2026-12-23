@@ -43,10 +43,10 @@ CUES = [
 ]
 
 
-def foley():
-    n = int(LEN * SR)
+def foley(cues=CUES, length=LEN):
+    n = int(length * SR)
     dry, wet = np.zeros((n + SR * 2, 2)), np.zeros((n + SR * 2, 2))
-    for sid, a, hit, b, at, db, speed, lo, hi, pan, room in CUES:
+    for sid, a, hit, b, at, db, speed, lo, hi, pan, room in cues:
         x = load(glob.glob(f'{SRC}/{sid}_*.mp3')[0], 1)[:, 0][int(a * SR):int(b * SR)]
         x = np.interp(np.arange(0, len(x) - 1, speed), np.arange(len(x)), x)
         x = sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), x)
@@ -78,9 +78,9 @@ def score(name, start):
     return out * .5 / np.abs(out).max()
 
 
-def write(name, x):
-    os.makedirs(OUT, exist_ok=True)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-b:a', '256k', f'{OUT}/{name}.mp3'], input=x.astype(np.float32).tobytes(), check=True)
+def write(name, x, out=OUT):
+    os.makedirs(out, exist_ok=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-b:a', '256k', f'{out}/{name}.mp3'], input=x.astype(np.float32).tobytes(), check=True)
 
 
 if __name__ == '__main__':
