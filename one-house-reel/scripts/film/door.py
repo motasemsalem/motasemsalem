@@ -451,7 +451,7 @@ class Door:
             x = -.034 + .068 * ((i * .37) % 1); s = 1 - min(1, hit / .10) if hit < .1 else inout((hit - .1) / .55) if hit < .65 else 1 - inout((hit - .65) / .35) ** 3
             z = .110 - dep + .006 * (1 - min(1, hit * 9)) - .004
             self.chisel.location = (x, .001, z + .009); self.chisel.rotation_euler = (0, .10 * math.sin(i * 2.1) + (.22 * inout((hit - .3) / .3) * (1 - inout((hit - .6) / .3))), 0)
-            head = Vector((x, 0, z + .311)); ph = math.pi / 2 - .55 * s; self.mallet.location = head + Vector((-.10 * math.sin(ph) + .0, 0, .056 + .035 * s - .10 * math.cos(ph) + .16 * math.sin(.55 * s))); self.mallet.rotation_euler = (0, ph, 0)
+            head = Vector((x, 0, z + .311)); ph = math.pi / 2 - .55 * s; self.mallet.location = head + Vector((-.10 * math.sin(ph) + .0, 0, .056 + .035 * s - .10 * math.cos(ph) + .16 * math.sin(.55 * s))); self.mallet.rotation_mode = 'ZYX'; self.mallet.rotation_euler = (0, ph, math.pi); self.mallet.location.x -= .060; self.mallet.location.z -= .011
             self.fly(self.chips, u, D, lambda t: (-.034 + .068 * ((int(t * 2.4) * .37) % 1), 0, .115), (.0, -.12, .85), .22, count=150)
             self.look(mix((.42, -.60, .46), (.30, -.50, .38)) + h * .5, mix((-.02, 0, .235), (-.01, 0, .20)), 34, (0, -.015, .11), 4)
         elif one == 'joint':

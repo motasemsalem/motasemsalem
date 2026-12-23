@@ -34,6 +34,14 @@ export const FILMS = {
       { id: "varnish", len: 91, name: "الورنيش" }, { id: "hinge", len: 106, name: "المفصلات" }, { id: "hang", len: 110, name: "الكالون والتركيب" }, { id: "end", len: 101 },
     ],
   },
+  "water-trip": {
+    dir: "water", hook: ["مية الحنفية", "بتيجي منين؟"], end: ["رحلة طويلة", "عشان كوباية مية"],
+    shots: [
+      { id: "hook", len: 82 }, { id: "tank", len: 115, name: "الخزان والعوّامة" }, { id: "valve", len: 96, name: "المحبس العمومي" }, { id: "inside", len: 89, name: "جوه الماسورة" },
+      { id: "shaft", len: 91, name: "المنور" }, { id: "filter", len: 96, name: "الفلتر" }, { id: "heater", len: 96, name: "السخان" }, { id: "wall", len: 91, name: "ورا السيراميك" },
+      { id: "mixer", len: 101, name: "قلب الخلاط" }, { id: "aerator", len: 101, name: "شبكة الحنفية" }, { id: "end", len: 106 },
+    ],
+  },
 } satisfies Record<string, Film>;
 export type FilmId = keyof typeof FILMS;
 export const filmFrames = (id: FilmId) => FILMS[id].shots.reduce((a, s) => a + s.len, 0);
