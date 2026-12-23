@@ -1224,9 +1224,12 @@
   "id": "ed-sidelight",
   "facebook": {
    "id": "1189066640285315",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18083975732405653",
+   "state": "published"
+  },
   "at": "2026-12-23T18:00:00+02:00"
  },
  {
@@ -1281,9 +1284,12 @@
   "id": "tr-chat-column",
   "facebook": {
    "id": "1187383390453640",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18117548594186557",
+   "state": "published"
+  },
   "at": "2026-12-23T14:00:00+02:00"
  },
  {
@@ -1414,9 +1420,12 @@
   "at": "2026-12-23T21:00:00+02:00",
   "facebook": {
    "id": "2942368082786882",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null
+  "instagram": {
+   "id": "18185143987443834",
+   "state": "published"
+  }
  },
  {
   "id": "tr-tweet-silicone",
@@ -1480,5 +1489,32 @@
   },
   "instagram": null,
   "at": "2027-01-03T21:00:00+02:00"
+ },
+ {
+  "id": "reel-four-lights",
+  "at": "2026-12-24T21:00:00+02:00",
+  "facebook": {
+   "id": "1055536300917715",
+   "state": "scheduled"
+  },
+  "instagram": null
+ },
+ {
+  "id": "reel-behind-the-wall",
+  "at": "2026-12-25T21:00:00+02:00",
+  "facebook": {
+   "id": "1469656651904910",
+   "state": "scheduled"
+  },
+  "instagram": null
+ },
+ {
+  "id": "reel-small-room",
+  "at": "2026-12-26T21:00:00+02:00",
+  "facebook": {
+   "id": "1865309971177128",
+   "state": "scheduled"
+  },
+  "instagram": null
  }
 ]
