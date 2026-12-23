@@ -1496,6 +1496,17 @@ DAILY_REELS = [
 
 #ون_هاوس #نجارة #أبواب_خشب #خشب""",
     },
+    {
+        "id": "reel-unit-inside",
+        "file": "renders/reels/unit-inside.mp4",
+        "video": True,
+        "caption": """وحدة الحمام شكلها إيه من جوه؟ 👀
+فكّيناها قطعة قطعة: هيكل بورديوم مقاوم للمية، ومفصلات سوفت كلوز، وحوض، وصرف مستخبي ورا الضلف.
+
+تفضّل الوحدة بضلف ولا بأدراج؟ اكتبها في كومنت.
+
+#ون_هاوس #وحدات_حمام #بورديوم #حمامات""",
+    },
 ]
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS += [p for p in DAILY_REELS if os.path.exists(os.path.join(_ROOT, p["file"]))]  # not before its video is rendered
