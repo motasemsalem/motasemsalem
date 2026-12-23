@@ -85,6 +85,22 @@ def tape_picture(path):
     im.save(path)
 
 
+def spray():
+    """Water in the air: tiny drops that scatter the light, so they read white and half see-through on any background."""
+    m = bpy.data.materials.new('spray')
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    n.clear()
+    tr, df, gl, em, a, b, c, out = (n.new('ShaderNode' + k) for k in ('BsdfTransparent', 'BsdfDiffuse', 'BsdfGlossy', 'Emission', 'MixShader', 'MixShader', 'MixShader', 'OutputMaterial'))
+    df.inputs[0].default_value, em.inputs[0].default_value = (.93, .96, 1, 1), (.90, .95, 1, 1)
+    em.inputs[1].default_value, gl.inputs['Roughness'].default_value = .75, .08
+    a.inputs[0].default_value, b.inputs[0].default_value, c.inputs[0].default_value = .45, .25, .62
+    l.new(df.outputs[0], a.inputs[1]); l.new(em.outputs[0], a.inputs[2])
+    l.new(a.outputs[0], b.inputs[1]); l.new(gl.outputs[0], b.inputs[2])
+    l.new(tr.outputs[0], c.inputs[1]); l.new(b.outputs[0], c.inputs[2]); l.new(c.outputs[0], out.inputs[0])
+    return m
+
+
 class Wall:
     def __init__(self, shot):
         self.shot = shot
@@ -201,19 +217,15 @@ class Wall:
         k.rotation_euler = (-math.pi / 2, 0, 0)
         d = lathe('han', [(.001, -.018), (.008, -.018), (.0085, .0), (.0085, .10), (.0125, .17), (.0135, .26), (.012, .30), (.001, .302)], wood, h, 32, (1, 1, 1))
         d.rotation_euler = (0, math.radians(118), 0)
-        water = thin('water', '#eef7fb', .30)
+        water = spray()
         self.drops = []
         r = random.Random(7)
-        for i in range(420):
-            a = r.gauss(0, .55)
-            v = Vector((math.sin(a) * r.uniform(.3, 1.2), -r.uniform(.9, 2.6), r.uniform(-.1, 1.5)))
-            o = ball('dr', 1, (0, 0, 0), water, None, (1, 1, 1), 10)
-            self.drops.append((o, v, i / 420, r.uniform(.0010, .0032)))
-        self.jets = []  # the first hard jets, before they break into drops
-        for i in range(5):
-            a = r.uniform(-.7, .7)
-            q = tube('jet', .0016 + r.random() * .0012, water, None, 4)
-            self.jets.append((q, Vector((math.sin(a) * 1.0, -r.uniform(1.3, 2.4), r.uniform(.2, 1.2)))))
+        jets = [Vector((r.uniform(-.75, .55), -r.uniform(1.2, 2.3), r.uniform(.2, 1.5))) for _ in range(6)]  # it leaves as a few hard jets and breaks up
+        N = 1700
+        for i in range(N):
+            v = jets[i % 6] * r.uniform(.86, 1.08) + Vector([r.gauss(0, .09) for _ in range(3)]) if i % 5 else Vector((r.gauss(0, .6), -r.uniform(.6, 2.4), r.uniform(-.2, 1.5)))
+            o = ball('dr', 1, (0, 0, 0), water, None, (1, 1, 1), 8)
+            self.drops.append((o, v, r.random(), min(.0026, .0005 + r.expovariate(1700))))
         self.dof.aperture_fstop = 4
 
     def nail_at(self, u):
@@ -247,12 +259,7 @@ class Wall:
             vv = v * .8 + Vector((0, 0, -9.8)) * t
             o.rotation_euler = vv.to_track_quat('Z', 'Y').to_euler()
             q = rad * min(1, .5 + t * 4)
-            o.scale = (q, q, q * (1 + vv.length * 1.6))
-        for i, (o, v) in enumerate(self.jets):
-            L = min(.15, max(0, u - t0))
-            o.hide_render = L <= 0
-            w = v * (1 + .12 * math.sin(u * 31 + i * 2)) + Vector((.12 * math.sin(u * 23 + i), 0, .15 * math.sin(u * 27 + i * 3)))
-            set_tube(o, [NAIL + Vector((0, -.004, 0)) + w * s + Vector((0, 0, -4.9)) * s * s for s in (0, L / 3, L * 2 / 3, max(L, .001))])
+            o.scale = (q, q, q * (1 + vv.length * 2.2))
         k = inout(u / 3.35)
         shake = sum(math.exp(-(u - h) * 16) * .004 for h in hits if u >= h)
         c = Vector((NAIL.x + .34 - .10 * k, -.92 + .06 * k, NAIL.z + .13 + shake))
