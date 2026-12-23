@@ -19,6 +19,8 @@ import { BrandMotion, MOTION_FRAMES } from "./motion/BrandMotion";
 import { HOUSE_FILM_FPS, HOUSE_FILM_FRAMES, HouseFilm } from "./motion/HouseFilm";
 import { FIVE_MISTAKES_FRAMES, FiveMistakes } from "./motion/FiveMistakes";
 import { FOUR_LIGHTS_FRAMES, FourLights } from "./motion/FourLights";
+import { SMALL_ROOM_FRAMES, SmallRoom } from "./motion/SmallRoom";
+import { BEHIND_WALL_FRAMES, BehindWall } from "./motion/BehindWall";
 import "./theme";
 import timeline from "./timeline.json";
 
@@ -28,6 +30,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="HouseFilm" component={HouseFilm} durationInFrames={HOUSE_FILM_FRAMES} fps={HOUSE_FILM_FPS} width={1080} height={1920} defaultProps={{ score: "oud" as const }} />
       <Composition id="FiveMistakes" component={FiveMistakes} durationInFrames={FIVE_MISTAKES_FRAMES} fps={24} width={1080} height={1920} />
       <Composition id="FourLights" component={FourLights} durationInFrames={FOUR_LIGHTS_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ score: true }} />
+      <Composition id="SmallRoom" component={SmallRoom} durationInFrames={SMALL_ROOM_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ score: true }} />
+      <Composition id="BehindWall" component={BehindWall} durationInFrames={BEHIND_WALL_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ score: true }} />
       <Composition id="BrandMotion" component={BrandMotion} durationInFrames={MOTION_FRAMES} fps={30} width={1080} height={1920} />
       <Composition
         id="OneHouseReel"
