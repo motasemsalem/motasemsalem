@@ -23,3 +23,17 @@ export const Tag: React.FC<{ f: number; n?: string; text: string; says?: string;
     </div>
   );
 };
+
+// Two big lines for openings and closings: a navy one, then a red one when the voice reaches it.
+export const Big: React.FC<{ f: number; first: string; second: string; at: number; size?: number; from?: number }> = ({ f, first, second, at, size = 88, from = 0 }) => {
+  const a = from < 0 ? 1 : ramp(f, from, from + 10, easeOut);
+  const b = ramp(f, at, at + 10, backOut);
+  return (
+    <div dir="rtl" style={{ position: "absolute", top: 222, left: 0, right: 0, textAlign: "center", fontFamily: headingFont, fontWeight: 800 }}>
+      <div style={{ display: "inline-block", background: BRAND.navy, color: "white", borderRadius: 38, padding: "14px 52px 26px", fontSize: size, lineHeight: 1.4, opacity: a, transform: `translateY(${(1 - a) * -40}px)` }}>{first}</div>
+      <div style={{ marginTop: 14 }}>
+        <span style={{ display: "inline-block", background: BRAND.red, color: "white", borderRadius: 32, padding: "8px 44px 18px", fontSize: size * 0.8, lineHeight: 1.4, opacity: Math.min(1, b), transform: `scale(${0.7 + 0.3 * b})` }}>{second}</span>
+      </div>
+    </div>
+  );
+};
