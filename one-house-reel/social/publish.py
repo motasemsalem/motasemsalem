@@ -38,7 +38,7 @@ BY_ID = {p["id"]: p for p in POSTS}
 
 def graph(method, path, token=None, files=None, headers=None, data=None, **params):
     """Calls the Graph API with curl and returns the JSON, raising on an error."""
-    cmd = ["curl", "-sS", "-X", method, "--retry", "3", path if path.startswith("http") else f"{API}/{path}"]
+    cmd = ["curl", "-g", "-sS", "-X", method, "--retry", "3", path if path.startswith("http") else f"{API}/{path}"]
     if token:
         params["access_token"] = token
     if method == "GET":
@@ -52,7 +52,10 @@ def graph(method, path, token=None, files=None, headers=None, data=None, **param
         cmd += ["-H", f"{k}: {v}"]
     if data:
         cmd += ["--data-binary", f"@{data}"]
-    out = json.loads(subprocess.run(cmd, capture_output=True, text=True, check=True).stdout or "{}")
+    done = subprocess.run(cmd, capture_output=True, text=True)
+    if done.returncode:  # never raise with the command itself: it holds the access token
+        raise ConnectionError(f"{path.split('?')[0]}: curl failed ({done.returncode})")
+    out = json.loads(done.stdout or "{}")
     if "error" in out:
         raise RuntimeError(f"{path}: {out['error'].get('message')}")
     return out
