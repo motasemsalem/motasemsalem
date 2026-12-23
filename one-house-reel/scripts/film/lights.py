@@ -6,7 +6,7 @@ import sys
 import room as R
 from room import *
 
-SEC = 3.4
+SEC = 3.0
 
 
 class Lights(Room):
