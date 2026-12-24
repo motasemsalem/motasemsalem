@@ -8,7 +8,7 @@ from trend_sound import SR, lp, put, drum, room, foley, write
 
 BEAT = .64                                          # keep with BEAT in SameHouse.tsx (15.36 frames)
 B = lambda n: n * BEAT
-BANDS, DRAW, FRAME, PIPES, DONE, GRID, END, OUT = (B(n) for n in (2, 5, 10, 16, 22, 28, 35, 43))
+BANDS, DRAW, FRAME, PIPES, DONE, GRID, END, OUT = (B(n) for n in (2, 5, 10, 16, 22, 28, 35, 41))
 WIPE = B(1); T.N = N = int(OUT * SR); RNG = np.random.default_rng(11)
 BLOCK, TILE, HANDLE, SWITCH, WATER = (483409, 5.10, 5.20, 5.60), (585634, 7.0, 7.08, 7.85), (464567, 1.95, 2.02, 2.40), (788643, 0, .10, .23), (383714, 2.0, 2.02)
 CUES = [(*TILE, .30, -13, .8, 120, 9000, 0, .3)] \

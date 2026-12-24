@@ -7,7 +7,7 @@ import { BRAND, headingFont } from "../theme";
 // The three filmed worlds come from scripts/film/same.py. Every cue is counted in beats, so the cut can follow any track: change BEAT.
 const BEAT = 15.36; // the track: 93.75 to the minute, first beat at .187 s
 const b = (n: number) => Math.round(n * BEAT);
-const CUT = { bands: b(2), draw: b(5), frame: b(10), pipes: b(16), done: b(22), grid: b(28), end: b(35), out: b(43) };
+const CUT = { bands: b(2), draw: b(5), frame: b(10), pipes: b(16), done: b(22), grid: b(28), end: b(35), out: b(41) };
 export const SAME_FRAMES = CUT.out;
 const WIPE = b(1);
 // where the picture jumps close on the beat, in screen pixels
@@ -154,7 +154,7 @@ export const SameHouse: React.FC<{ fx: boolean; track: boolean }> = ({ fx, track
       {shots.map((s) => f >= s.from && f < s.to ? (
         <AbsoluteFill key={s.id} style={{ clipPath: wipe?.id === s.id ? (dir > 0 ? clip(-900, 0, wx, lean) : clip(wx, lean, 1980, 0)) : undefined }}>
           <AbsoluteFill style={jump(s.id, s.from) ?? { transform: `scale(${push(s.from, s.to) + kick(s.from)})`, transformOrigin: "50% 58%" }}>{s.id === "draw" ? s.el : <Sequence from={s.from} durationInFrames={s.to - s.from} layout="none">{s.el}</Sequence>}</AbsoluteFill>
-          <Label text={NAME[s.id] ?? ""} from={s.from + b(1)} dark={s.id === "frame"} />
+          {jump(s.id, s.from) ? null : <Label text={NAME[s.id] ?? ""} from={s.from + b(1)} dark={s.id === "frame" || s.id === "done"} />}
         </AbsoluteFill>
       ) : null)}
       {wipe ? <Line x={wx} lean={lean} id={wipe.id} f={f} /> : null}
