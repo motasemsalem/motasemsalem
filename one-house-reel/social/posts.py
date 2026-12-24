@@ -1413,6 +1413,20 @@ DAILY_REELS = [
 #ون_هاوس #سباكة #كهرباء #تشطيبات""",
     },
     {
+        "id": "reel-design-unit",
+        "file": "renders/reels/design-unit.mp4",
+        "video": True,
+        "caption": """صمّم وحدة حمامك بنفسك، وشوفها على حيطة حمامك قبل ما تطلبها 📱
+اختار اللون والخامة والمقاس، وافتح الكاميرا وحط الوحدة في مكانها.
+
+جرّب استوديو الوحدات من هنا:
+https://onehouse-eg.web.app/studio/unit
+
+هتختار أنهي لون؟ اكتبه في كومنت.
+
+#ون_هاوس #وحدات_حمام #ديكور #تصميم""",
+    },
+    {
         "id": "reel-same-house",
         "file": "renders/reels/same-house.mp4",
         "video": True,
