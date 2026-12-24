@@ -74,7 +74,7 @@ export const SmallRoom: React.FC<{ score: boolean }> = ({ score }) => (
     {MOVES.map((m, i) => <Sequence key={m.id} from={m.from} durationInFrames={m.to - m.from} layout="none"><Move i={i} /></Sequence>)}
     <Sequence from={408} layout="none"><Close /></Sequence>
     <Logo />
-    {score ? <Audio src={staticFile("music/small-room/score.mp3")} volume={0.4} /> : null}
+    {score ? <Audio src={staticFile("music/small-room/score.mp3")} /> : null}
     <Audio src={staticFile("music/small-room/foley.mp3")} />
     <Audio src={staticFile("music/small-room/voice.mp3")} />
   </AbsoluteFill>

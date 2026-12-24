@@ -92,8 +92,8 @@ export const Steps: React.FC<{ film: FilmId; score: boolean }> = ({ film, score 
         );
       })}
       <Logo />
-      {score ? <Audio src={staticFile(`music/${film}/score.mp3`)} volume={0.35} /> : null}
-      <Audio src={staticFile(`music/${film}/foley.mp3`)} />
+      {score ? <Audio src={staticFile(`music/${film}/score.mp3`)} /> : null}
+      <Audio src={staticFile(`music/${film}/foley.mp3`)} volume={1.6} />
       <Audio src={staticFile(`music/${film}/voice.mp3`)} />
     </AbsoluteFill>
   );

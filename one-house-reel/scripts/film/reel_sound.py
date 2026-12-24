@@ -257,11 +257,11 @@ REELS = {
         (802603, 7.0, 7.1, 8.3, 54.13, -22, 0.6, 150, 6000, 0.15999999999999998, 0.1),
         (833567, 0, 0, 4.4, 55.39, -26, 1, 300, 9000, 0, 0),
     ]),
-    'four-lights': (20.33, .30, 17.79, [
+    'four-lights': (20.33, .30, 14.93, [
         *[(*SWITCH, t, -17, 1 + .04 * i, 150, 9000, -.2 + .13 * i, .15) for i, t in enumerate((.05, 1.04, 2.08, 3.12))],
         *[(*SWITCH, t + .22, -13, 1, 120, 9000, p, .18) for t, p in ((4.375, 0), (7.083, -.2), (10.083, .3), (12.917, .3))],
     ]),
-    'itemized-quote': (26.65, .30, 12.61, [
+    'itemized-quote': (26.65, .30, 11.46, [
         (802603, 8.40, 8.50, 9.60, .35, -24, 1, 250, 9000, 0, .08),
         (802603, 7.00, 7.10, 8.30, 8.15, -18, .9, 250, 9000, -.2, .10),                                              # the page is swept off
         (104002, .20, .25, .60, 9.20, -18, .8, 50, 5000, .3, .18), (245922, .05, .10, .30, 9.53, -21, 1.1, 120, 8000, .3, .15), (829756, .35, .45, .90, 9.86, -19, 1.3, 90, 7000, .3, .15),
@@ -271,7 +271,7 @@ REELS = {
         *[(788643, 0, .10, .23, 18.42 + .36 * i, -20, 1 + .04 * i, 150, 9000, .2, .1) for i in range(5)],           # ticks
         (802603, 7.00, 7.10, 7.95, 20.70, -21, 1, 250, 9000, .1, .08),                                              # the signature
     ]),
-    'extra-floor': (29.33, .30, 1.58, [
+    'extra-floor': (29.33, .30, 0.79, [
         (245922, .05, .10, 1.15, .75, -24, .7, 120, 8000, 0, .22),                                                  # the new floor hangs there
         (802603, 7.00, 7.10, 8.30, 5.40, -25, .8, 250, 9000, .2, .10),                                               # the walls clear
         (321477, 0, .02, .90, 9.33, -10, .55, 35, 5000, 0, .35), (429402, .74, .80, 1.90, 9.36, -15, .6, 40, 5000, .1, .35),  # it lands
@@ -282,7 +282,7 @@ REELS = {
         (321477, 0, .02, .90, 21.55, -16, .8, 40, 5000, 0, .3),                                                     # and the floor sits
         (788643, 0, .10, .23, 23.10, -17, 1, 150, 9000, .2, .15),
     ]),
-    'small-room': (19.75, .30, 19.44, [
+    'small-room': (19.75, .30, 18.83, [
         (802603, 7.00, 7.10, 8.30, 4.95, -22, .8, 250, 9000, -.3, .12),                                             # the curtain runs up, then down
         (802603, 8.40, 8.50, 9.60, 5.75, -21, .7, 200, 9000, -.3, .12),
         (849892, 4.90, 5.00, 5.09, 8.55, -22, .8, 60, 5000, 0, .15), (104002, .70, .75, 1.40, 8.85, -18, .8, 40, 4000, -.05, .20), (104002, .20, .25, .60, 9.25, -20, 1, 60, 5000, .1, .20),  # sofa, table
@@ -290,7 +290,7 @@ REELS = {
         (676610, 2.35, 2.50, 3.45, 13.95, -24, 1.2, 300, 8000, -.3, .2), (676610, 4.50, 4.65, 5.90, 14.75, -25, 1.2, 300, 8000, .3, .2),  # paint
         (788643, 0, .10, .23, 17.15, -20, 1, 150, 9000, 0, .1),
     ]),
-    'behind-the-wall': (20.08, .30, 19.93, [
+    'behind-the-wall': (20.08, .30, 19.32, [
         (676610, 2.35, 2.50, 3.45, 1.50, -21, 1, 200, 8000, .1, .22),                                              # the plaster comes away
         (676610, 2.35, 2.50, 3.45, 6.55, -20, 1, 200, 8000, -.3, .22), (676610, 4.50, 4.65, 5.90, 7.45, -21, 1, 200, 8000, .3, .22),  # and is put back
         (708024, 2.40, 2.50, 2.85, 9.575, -13, 1, 60, 9000, -.1, .22), (708024, 2.82, 2.90, 3.30, 10.095, -12, 1, 60, 9000, -.1, .22), (708024, 4.27, 4.35, 4.80, 10.575, -10, 1, 60, 9000, -.1, .25),  # three blows
@@ -310,13 +310,39 @@ LINES = {'unit-inside': [(0, 0.2), (2.86, 3.62), (6.56, 8.03), (10.1, 12.24), (1
          'one-room': [(0, 0.2), (3.24, 3.78), (6.6, 8.07), (10.36, 12.28), (13.72, 16.49), (16.84, 20.91), (19.8, 24.12), (23.88, 28.7), (28.16, 33.7), (31.36, 38.7), (33.8, 42.28), (36.4, 46.28), (40.3, 51.28), (42.48, 55.49)]}
 
 
+def onset(x, a):
+    """Where the word nearest to second a really begins: the end of the silence before it, so no word is cut in two."""
+    w = int(.01 * SR)
+    for i in range(int((a + .06) * 100), max(0, int((a - .6) * 100)), -1):
+        if np.sqrt((x[i * w:(i + 1) * w] ** 2).mean()) < .002:
+            return (i + 1) / 100
+    return a
+
+
+def smooth(v, seconds):
+    n = int(seconds * 100); k = np.hanning(n + 2)[1:-1]
+    return np.convolve(np.pad(v, n, 'edge'), k / k.sum(), 'same')[n:-n]
+
+
+def bed(name, x, v):
+    """Levels the score and lets it breathe with the voice: -28 dB under a line, -20 dB when nobody speaks, so a pause never sounds like the sound dropped out."""
+    w = SR // 100; n = len(x) // w
+    rms = lambda y: np.sqrt((y[:n * w].reshape(n, w, 2) ** 2).mean((1, 2)))
+    level = 20 * np.log10(np.sqrt(smooth(rms(x) ** 2, 3)) + 1e-5)
+    talk = np.convolve(rms(v) > .01, np.ones(31), 'same') > 0          # bridges the gaps between words
+    want = smooth(np.where(talk, -28., -20.), .5)
+    gain = np.clip(want - level, -24, 14)
+    g = np.interp(np.arange(len(x)) / w, np.arange(n), 10 ** (gain / 20))
+    return x * g[:, None]
+
+
 def voice(name, length, at):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{ROOT}/public/voiceover/{name}/voice.mp3', '-af', 'highpass=f=70,loudnorm=I=-15:TP=-1.5:LRA=9', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     x, out = np.frombuffer(raw, np.float32).astype(float), np.zeros(int(length * SR))
     if name in LINES:
-        cut = [a for a, _ in LINES[name]] + [len(x) / SR]
-        for (a, t), b in zip(LINES[name], cut[1:]):
-            y = x[max(0, int((a - .03) * SR)):int((b - .03) * SR)].copy(); n = int(.012 * SR)
+        cut = [onset(x, a) for a, _ in LINES[name]] + [len(x) / SR + .05]
+        for (_, t), a, b in zip(LINES[name], cut, cut[1:]):
+            y = x[max(0, int((a - .05) * SR)):int((b - .05) * SR)].copy(); n = int(.012 * SR)
             y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n)
             q = int(t * SR); y = y[:len(out) - q]; out[q:q + len(y)] += y
         return np.repeat(out[:, None], 2, 1)
@@ -327,7 +353,12 @@ def voice(name, length, at):
 
 
 def score(name, length, start):
-    x = load(f'{SRC}/{name}.wav', 2)[int(start * SR):][:int(length * SR)].copy()
+    x = load(f'{SRC}/{name}.wav', 2)
+    k = int(3.5 * SR); room = np.random.default_rng(1).normal(size=(k, 2)) * np.exp(-6.9 * np.arange(k) / SR / 3)[:, None]    # a hall's ring, so the rests between phrases are not holes
+    m = 1 << int(np.ceil(np.log2(len(x) + k)))
+    wet = np.fft.irfft(np.fft.rfft(x, m, 0) * np.fft.rfft(room, m, 0), m, 0)
+    x = np.concatenate([x, np.zeros((k, 2))]); x += wet[:len(x)] * .45 * np.sqrt((x ** 2).mean() / (wet[:len(x)] ** 2).mean())
+    x = x[int(start * SR):][:int(length * SR)].copy()
     n = int(.03 * SR)
     x[:n] *= np.linspace(0, 1, n)[:, None]
     n = int(1.0 * SR)
@@ -341,4 +372,5 @@ if __name__ == '__main__':
     out = f'{ROOT}/public/music/{name}'
     write('voice', voice(name, length, at), out); write('foley', foley(cues, length), out)
     if os.path.exists(f'{SRC}/{name}.wav'):
-        write('score', score(name, length, start), out)
+        m = score(name, length, start)
+        write('score', bed(name, m, voice(name, length, at)), out)

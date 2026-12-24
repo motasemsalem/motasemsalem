@@ -75,7 +75,7 @@ export const FourLights: React.FC<{ score: boolean }> = ({ score }) => (
     {LOOKS.map((l, i) => <Sequence key={l.name} from={AT[i]} durationInFrames={AT[i + 1] - AT[i]} layout="none"><Look i={i} /></Sequence>)}
     <Sequence from={AT[4]} layout="none"><Close /></Sequence>
     <Logo />
-    {score ? <Audio src={staticFile("music/four-lights/score.mp3")} volume={0.4} /> : null}
+    {score ? <Audio src={staticFile("music/four-lights/score.mp3")} /> : null}
     <Audio src={staticFile("music/four-lights/foley.mp3")} />
     <Audio src={staticFile("music/four-lights/voice.mp3")} />
   </AbsoluteFill>

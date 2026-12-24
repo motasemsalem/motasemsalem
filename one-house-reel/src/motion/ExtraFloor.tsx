@@ -46,7 +46,7 @@ export const ExtraFloor: React.FC<{ score: boolean }> = ({ score }) => {
       {s.tag ? <Tag f={s.id === "sink" ? u + 20 : u} {...s.tag} at={s.id === "sink" ? 22 : s.tag.at} /> : null}
       {s.id === "end" ? <Big f={u} first="ابعتلنا كلمة «معاينة»" second="والمهندس يجيلك" at={49} size={80} /> : null}
       <Logo />
-      {score ? <Audio src={staticFile("music/extra-floor/score.mp3")} volume={0.4} /> : null}
+      {score ? <Audio src={staticFile("music/extra-floor/score.mp3")} /> : null}
       <Audio src={staticFile("music/extra-floor/foley.mp3")} />
       <Audio src={staticFile("music/extra-floor/voice.mp3")} />
     </AbsoluteFill>

@@ -39,7 +39,7 @@ export const ItemizedQuote: React.FC<{ score: boolean }> = ({ score }) => {
       {f >= 428 && f < 523 ? <Tag f={f - 428} text="المقايسة بند بند" says="قبل ما تمضي" at={62} /> : null}
       {f >= 523 ? <Big f={f - 523} first="ابعتلنا كلمة «معاينة»" second="والمهندس يجيلك" at={45} size={80} /> : null}
       <Logo />
-      {score ? <Audio src={staticFile("music/itemized-quote/score.mp3")} volume={0.4} /> : null}
+      {score ? <Audio src={staticFile("music/itemized-quote/score.mp3")} /> : null}
       <Audio src={staticFile("music/itemized-quote/foley.mp3")} />
       <Audio src={staticFile("music/itemized-quote/voice.mp3")} />
     </AbsoluteFill>

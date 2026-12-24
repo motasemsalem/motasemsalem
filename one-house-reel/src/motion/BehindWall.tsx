@@ -1,6 +1,6 @@
 import { Audio, Video } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame } from "remotion";
-import { backOut, clamp, easeInOut, easeOut, ramp } from "../cues";
+import { backOut, easeInOut, easeOut, ramp } from "../cues";
 import { BRAND, headingFont } from "../theme";
 import { Logo, Tag } from "./ReelParts";
 import { interpolate } from "remotion";
@@ -95,7 +95,7 @@ export const BehindWall: React.FC<{ score: boolean }> = ({ score }) => {
       </Sequence>
       <Sequence from={404} layout="none"><Close /></Sequence>
       <Logo />
-      {score ? <Audio src={staticFile("music/behind-the-wall/score.mp3")} volume={(n) => interpolate(n, [0, 460, 482], [0.4, 0.4, 0.6], clamp)} /> : null}
+      {score ? <Audio src={staticFile("music/behind-the-wall/score.mp3")} /> : null}
       <Audio src={staticFile("music/behind-the-wall/foley.mp3")} />
       <Audio src={staticFile("music/behind-the-wall/voice.mp3")} />
     </AbsoluteFill>
