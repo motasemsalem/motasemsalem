@@ -9,7 +9,7 @@ from sound import ROOT, SR, SRC, foley, load, write
 SWITCH = (788643, 0, .10, .23)
 # reel: seconds, second the voice starts, second the score's file starts from, cues (see sound.py)
 REELS = {
-    'unit-inside': (41.08, .20, 0, [
+    'unit-inside': (41.08, .20, 19.96, [
         (585634, 7.0, 7.08, 7.85, 3.57, -24, 1.3, 200, 8000, -0.3, 0.2),
         (585634, 7.0, 7.08, 7.85, 3.79, -24, 1.3800000000000001, 200, 8000, -0.15, 0.2),
         (585634, 7.0, 7.08, 7.85, 4.01, -24, 1.46, 200, 8000, 0.0, 0.2),
