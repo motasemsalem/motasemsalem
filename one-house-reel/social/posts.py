@@ -1413,6 +1413,17 @@ DAILY_REELS = [
 #ون_هاوس #سباكة #كهرباء #تشطيبات""",
     },
     {
+        "id": "reel-same-house",
+        "file": "renders/reels/same-house.mp4",
+        "video": True,
+        "caption": """بيت واحد في ٤ عوالم 🏠
+الرسم، الهيكل، التأسيس، التشطيب. كل حاجة حواليه بتتغير، والشباك الأحمر مكانه من أول خط على الورق.
+
+إنت بيتك وصل لأنهي مرحلة؟
+
+#ون_هاوس #بناء #تشطيبات #هندسة""",
+    },
+    {
         "id": "reel-small-room",
         "file": "renders/reels/small-room.mp4",
         "video": True,
