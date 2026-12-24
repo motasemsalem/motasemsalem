@@ -49,7 +49,7 @@ const Sheet: React.FC<{ x: number; y: number; w: number; h: number; rot: number;
 // the pencil goes where the lines are being drawn
 const TIP: [number, number, number][] = [[-4, 1180, 1400], [4, 158, 1270], [9, 158, 870], [14, 456, 545], [19, 700, 800], [24, 750, 770], [29, 940, 960], [33, 300, 1240], [38, 420, 760], [43, 620, 1500], [50, 940, 1560], [58, 905, 1420]];
 const Desk: React.FC<{ t: number; children: React.ReactNode }> = ({ t, children }) => {
-  const tip = (i: 1 | 2) => { const n = TIP.findIndex((q) => q[0] > t); if (n < 0) return TIP[TIP.length - 1][i]; const a = TIP[Math.max(0, n - 1)], c = TIP[n]; return a[i] + (c[i] - a[i]) * ramp(t, a[0], c[0], easeInOut); };
+  const tip = (i: 1 | 2) => { const n = TIP.findIndex((q) => q[0] > t); if (n < 0) return TIP[TIP.length - 1][i]; if (n === 0) return TIP[0][i]; const a = TIP[Math.max(0, n - 1)], c = TIP[n]; return a[i] + (c[i] - a[i]) * ramp(t, a[0], c[0], easeInOut); };
   const busy = t < 56 ? 1 : 0, turn = ramp(t, 16, 40, easeInOut) * 360, away = ramp(t, 44, 54, easeInOut), into = (a: number) => 1 - ramp(t, a, a + 12, backOut);
   return (
     <AbsoluteFill style={{ backgroundImage: `url(${staticFile("reels/same/wood.jpg")})`, backgroundSize: "1100px" }}>

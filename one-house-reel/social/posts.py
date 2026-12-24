@@ -1427,6 +1427,25 @@ https://onehouse-eg.web.app/studio/unit
 #ون_هاوس #وحدات_حمام #ديكور #تصميم""",
     },
     {
+        "id": "reel-studio-guide",
+        "file": "renders/reels/studio-guide.mp4",
+        "video": True,
+        "caption": """إزاي تصمّم وحدة حمامك من موبايلك؟ ٦ خطوات 👇
+١. اختار فكرة جاهزة
+٢. حدّد المقاس
+٣. غيّر الواجهة واللون والحوض والمقابض
+٤. افتحها وشوفها من جوّه
+٥. افتح الكاميرا وشوفها في حمامك
+٦. اطلبها
+
+الاستوديو من هنا:
+https://onehouse-eg.web.app/studio/unit
+
+احفظ الفيديو لحد ما تيجي تجدّد حمامك.
+
+#ون_هاوس #وحدات_حمام #ديكور #حمامات""",
+    },
+    {
         "id": "reel-same-house",
         "file": "renders/reels/same-house.mp4",
         "video": True,

@@ -22,6 +22,7 @@ import { FOUR_LIGHTS_FRAMES, FourLights } from "./motion/FourLights";
 import { ITEMIZED_FRAMES, ItemizedQuote } from "./motion/ItemizedQuote";
 import { EXTRA_FLOOR_FRAMES, ExtraFloor } from "./motion/ExtraFloor";
 import { DESIGN_FRAMES, DesignUnit } from "./motion/DesignUnit";
+import { GUIDE_FRAMES, StudioGuide } from "./motion/StudioGuide";
 import { SAME_FRAMES, SameHouse } from "./motion/SameHouse";
 import { filmFrames, Steps } from "./motion/Steps";
 import { SMALL_ROOM_FRAMES, SmallRoom } from "./motion/SmallRoom";
@@ -37,6 +38,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="FourLights" component={FourLights} durationInFrames={FOUR_LIGHTS_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ score: true }} />
       <Composition id="SmallRoom" component={SmallRoom} durationInFrames={SMALL_ROOM_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ score: true }} />
       <Composition id="DesignUnit" component={DesignUnit} durationInFrames={DESIGN_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ fx: false, voice: false }} />
+      <Composition id="StudioGuide" component={StudioGuide} durationInFrames={GUIDE_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ sound: false }} />
       <Composition id="SameHouse" component={SameHouse} durationInFrames={SAME_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ fx: false, track: false }} />
       <Composition id="OneRoom" component={Steps} durationInFrames={filmFrames("one-room")} fps={24} width={1080} height={1920} defaultProps={{ film: "one-room" as const, score: true }} />
       <Composition id="BathLayers" component={Steps} durationInFrames={filmFrames("bath-layers")} fps={24} width={1080} height={1920} defaultProps={{ film: "bath-layers" as const, score: true }} />
