@@ -20,6 +20,7 @@ RED = '#e0000e'
 TYPE = json.load(open(f'{ROOT}/scripts/film/type.json'))
 RIDGE = Vector((-.20, .55, 1.70))       # what the block lands on
 BLOCK = Vector((2.10, .80, 1.10))       # its size
+BIG = dict(x0=-.92, x1=.52, y0=0, y1=1.35, w=.94, rise=.72); SMALL = dict(x0=-.02, x1=.94, y0=-.52, y1=.75, w=.70, rise=.48)      # the two gables
 SUB = 2                                 # keys per frame
 
 
@@ -80,7 +81,6 @@ class Trend:
     # ---------- the house: two gables, as in the logo ----------
     def house(self):
         g = self.h = empty('house'); self.tiles = []; self.lit_in = []
-        BIG = dict(x0=-.92, x1=.52, y0=0, y1=1.35, w=.94, rise=.72); SMALL = dict(x0=-.02, x1=.94, y0=-.52, y1=.75, w=.70, rise=.48)
         slab('pl', (-1.02, -.10, 0), (.98, 1.42, .07), self.stone, .008, g); slab('pl', (-.10, -.62, 0), (1.04, .6, .07), self.stone, .008, g); slab('st', (-.80, -.34, 0), (-.28, -.09, .035), self.stone, .006, g); slab('st', (-.76, -.24, 0), (-.32, -.09, .068), self.stone, .006, g)
         for B in (BIG, SMALL):
             c = (B['x0'] + B['x1']) / 2; prism('wall', [(B['x0'], .07), (B['x1'], .07), (B['x1'], B['w']), (c, B['w'] + B['rise']), (B['x0'], B['w'])], B['y0'], B['y1'], self.white, g)

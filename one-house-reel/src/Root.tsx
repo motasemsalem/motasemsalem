@@ -21,6 +21,7 @@ import { FIVE_MISTAKES_FRAMES, FiveMistakes } from "./motion/FiveMistakes";
 import { FOUR_LIGHTS_FRAMES, FourLights } from "./motion/FourLights";
 import { ITEMIZED_FRAMES, ItemizedQuote } from "./motion/ItemizedQuote";
 import { EXTRA_FLOOR_FRAMES, ExtraFloor } from "./motion/ExtraFloor";
+import { SAME_FRAMES, SameHouse } from "./motion/SameHouse";
 import { filmFrames, Steps } from "./motion/Steps";
 import { SMALL_ROOM_FRAMES, SmallRoom } from "./motion/SmallRoom";
 import { BEHIND_WALL_FRAMES, BehindWall } from "./motion/BehindWall";
@@ -34,6 +35,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="FiveMistakes" component={FiveMistakes} durationInFrames={FIVE_MISTAKES_FRAMES} fps={24} width={1080} height={1920} />
       <Composition id="FourLights" component={FourLights} durationInFrames={FOUR_LIGHTS_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ score: true }} />
       <Composition id="SmallRoom" component={SmallRoom} durationInFrames={SMALL_ROOM_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ score: true }} />
+      <Composition id="SameHouse" component={SameHouse} durationInFrames={SAME_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ fx: false }} />
       <Composition id="OneRoom" component={Steps} durationInFrames={filmFrames("one-room")} fps={24} width={1080} height={1920} defaultProps={{ film: "one-room" as const, score: true }} />
       <Composition id="BathLayers" component={Steps} durationInFrames={filmFrames("bath-layers")} fps={24} width={1080} height={1920} defaultProps={{ film: "bath-layers" as const, score: true }} />
       <Composition id="WoodDoor" component={Steps} durationInFrames={filmFrames("wood-door")} fps={24} width={1080} height={1920} defaultProps={{ film: "wood-door" as const, score: true }} />

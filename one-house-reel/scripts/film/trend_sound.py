@@ -1,6 +1,6 @@
 """Sound for the red trend film: a drum score written for its cuts, over real recordings of brick, tile and metal.
 
-    python3 scripts/film/trend_sound.py     writes public/music/trend/{foley,score}.mp3
+    python3 scripts/film/trend_sound.py     writes public/music/trend/{foley,score,fx}.mp3; fx is the effects alone, for a film that gets its own track later
 """
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -65,5 +65,20 @@ def score():
     return x * .8 / np.abs(x).max()
 
 
+def room(x, amount, tail=1.6, tone=3800):
+    k = int(tail * SR); ir = np.random.default_rng(3).normal(0, 1, (k, 2)) * np.exp(-np.arange(k) / SR * 4.5 / tail * 1.6)[:, None]; ir = np.stack([lp(ir[:, c], tone) for c in (0, 1)], 1); ir /= np.sqrt((ir ** 2).sum(0))
+    return x + amount * np.stack([fftconvolve(x[:, c], ir[:, c])[:len(x)] for c in (0, 1)], 1)
+
+
+def fx():
+    """Weight for the picture, no notes: skin and stone thumps under the recordings."""
+    d = np.zeros((N, 2))
+    for t, f, g, dur in [(BOOM + .10, 60, .55, 1.0)] + [(ONE + .16 + k * .055, 78 - 4 * k, .34, .4) for k in range(3)] + [(HOUSE + .16 + k * .055, 84 - 4 * k, .28, .35) for k in range(5)] + [(HIT, 36, 1.0, 1.6), (BREAK, 33, 1.15, 2.0), (WORD + .14, 42, .7, 1.2)]: put(d, drum(f * 3, f, dur, .55, int(t * 50)), t, g)
+    t = np.arange(int((BREAK - HIT) * SR)) / SR; g = np.zeros(len(t))      # the slab straining: stone grinding, closer and closer clicks
+    for k in range(34): a = 1 - (1 - k / 34) ** 1.8; i = int(a * (len(t) - 2000)); n = 900; g[i:i + n] += RNG.normal(0, 1, n) * np.exp(-np.arange(n) / 130) * (.25 + .75 * k / 34)
+    put(d, lp(g, [300, 5200], 'band') + .10 * lp(RNG.normal(0, 1, len(t)), [60, 260], 'band') * (t / t[-1]) ** 1.5 * 4, HIT, .42)
+    x = room(foley(CUES, L) * 1.5 + d * .62, .5); x = np.tanh(x * 1.25); n = int(.25 * SR); x[-n:] *= np.linspace(1, 0, n)[:, None]; return x * .82 / np.abs(x).max()
+
+
 if __name__ == '__main__':
-    out = f'{ROOT}/public/music/trend'; write('foley', foley(CUES, L), out); write('score', score(), out)
+    out = f'{ROOT}/public/music/trend'; write('foley', foley(CUES, L), out); write('score', score(), out); write('fx', fx(), out)
