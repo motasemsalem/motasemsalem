@@ -1236,9 +1236,12 @@
   "id": "ed-weldrebar",
   "facebook": {
    "id": "1189066680285311",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "17919809016485199",
+   "state": "published"
+  },
   "at": "2026-12-24T18:00:00+02:00"
  },
  {
@@ -1494,15 +1497,6 @@
   "instagram": null
  },
  {
-  "id": "reel-one-room",
-  "at": "2026-12-29T21:00:00+02:00",
-  "facebook": {
-   "id": "1905198654161260",
-   "state": "scheduled"
-  },
-  "instagram": null
- },
- {
   "id": "ed-marblestain",
   "at": "2026-12-30T18:00:00+02:00",
   "facebook": {
@@ -1594,5 +1588,23 @@
    "state": "published"
   },
   "at": "2026-12-24T18:21:27+02:00"
+ },
+ {
+  "id": "reel-studio-guide",
+  "at": "2026-12-29T21:00:00+02:00",
+  "facebook": {
+   "id": "2408282463300922",
+   "state": "scheduled"
+  },
+  "instagram": null
+ },
+ {
+  "id": "reel-one-room",
+  "at": "2027-01-04T21:00:00+02:00",
+  "facebook": {
+   "id": "1789976242071573",
+   "state": "scheduled"
+  },
+  "instagram": null
  }
 ]
