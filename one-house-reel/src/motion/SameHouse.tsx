@@ -5,9 +5,9 @@ import { BRAND, headingFont } from "../theme";
 
 // «نفس البيت»: a glowing line passes over one house and changes the whole world round it; the red window never changes.
 // The three filmed worlds come from scripts/film/same.py. Every cue is counted in beats, so the cut can follow any track: change BEAT.
-const BEAT = 15.2;
+const BEAT = 15.36; // the track: 93.75 to the minute, first beat at .187 s
 const b = (n: number) => Math.round(n * BEAT);
-const CUT = { bands: b(1), draw: b(4), frame: b(9), pipes: b(15), done: b(21), grid: b(27), end: b(31), out: b(37) };
+const CUT = { bands: b(2), draw: b(5), frame: b(10), pipes: b(16), done: b(22), grid: b(28), end: b(35), out: b(43) };
 export const SAME_FRAMES = CUT.out;
 const WIPE = b(1);
 // where the picture jumps close on the beat, in screen pixels
@@ -125,7 +125,7 @@ const Label: React.FC<{ text: string; from: number; dark?: boolean }> = ({ text,
   return f < 0 ? null : <div style={{ position: "absolute", top: 268, left: 0, right: 0, textAlign: "center", fontFamily: headingFont, fontWeight: 900, fontSize: 168, lineHeight: 1.3, color: dark ? BRAND.navy : "white", transform: `translateY(${(1 - k) * 60}px) scale(${0.86 + 0.14 * k})`, opacity: Math.min(1, k * 1.4) }}>{text}</div>;
 };
 
-export const SameHouse: React.FC<{ fx: boolean }> = ({ fx }) => {
+export const SameHouse: React.FC<{ fx: boolean; track: boolean }> = ({ fx, track }) => {
   const f = useCurrentFrame();
   const shots: { id: World; from: number; to: number; el: React.ReactNode }[] = [
     { id: "draw", from: CUT.draw, to: CUT.frame + WIPE, el: <Drawing t={f - CUT.draw - 6} /> },
@@ -170,7 +170,8 @@ export const SameHouse: React.FC<{ fx: boolean }> = ({ fx }) => {
         </div>
         <div style={{ position: "absolute", top: 1420, left: 0, right: 0, textAlign: "center", opacity: ramp(e, b(2), b(2) + 6), transform: `translateY(${(1 - ramp(e, b(2), b(2) + 10, backOut)) * 70}px)` }}><span style={{ display: "inline-block", background: "white", borderRadius: 40, padding: "26px 44px 18px" }}><Img src={staticFile("brand/logo-color.png")} style={{ height: 190 }} /></span></div>
       </AbsoluteFill> : null}
-      {fx ? <Audio src={staticFile("music/same/fx.mp3")} /> : null}
+      {track ? <Audio src={staticFile("music/same/track.mp3")} startFrom={Math.round(0.187 * 24)} volume={(n) => 0.9 * (1 - ramp(n, CUT.out - 26, CUT.out - 1))} /> : null}
+      {fx ? <Audio src={staticFile("music/same/fx.mp3")} volume={track ? 0.55 : 1} /> : null}
     </AbsoluteFill>
   );
 };

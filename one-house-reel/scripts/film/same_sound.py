@@ -6,9 +6,9 @@ import numpy as np
 import trend_sound as T
 from trend_sound import SR, lp, put, drum, room, foley, write
 
-BEAT = 15.2 / 24                                          # keep with BEAT in SameHouse.tsx (15.2 frames)
+BEAT = .64                                          # keep with BEAT in SameHouse.tsx (15.36 frames)
 B = lambda n: n * BEAT
-BANDS, DRAW, FRAME, PIPES, DONE, GRID, END, OUT = (B(n) for n in (1, 4, 9, 15, 21, 27, 31, 37))
+BANDS, DRAW, FRAME, PIPES, DONE, GRID, END, OUT = (B(n) for n in (2, 5, 10, 16, 22, 28, 35, 43))
 WIPE = B(1); T.N = N = int(OUT * SR); RNG = np.random.default_rng(11)
 BLOCK, TILE, HANDLE, SWITCH, WATER = (483409, 5.10, 5.20, 5.60), (585634, 7.0, 7.08, 7.85), (464567, 1.95, 2.02, 2.40), (788643, 0, .10, .23), (383714, 2.0, 2.02)
 CUES = [(*TILE, .30, -13, .8, 120, 9000, 0, .3)] \
@@ -16,7 +16,7 @@ CUES = [(*TILE, .30, -13, .8, 120, 9000, 0, .3)] \
     + [(*WATER, 5.4, PIPES + .45, -15, .8, 100, 7000, -.4, .2), (*WATER, 4.6, PIPES + 1.5, -20, 1.2, 250, 10000, .1, .2)] \
     + [(*SWITCH, PIPES + t, -13, 1.1, 200, 9000, p, .15) for t, p in ((2.3, .3), (2.4, -.4), (2.6, -.1), (2.9, .3))] \
     + [(*HANDLE, DONE + 1.22 + i * .12, -13 - i, 1 + .1 * i, 150, 9000, -.3 + .2 * i, .2) for i in range(4)] + [(*SWITCH, DONE + 2.80, -8, 1, 150, 9000, .1, .25)] \
-    + [(*TILE, GRID + BEAT * i, -11, .9 + .12 * i, 150, 9000, (-.4, .4)[i % 2], .2) for i in range(4)] + [(*BLOCK, END + B(1) + .12, -8, .5, 35, 6000, 0, .35), (*SWITCH, END + B(2) + .1, -12, .8, 120, 8000, 0, .3)]
+    + [(*TILE, GRID + BEAT * i, -11, (.9 + .1 * (i % 4)), 150, 9000, (-.4, .4)[i % 2], .2) for i in range(7)] + [(*BLOCK, END + B(1) + .12, -8, .5, 35, 6000, 0, .35), (*SWITCH, END + B(2) + .1, -12, .8, 120, 8000, 0, .3)]
 
 
 def line(dur, left, seed=0, f=92):
@@ -46,7 +46,7 @@ def fx():
     t = np.arange(int(3.2 * SR)) / SR; hum = np.tanh(1.8 * (np.sin(2 * np.pi * 50 * t) + .6 * np.sin(2 * np.pi * 100 * t) + .25 * np.sin(2 * np.pi * 300 * t))) * np.minimum(1, t / .5) * np.minimum(1, (3.2 - t) / .4); put(d, hum, PIPES + 1.6, .055)
     put(d, roller(1.5), DONE + .30, .34, -.2)
     for t, g, f in ((.02, .55, 60), (END, .8, 44), (END + B(1) + .10, 1.0, 38), (END + B(2) + .1, .5, 52)): put(d, drum(f * 3, f, 1.2, .4, int(t * 9)), t, g)
-    for i in range(4): put(d, drum(150, 56 + 4 * i, .45, .5, 20 + i), GRID + BEAT * i, .5)
+    for i in range(7): put(d, drum(150, 56 + 4 * (i % 4), .45, .5, 20 + i), GRID + BEAT * i, .5)
     x = room(foley(CUES, OUT)[:N] * 1.6 + d * .62, .40); x = np.tanh(x * 1.2); n = int(.6 * SR); x[-n:] *= np.linspace(1, 0, n)[:, None]; return x * .82 / np.abs(x).max()
 
 
