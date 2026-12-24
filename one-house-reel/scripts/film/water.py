@@ -95,11 +95,11 @@ class Water:
 
     def soft(self, m, v): next(n for n in m.node_tree.nodes if n.type == 'LAYER_WEIGHT').inputs[0].default_value = v
 
-    def set_(self, g, lights, back=True, col=None):
+    def set_(self, g, lights, back=True, col=None, far=1.6):
         """A dark studio round a section, with a warm key and a cool edge."""
         if back:
             m = mat('st' + col[1:], col, .9) if col else self.studio
-            slab('sb', (-4, 1.6, -3), (4, 1.7, 4), m, .01, g); slab('sf', (-4, -4, -3.1), (4, 1.7, -3), m, .01, g)
+            w, lo = (4, -3) if far < 2 else (14, -12); slab('sb', (-w, far, lo), (w, far + .1, w), m, .01, g); slab('sf', (-w, -4, lo - .1), (w, far + .1, lo), m, .01, g)
         for i, (loc, to, e, size, c) in enumerate(lights): light('l', 'AREA', Vector(loc) + g.location, Vector(to) + g.location, e, size, c)
 
     def bubbles(self, n, g, seed=0, r=(.0008, .0030)):
@@ -250,13 +250,19 @@ class Water:
         w = mat('bore', '#7fb4c6', .16, coat=.5); nn, l = w.node_tree.nodes, w.node_tree.links; b = nn['Principled BSDF']
         # moving light on the wall, like sun through ripples
         co, vo, rp, mp = nn.new('ShaderNodeNewGeometry'), nn.new('ShaderNodeTexVoronoi'), nn.new('ShaderNodeValToRGB'), nn.new('ShaderNodeMapping')
-        vo.feature = 'SMOOTH_F1'; vo.inputs['Scale'].default_value = 60; vo.voronoi_dimensions = '4D'; self.cw = vo.inputs['W']; mp.inputs['Scale'].default_value = (1, .42, 1); self.cm = mp.inputs['Location']
-        e = rp.color_ramp.elements; e[0].position, e[0].color, e[1].position, e[1].color = .45, (.01, .05, .08, 1), .92, (.55, .95, 1, 1)
+        vo.feature = 'F1'; vo.inputs['Scale'].default_value = 60; vo.voronoi_dimensions = '4D'; self.cw = vo.inputs['W']; mp.inputs['Scale'].default_value = (1, .42, 1); self.cm = mp.inputs['Location']
+        e = rp.color_ramp.elements; e[0].position, e[0].color, e[1].position, e[1].color = .50, (.01, .05, .08, 1), .98, (.55, .95, 1, 1)
         l.new(co.outputs['Position'], mp.inputs[0]); l.new(mp.outputs[0], vo.inputs['Vector']); l.new(vo.outputs[0], rp.inputs[0]); l.new(rp.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .9
+        # the pattern is costly, so only the eye sees it; bounced light meets a plain wall (it took four minutes a frame otherwise)
+        w.cycles.emission_sampling = 'NONE'
+        lp, mx, pl = nn.new('ShaderNodeLightPath'), nn.new('ShaderNodeMixShader'), nn.new('ShaderNodeEmission'); df, ad = nn.new('ShaderNodeBsdfDiffuse'), nn.new('ShaderNodeAddShader')
+        df.inputs[0].default_value = b.inputs['Base Color'].default_value; pl.inputs[0].default_value, pl.inputs[1].default_value = (.12, .30, .36, 1), .9
+        l.new(df.outputs[0], ad.inputs[0]); l.new(pl.outputs[0], ad.inputs[1])
+        l.new(lp.outputs['Is Camera Ray'], mx.inputs[0]); l.new(ad.outputs[0], mx.inputs[1]); l.new(b.outputs[0], mx.inputs[2]); l.new(mx.outputs[0], nn['Material Output'].inputs[0])
         mesh('bore', v, f, w, g)
         self.ib = self.bubbles(420, g, 8, (.0003, .0016)); end = self.pipe_c(L - .02)
         ball('sun', .012, end, mat('glow', '#dff6ff', .5, emit=26), g, (1, .2, 1), 20)
-        self.lamp = light('il', 'POINT', AT['inside'], AT['inside'] + Vector((0, 1, 0)), .10, .01, '#d5f2ff')
+        self.lamp = light('il', 'POINT', AT['inside'], AT['inside'] + Vector((0, 1, 0)), .065, .01, '#d5f2ff')
 
     # ---------- the light well ----------
     def make_shaft(self, g):
@@ -333,7 +339,7 @@ class Water:
             for j in range(60): a = 6.2832 * j / 60; co += [r * math.cos(a), r * math.sin(a), z]
         self.hw.data.vertices.foreach_set('co', co)
         self.hb = self.bubbles(260, g, 12, (.0010, .0040))
-        self.set_(g, [((-.6, -.9, .9), (0, 0, .3), 26, .4, '#ffe6c6'), ((.8, .1, .5), (0, 0, .3), 20, .4, '#c3dcff'), ((.1, -1.2, .15), (0, 0, .3), 9, .6, '#ffffff')], col='#3a2f2c')
+        self.set_(g, [((-.6, -.9, .9), (0, 0, .3), 26, .4, '#ffe6c6'), ((.8, .1, .5), (0, 0, .3), 20, .4, '#c3dcff'), ((.1, -1.2, .15), (0, 0, .3), 9, .6, '#ffffff')], col='#4a3c37', far=9)       # far enough that the heater's shadow falls out of the picture
         self.heat = light('heat', 'POINT', AT['heater'] + Vector((0, -.07, .22)), AT['heater'], .0, .04, '#ff8a3c')
 
     # ---------- behind the tiles ----------
@@ -345,8 +351,8 @@ class Water:
                 x = -1.0 + i * .26 + (.13 if j % 2 else 0); z = -.75 + j * .073
                 slab('bk', (x + .005, y0, z + .005), (x + .255, y0 + .12, z + .068), self.brk, .004, g)
         slab('mo', (-1.1, y0 + .006, -.75), (1.1, y0 + .1, 1.15), self.mortar, 0, g)
-        for lo, hi in (((-1.1, -.55), (1.1, -.30)), ((-1.1, .52), (1.1, 1.15)), ((-1.1, -.30), (-.36, .52)), ((.36, -.30), (1.1, .52))): slab('pl', (lo[0], y0 - .022, lo[1]), (hi[0], y0 + .002, hi[1]), self.plas, .004, g)
-        for x0, x1, z0, z1 in ((-1.1, 1.1, -.55, -.34), (-1.1, 1.1, .56, 1.15), (-1.1, -.42, -.34, .56), (.42, 1.1, -.34, .56)): o = M_.fingers(x0, x1, z0, z1, y0 - .024, self.glaze); o.parent = g; slab('gt', (x0, y0 - .029, z0), (x1, y0 - .022, z1), mat('wjm', '#a9a698', .9), 0, g)
+        for lo, hi in (((-1.1, -.75), (1.1, -.30)), ((-1.1, .52), (1.1, 1.15)), ((-1.1, -.30), (-.36, .52)), ((.36, -.30), (1.1, .52))): slab('pl', (lo[0], y0 - .022, lo[1]), (hi[0], y0 + .002, hi[1]), self.plas, .004, g)
+        for x0, x1, z0, z1 in ((-1.1, 1.1, -.76, -.34), (-1.1, 1.1, .56, 1.15), (-1.1, -.42, -.34, .56), (.42, 1.1, -.34, .56)): o = M_.fingers(x0, x1, z0, z1, y0 - .024, self.glaze); o.parent = g; slab('gt', (x0, y0 - .029, z0), (x1, y0 - .022, z1), mat('wjm', '#a9a698', .9), 0, g)
         y = -.012; foam = bumpy(speckled('insul', '#c9352b', '#b82c24', '#d8483c', 200, .9, 0, .6, .001), 300, .8, .002); blu = bumpy(speckled('insulb', '#2c62ad', '#255597', '#3a73c2', 200, .9, 0, .6, .001), 300, .8, .002)
         for s, ins in ((-1, foam), (1, blu)):
             sweep('pp', arc([(s * .19, y, -.31), (s * .19, y, .02), (s * .075, y, .02)], .03), .0100, self.ppr, sides=24, parent=g); sweep('in', [(s * .19, y, -.299), (s * .19, y, -.06)], .0185, ins, sides=28, parent=g); ball('el', .0165, (s * .19, y, .02), self.ppr, g, (1.1, 1, 1.1), 24)
@@ -424,6 +430,8 @@ class Water:
 
     # ---------- frames ----------
     def at(self, one, u):
+        sc = bpy.context.scene.cycles; self.b0 = getattr(self, 'b0', (sc.max_bounces, sc.diffuse_bounces, sc.glossy_bounces))
+        sc.max_bounces, sc.diffuse_bounces, sc.glossy_bounces = (4, 2, 2) if one == 'inside' else self.b0       # a closed tube: light would rattle around in it for ever
         k = inout(u / SECS[one]); D = SECS[one]; mix = lambda a, b, q=k: Vector(a).lerp(Vector(b), q)
         o_ = AT['hook' if one == 'end' else one]; h = self.hand(u, .002)
         cam = lambda c, at, lens, foc, f=5: self.look(Vector(c) + o_, Vector(at) + o_, lens, Vector(foc) + o_, f)
