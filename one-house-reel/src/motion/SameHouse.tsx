@@ -5,11 +5,13 @@ import { BRAND, headingFont } from "../theme";
 
 // «نفس البيت»: a glowing line passes over one house and changes the whole world round it; the red window never changes.
 // The three filmed worlds come from scripts/film/same.py. Every cue is counted in beats, so the cut can follow any track: change BEAT.
-const BEAT = 12;
+const BEAT = 15.2;
 const b = (n: number) => Math.round(n * BEAT);
-const CUT = { bands: b(2), draw: b(6), frame: b(12), pipes: b(20), done: b(28), grid: b(36.5), end: b(40.5), out: b(47) };
+const CUT = { bands: b(1), draw: b(4), frame: b(9), pipes: b(15), done: b(21), grid: b(27), end: b(31), out: b(37) };
 export const SAME_FRAMES = CUT.out;
-const WIPE = b(1.5);
+const WIPE = b(1);
+// where the picture jumps close on the beat, in screen pixels
+const CLOSE: Record<string, [number, number][]> = { draw: [[720, 1120]], frame: [[380, 1470], [800, 1130]], pipes: [[330, 760], [640, 1010]], done: [[300, 1120], [820, 1130]] };
 
 // ---------- the same camera as Blender's: 74 mm at y -9.5, height .72 ----------
 type P3 = [number, number, number];
@@ -132,9 +134,12 @@ export const SameHouse: React.FC<{ fx: boolean }> = ({ fx }) => {
     { id: "done", from: CUT.done, to: CUT.grid, el: <Film id="done" /> },
   ];
   const push = (from: number, to: number) => 1 + 0.055 * ramp(f, from, to, (x) => x);
+  const beatIn = (from: number) => { const n = Math.floor((f - from + 0.5) / BEAT); return { n, k: ramp(f - from - b(n), 0, 6, easeOut) }; };
+  const kick = (from: number) => { const q = beatIn(from); return q.n >= 2 ? 0.05 * (1 - q.k) : 0; };
+  const jump = (id: World, from: number) => { const q = beatIn(from), c = CLOSE[id]?.[q.n - 3]; return c && f < from + b(3 + CLOSE[id].length) ? { transform: `scale(${1.95 + 0.14 * (1 - q.k) + 0.05 * ((f - from) / BEAT - q.n)})`, transformOrigin: `${c[0]}px ${c[1]}px` } : undefined; };
   // four lines cross the plain house and show what is coming
   const bands: World[] = ["draw", "frame", "pipes", "done"];
-  const bx = bands.map((_, i) => { const a = CUT.bands + i * 5, p = ramp(f, a, a + b(3.4), easeInOut); return i % 2 ? 1080 + 190 - p * 1460 : -190 + p * 1460; });
+  const bx = bands.map((_, i) => { const a = CUT.bands + i * 5, p = ramp(f, a, a + b(2), easeInOut); return i % 2 ? 1080 + 190 - p * 1460 : -190 + p * 1460; });
   const order = bands.map((id, i) => ({ id, x: bx[i], i })).sort((p, q) => p.x - q.x);
   const wipe = shots.find((s) => f >= s.from && f < s.from + WIPE), wi = wipe ? shots.indexOf(wipe) : 0, dir = wi % 2 ? -1 : 1;
   const wp = wipe ? ramp(f, wipe.from, wipe.from + WIPE, easeInOut) : 0, wx = dir > 0 ? -180 + wp * 1440 : 1260 - wp * 1440, lean = 330 * Math.sin(Math.PI * wp) * dir;
@@ -148,22 +153,22 @@ export const SameHouse: React.FC<{ fx: boolean }> = ({ fx }) => {
       </> : null}
       {shots.map((s) => f >= s.from && f < s.to ? (
         <AbsoluteFill key={s.id} style={{ clipPath: wipe?.id === s.id ? (dir > 0 ? clip(-900, 0, wx, lean) : clip(wx, lean, 1980, 0)) : undefined }}>
-          <AbsoluteFill style={{ transform: `scale(${push(s.from, s.to)})`, transformOrigin: "50% 58%" }}>{s.id === "draw" ? s.el : <Sequence from={s.from} durationInFrames={s.to - s.from} layout="none">{s.el}</Sequence>}</AbsoluteFill>
+          <AbsoluteFill style={jump(s.id, s.from) ?? { transform: `scale(${push(s.from, s.to) + kick(s.from)})`, transformOrigin: "50% 58%" }}>{s.id === "draw" ? s.el : <Sequence from={s.from} durationInFrames={s.to - s.from} layout="none">{s.el}</Sequence>}</AbsoluteFill>
           <Label text={NAME[s.id] ?? ""} from={s.from + b(1)} dark={s.id === "frame"} />
         </AbsoluteFill>
       ) : null)}
       {wipe ? <Line x={wx} lean={lean} id={wipe.id} f={f} /> : null}
       {g >= 0 && e < 0 ? bands.map((_, i) => {
-        const id = bands[(i + beat) % 4], k = ramp(g - beat * BEAT, 0, 5, easeOut), zoom = ramp(g, 0, 6, easeOut);
+        const id = bands[(i + beat) % 4], k = ramp(g - b(beat), 0, 5, easeOut), zoom = ramp(g, 0, 6, easeOut);
         return <div key={i} style={{ position: "absolute", left: (i % 2) * 540, top: Math.floor(i / 2) * 960, width: 540, height: 960, overflow: "hidden", outline: "4px solid #050507" }}><div style={{ position: "absolute", width: 1080, height: 1920, transformOrigin: "0 0", transform: `scale(${0.5 * (1.12 - 0.12 * k) * (0.9 + 0.1 * zoom)})` }}><Still id={id} /></div></div>;
       }) : null}
       {e >= 0 ? <AbsoluteFill>
         <AbsoluteFill style={{ transform: `translateY(${70 * ramp(e, 0, 14, easeOut)}px) scale(${1.18 - 0.14 * ramp(e, 0, 14, easeOut) + 0.03 * ramp(e, 14, 90, (x) => x)})`, transformOrigin: "50% 62%" }}><Still id="done" /></AbsoluteFill>
         <div dir="rtl" style={{ position: "absolute", top: 170, left: 0, right: 0, textAlign: "center", fontFamily: headingFont, fontWeight: 900, color: BRAND.navy }}>
           <div style={{ fontSize: 72, lineHeight: 1.25, opacity: ramp(e, 3, 10), transform: `translateY(${(1 - ramp(e, 3, 12, easeOut)) * 40}px)` }}>كل ده…</div>
-          <div style={{ fontSize: 150, lineHeight: 1.2, color: BRAND.red, opacity: ramp(e, b(1.5), b(1.5) + 4), transform: `scale(${1.5 - 0.5 * ramp(e, b(1.5), b(1.5) + 9, backOut)})` }}>بيت واحد</div>
+          <div style={{ fontSize: 150, lineHeight: 1.2, color: BRAND.red, opacity: ramp(e, b(1), b(1) + 4), transform: `scale(${1.5 - 0.5 * ramp(e, b(1), b(1) + 9, backOut)})` }}>بيت واحد</div>
         </div>
-        <div style={{ position: "absolute", top: 1420, left: 0, right: 0, textAlign: "center", opacity: ramp(e, b(3), b(3) + 6), transform: `translateY(${(1 - ramp(e, b(3), b(3) + 10, backOut)) * 70}px)` }}><span style={{ display: "inline-block", background: "white", borderRadius: 40, padding: "26px 44px 18px" }}><Img src={staticFile("brand/logo-color.png")} style={{ height: 190 }} /></span></div>
+        <div style={{ position: "absolute", top: 1420, left: 0, right: 0, textAlign: "center", opacity: ramp(e, b(2), b(2) + 6), transform: `translateY(${(1 - ramp(e, b(2), b(2) + 10, backOut)) * 70}px)` }}><span style={{ display: "inline-block", background: "white", borderRadius: 40, padding: "26px 44px 18px" }}><Img src={staticFile("brand/logo-color.png")} style={{ height: 190 }} /></span></div>
       </AbsoluteFill> : null}
       {fx ? <Audio src={staticFile("music/same/fx.mp3")} /> : null}
     </AbsoluteFill>

@@ -14,9 +14,9 @@ from trend import back
 from water import sweep, turned, ring
 from design_beats import *
 
-SECS = {'studio': B(AR), 'empty': B(29 - AR), 'placed': B(END - PLACED)}; T0 = {'studio': 0, 'empty': B(AR), 'placed': B(PLACED)}
+SECS = {'studio': B(AR), 'empty': B(LINE - AR), 'placed': B(END - PLACED)}; T0 = {'studio': 0, 'empty': B(AR), 'placed': B(PLACED)}
 D, H, T = .46, .50, .016
-LOOK = [('clay', '#a9b6c6'), ('navy', '#e7b04a'), ('oak', '#1d5a49'), ('sage', '#f0b49c'), ('black', '#d9d2c4'), ('walnut', '#12386f'), ('oak', '#c9141f')]
+LOOK = [('clay', '#a9b6c6'), ('sage', '#f0b49c'), ('walnut', '#12386f'), ('navy', '#e7b04a'), ('oak', '#1d5a49'), ('black', '#d9d2c4'), ('oak', '#c9141f')]
 
 
 def local(m, ob):
@@ -161,7 +161,7 @@ class Studio:
             self.show_(name); self.rig.rotation_euler.z = a; self.rig.scale = (sx, 1, 1); self.back_.default_value = srgb(col)
             q = [ease((t - B(OPEN + j * .5)) / .40) - inout((t - B(SHUT + .25 * (1 - j))) / .28) for j in (1, 0)]
             for d, j, n in self.dw: d.location.y = -(.30 if j == 0 else .17) * q[j] if n == 'oak100' else 0
-            hop = .05 * math.sin(math.pi * min(1, max(0, (t - B(2)) / .4))); self.rig.location.z = .012 * math.sin(t * 1.7) + hop; z = inout((t - B(OPEN)) / 1.0); w = inout((t - B(14.7)) / .45); c = Vector((0, -3.55 - .55 * w + .1 * z, 1.18 + .15 * w + .42 * z)); at = Vector((0, -.06 * z, .315 - .03 * z)); lens = 74 - 9 * w
+            hop = .05 * math.sin(math.pi * min(1, max(0, (t - B(STYLES[0])) / .4))); self.rig.location.z = .012 * math.sin(t * 1.7) + hop; z = inout((t - B(OPEN)) / 1.0); w = inout((t - B(SIZES[2] - .3)) / .45); c = Vector((0, -3.55 - .55 * w + .1 * z, 1.18 + .15 * w + .42 * z)); at = Vector((0, -.06 * z, .315 - .03 * z)); lens = 74 - 9 * w
         else:
             k = (t - B(AR)) / (B(END) - B(AR)); c = Vector((-.62 + .50 * inout(k), -2.95 + .55 * inout(k), .92 - .05 * k)) + Vector((noise.noise(Vector((t * .8, 1, 0))), noise.noise(Vector((t * .8, 5, 0))), noise.noise(Vector((t * .8, 9, 0))))) * .035; at = Vector((.03, 0, .50)); lens = 37 + 7 * inout((k - .35) / .45)
             if self.one == 'placed':

@@ -7,8 +7,8 @@ import { BRAND, headingFont } from "../theme";
 // Footage from scripts/film/design.py, which counts in the same beats.
 const BEAT = 12;
 const b = (n: number) => Math.round(n * BEAT);
-const LOOKS = [{ at: 2, name: "كحلي ودهبي", c: "#0c2a58" }, { at: 4, name: "بلوط مضلّع", c: "#c79a63" }, { at: 6, name: "زيتي كلاسيك", c: "#8fa27c" }, { at: 8, name: "رخام أسود ودهبي", c: "#17181b" }, { at: 10, name: "كرارة وخشب", c: "#efece7" }];
-const SIZES = [13, 14, 15], AR = 19, PLACED = 20, SCAN = 20.6, DROP = 22, SWAPS = [24, 25, 26], OUT = 27.5, FULL = 29, END = 30, LAST = 36;
+const LOOKS = [{ at: 2, name: "زيتي كلاسيك", c: "#8fa27c" }, { at: 4.5, name: "كرارة وخشب", c: "#efece7" }, { at: 7, name: "كحلي ودهبي", c: "#0c2a58" }, { at: 9, name: "بلوط مضلّع", c: "#c79a63" }, { at: 11, name: "رخام أسود ودهبي", c: "#17181b" }];
+const SIZED = 12.7, SIZES = [13.6, 14.6, 15.6], OPEN = 16.6, AR = 20.6, PLACED = 21.6, SCAN = 22.2, DROP = 24.4, SWAPS = [29, 30, 31], OUT = 31.8, FULL = 33, END = 33, LAST = 40;
 export const DESIGN_FRAMES = b(LAST);
 
 const Chip: React.FC<{ children: React.ReactNode; k: number; top: number; size?: number; red?: boolean }> = ({ children, k, top, size = 62, red }) => (
@@ -26,11 +26,11 @@ const Finger: React.FC<{ x: number; y: number; k: number; tap: number }> = ({ x,
 
 // ---------- choosing ----------
 const Pick: React.FC = () => {
-  const f = useCurrentFrame(), now = LOOKS.filter((l) => f >= b(l.at)).length - 1, sizes = f >= b(12), l = LOOKS[now], title = 1 - ramp(f, b(2) - 5, b(2));
-  const X = (i: number) => 540 + (2 - i) * 168, tray = ramp(f, 8, 20, backOut) * (1 - ramp(f, b(12) - 4, b(12) + 4)), Y = 1560;
+  const f = useCurrentFrame(), now = LOOKS.filter((l) => f >= b(l.at)).length - 1, sizes = f >= b(SIZED), l = LOOKS[now], title = 1 - ramp(f, b(2) - 5, b(2));
+  const X = (i: number) => 540 + (2 - i) * 168, tray = ramp(f, 8, 20, backOut) * (1 - ramp(f, b(SIZED) - 4, b(SIZED) + 4)), Y = 1560;
   const from = Math.max(0, now), to = Math.min(4, now + 1), next = LOOKS[now + 1], slide = next ? ramp(f, b(next.at) - 9, b(next.at) - 2, easeInOut) : 0;
   const fx = now < 0 ? X(0) + (1 - ramp(f, 8, b(2) - 4, easeInOut)) * 260 : X(from) + (X(to) - X(from)) * slide, last = l ? (f - b(l.at) + 2) / 14 : 0;
-  const n = SIZES.filter((s) => f >= b(s)).length, sk = n ? ramp(f, b(SIZES[n - 1]), b(SIZES[n - 1]) + 8, backOut) : 0, wide = [0, 640, 850, 850][n], open = ramp(f, b(16), b(16) + 8, backOut);
+  const n = SIZES.filter((s) => f >= b(s)).length, sk = n ? ramp(f, b(SIZES[n - 1]), b(SIZES[n - 1]) + 8, backOut) : 0, wide = [0, 640, 850, 850][n], open = ramp(f, b(OPEN), b(OPEN) + 8, backOut);
   return (
     <AbsoluteFill>
       <Video src={staticFile("reels/design/studio.mp4")} muted style={{ width: 1080, height: 1920 }} />
@@ -42,8 +42,8 @@ const Pick: React.FC = () => {
         <Finger x={fx} y={Y + 74} k={1} tap={last} />
       </div>
       {n ? <>
-        {f < b(16) ? <Chip k={sk} top={190} size={92}>{["", "٦٠ سم", "٨٠ سم", "١٠٠ سم"][n]}</Chip> : <Chip k={open} top={190} size={76}>وبتفتح قدامك</Chip>}
-        {f < b(16) ? <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }} stroke="white" strokeWidth={6} strokeLinecap="round">
+        {f < b(OPEN) ? <Chip k={sk} top={190} size={92}>{["", "٦٠ سم", "٨٠ سم", "١٠٠ سم"][n]}</Chip> : <Chip k={open} top={190} size={76}>وبتفتح قدامك</Chip>}
+        {f < b(OPEN) ? <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }} stroke="white" strokeWidth={6} strokeLinecap="round">
           {(() => { const w = (wide / 2) * sk, y = 1420; return <><path d={`M${540 - w} ${y}H${540 + w}`} /><path d={`M${540 - w} ${y - 26}V${y + 26}M${540 + w} ${y - 26}V${y + 26}`} /></>; })()}
         </svg> : null}
       </> : null}
@@ -77,7 +77,7 @@ const Phone: React.FC = () => {
   );
 };
 
-export const DesignUnit: React.FC<{ fx: boolean }> = ({ fx }) => {
+export const DesignUnit: React.FC<{ fx: boolean; voice: boolean }> = ({ fx, voice }) => {
   const f = useCurrentFrame(), e = f - b(END);
   return (
     <AbsoluteFill style={{ background: "#0b0d10", overflow: "hidden" }}>
@@ -97,6 +97,7 @@ export const DesignUnit: React.FC<{ fx: boolean }> = ({ fx }) => {
           <div dir="ltr" style={{ marginTop: 22, color: "white", fontFamily: headingFont, fontWeight: 700, fontSize: 42 }}>onehouse-eg.web.app/studio/unit</div>
         </div>
       </> : null}
+      {voice ? <Audio src={staticFile("music/design/voice.mp3")} /> : null}
       {fx ? <Audio src={staticFile("music/design/fx.mp3")} /> : null}
     </AbsoluteFill>
   );

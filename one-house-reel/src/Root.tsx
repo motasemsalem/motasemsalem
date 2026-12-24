@@ -36,7 +36,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="FiveMistakes" component={FiveMistakes} durationInFrames={FIVE_MISTAKES_FRAMES} fps={24} width={1080} height={1920} />
       <Composition id="FourLights" component={FourLights} durationInFrames={FOUR_LIGHTS_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ score: true }} />
       <Composition id="SmallRoom" component={SmallRoom} durationInFrames={SMALL_ROOM_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ score: true }} />
-      <Composition id="DesignUnit" component={DesignUnit} durationInFrames={DESIGN_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ fx: false }} />
+      <Composition id="DesignUnit" component={DesignUnit} durationInFrames={DESIGN_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ fx: false, voice: false }} />
       <Composition id="SameHouse" component={SameHouse} durationInFrames={SAME_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ fx: false }} />
       <Composition id="OneRoom" component={Steps} durationInFrames={filmFrames("one-room")} fps={24} width={1080} height={1920} defaultProps={{ film: "one-room" as const, score: true }} />
       <Composition id="BathLayers" component={Steps} durationInFrames={filmFrames("bath-layers")} fps={24} width={1080} height={1920} defaultProps={{ film: "bath-layers" as const, score: true }} />
