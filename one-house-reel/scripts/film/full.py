@@ -175,8 +175,9 @@ if __name__ == '__main__':
     for one in names.split(','):
         os.makedirs(f'{out}/{one}', exist_ok=True); R.setup(pct, samples); sc = bpy.context.scene; sc.render.fps = 24; sc.view_settings.view_transform, sc.view_settings.look = 'Khronos PBR Neutral', 'None'
         sc.render.use_motion_blur, sc.render.motion_blur_shutter, sc.render.motion_blur_position = True, .5, 'START'; n = round(B(TO[one]) * 24) - round(B(FROM[one]) * 24); Trend.tm = None; del Trend.tm; t0 = time.time()
+        TR.RED = '#e0000e'
         if one == 'a': TR.FPS = 24 * BEAT / .5; s = Trend(f'{out}/a'); s.keys(); step = lambda f: sc.frame_set(f + 1)
-        else: TR.RED = '#e0000e'; s = Bricks() if one == 'b' else Stack(); step = lambda f: s.frame(f / 24)
+        else: s = Bricks() if one == 'b' else Stack(); step = lambda f: s.frame(f / 24)
         print(one, 'built', round(time.time() - t0, 1), n, flush=True)
         for f in ([int(x) for x in arg[2:].split(',')] if arg.startswith('f=') else range(int(arg) - 1, n, int(arg))):
             p = f'{out}/{one}/f{f:04d}.png'

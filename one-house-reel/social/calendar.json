@@ -1465,9 +1465,12 @@
   "at": "2026-12-24T21:00:00+02:00",
   "facebook": {
    "id": "1571069658139174",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null
+  "instagram": {
+   "id": "17974049937206375",
+   "state": "published"
+  }
  },
  {
   "id": "reel-behind-the-wall",
