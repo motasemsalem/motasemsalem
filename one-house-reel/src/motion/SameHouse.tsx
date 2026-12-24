@@ -32,6 +32,44 @@ const RedWindow: React.FC<{ k?: number }> = ({ k = 1 }) => {
   );
 };
 
+// ---------- the engineer's table ----------
+const TOOL = { pencil: [832, 208], compass: [520, 780], square: [884, 884], ruler: [1352, 208], mug: [650, 650], rolls: [988, 312], eraser: [312, 208], tape: [624, 624] } as const;
+// (px, py) is the point of the picture that sits at (x, y); it also turns about it
+const Tool: React.FC<{ n: keyof typeof TOOL; x: number; y: number; k: number; rot?: number; px?: number; py?: number; lift?: number }> = ({ n, x, y, k, rot = 0, px = 0.5, py = 0.5, lift = 1 }) => {
+  const [w, h] = [TOOL[n][0] * k, TOOL[n][1] * k];
+  return <Img src={staticFile(`reels/same/tools/${n}.png`)} style={{ position: "absolute", left: x - w * px, top: y - h * py, width: w, height: h, transformOrigin: `${px * 100}% ${py * 100}%`, transform: `rotate(${rot}deg)`, filter: `drop-shadow(${10 * lift}px ${16 * lift}px ${11 * lift}px rgba(8,10,20,.5))` }} />;
+};
+const PLAN = "M0 0H300V210H0ZM120 0V90M120 130V210M0 120H70M100 120H120M200 0V60M200 95V130H300M200 130V210M120 90H150M180 90H200";
+const FURN = "M14 14H70V54H14ZM14 34H70M20 140H60V196H20ZM140 150H186V196H140ZM216 12H288V40H216ZM222 150H290V170H222ZM140 20a18 18 0 1 0 36 0a18 18 0 1 0 -36 0M120 130A40 40 0 0 1 160 90M70 120A30 30 0 0 1 100 90";
+const Sheet: React.FC<{ x: number; y: number; w: number; h: number; rot: number; blue?: boolean; children: React.ReactNode }> = ({ x, y, w, h, rot, blue, children }) => (
+  <div style={{ position: "absolute", left: x, top: y, width: w, height: h, transform: `rotate(${rot}deg)`, background: blue ? "#1557a8" : "#f4efe2", boxShadow: "8px 14px 26px rgba(8,10,20,.45)" }}>
+    <svg width={w} height={h} fill="none" stroke={blue ? "white" : "#24406e"} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><rect x={16} y={16} width={w - 32} height={h - 32} strokeWidth={2} />{children}</svg>
+  </div>
+);
+// the pencil goes where the lines are being drawn
+const TIP: [number, number, number][] = [[-4, 1180, 1400], [4, 158, 1270], [9, 158, 870], [14, 456, 545], [19, 700, 800], [24, 750, 770], [29, 940, 960], [33, 300, 1240], [38, 420, 760], [43, 620, 1500], [50, 940, 1560], [58, 905, 1420]];
+const Desk: React.FC<{ t: number; children: React.ReactNode }> = ({ t, children }) => {
+  const tip = (i: 1 | 2) => { const n = TIP.findIndex((q) => q[0] > t); if (n < 0) return TIP[TIP.length - 1][i]; const a = TIP[Math.max(0, n - 1)], c = TIP[n]; return a[i] + (c[i] - a[i]) * ramp(t, a[0], c[0], easeInOut); };
+  const busy = t < 56 ? 1 : 0, turn = ramp(t, 16, 40, easeInOut) * 360, away = ramp(t, 44, 54, easeInOut), into = (a: number) => 1 - ramp(t, a, a + 12, backOut);
+  return (
+    <AbsoluteFill style={{ backgroundImage: `url(${staticFile("reels/same/wood.jpg")})`, backgroundSize: "1100px" }}>
+      <Sheet x={-90} y={-150} w={620} h={470} rot={-7}><g transform="translate(130 160) scale(1.25)"><path d={PLAN} strokeWidth={6} /><path d={FURN} strokeWidth={2} /></g></Sheet>
+      <Sheet x={560} y={-120} w={640} h={430} rot={5} blue><g transform="translate(90 150)"><path d="M0 220L190 40L380 220ZM60 220V163M130 220V97M190 220V40M250 220V97M320 220V163M60 163L130 220M130 97L190 220L250 97M250 220L320 163" /></g></Sheet>
+      <Sheet x={-70} y={1610} w={560} h={420} rot={6} blue><g transform="translate(90 70)">{Array.from({ length: 8 }, (_, i) => <path key={i} d={`M${i * 48} ${200 - i * 24}h48v-24`} />)}<path d="M0 224L384 32" strokeWidth={2} strokeDasharray="10 8" /></g></Sheet>
+      <Sheet x={520} y={1640} w={640} h={420} rot={-4}><g transform="translate(110 60) scale(1.15)"><path d={PLAN} strokeWidth={6} /><path d={FURN} strokeWidth={2} /></g></Sheet>
+      <div style={{ position: "absolute", left: 24, top: 218, width: 1032, height: 1470, overflow: "hidden", boxShadow: "14px 22px 40px rgba(6,8,18,.55)" }}><div style={{ position: "absolute", left: -24, top: -218, width: 1080, height: 1920 }}>{children}</div></div>
+      <Tool n="rolls" x={210 - 500 * into(2)} y={96} k={0.62} rot={-9} />
+      <Tool n="mug" x={918} y={112 - 420 * into(5)} k={0.46} rot={35} />
+      <Tool n="ruler" x={430 - 1100 * into(10)} y={1716} k={0.66} rot={-1.5} />
+      <Tool n="square" x={36 - 620 * into(22)} y={1700} k={0.42} px={0} py={1} rot={-3 + 14 * into(22)} />
+      <Tool n="tape" x={968} y={1760 + 420 * into(14)} k={0.46} rot={24} />
+      <Tool n="eraser" x={790} y={1772 + 300 * into(18)} k={0.42} rot={-18} />
+      <Tool n="compass" x={888 + 260 * away} y={640 - 120 * away} k={0.34} px={0.19} py={0.914} rot={turn - 62 * away} lift={1.3} />
+      <Tool n="pencil" x={tip(1) + busy * 7 * Math.sin(t * 2.7)} y={tip(2) + busy * 6 * Math.cos(t * 3.1)} k={0.62} px={0.031} rot={-52 + 5 * Math.sin(t * 0.35) * busy} lift={0.7 + 0.5 * busy} />
+    </AbsoluteFill>
+  );
+};
+
 // ---------- the drawing ----------
 const Drawing: React.FC<{ t: number }> = ({ t }) => {
   const pen = (d: string, a: number, n = 16, w = 3.5, o = 1, dash?: string) => {
@@ -48,7 +86,7 @@ const Drawing: React.FC<{ t: number }> = ({ t }) => {
   const hatch = Array.from({ length: 30 }, (_, i) => { const x = -1.3 + i * 0.09; return `M${G(x, 0).join(" ")}L${G(x - 0.05, -0.07).join(" ")}`; }).join("");
   const rows = (h: typeof BIG) => Array.from({ length: 7 }, (_, i) => { const c = (h.x0 + h.x1) / 2, q = (i + 1) / 8, hw = ((h.x1 - h.x0) / 2) * q, z = h.w + h.r * (1 - q); return path([[c - hw, h.y0, z], [c + hw, h.y0, z]]); }).join("");
   return (
-    <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%, #1259ae, #0a3a78 75%)" }}>
+    <Desk t={t}><AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%, #1259ae, #0a3a78 75%)" }}>
       <svg width={1080} height={1920} fill="none" stroke="white" strokeLinecap="round" strokeLinejoin="round">
         <g opacity={0.16}>{Array.from({ length: 28 }, (_, i) => <path key={i} d={`M${i * 40} 0V1920`} strokeWidth={i % 5 ? 1 : 2.5} />)}{Array.from({ length: 49 }, (_, i) => <path key={i} d={`M0 ${i * 40}H1080`} strokeWidth={i % 5 ? 1 : 2.5} />)}</g>
         {pen(`M0 ${G(0, 0)[1]}H1080`, 0, 12, 5)}{pen(hatch, 6, 14, 2.5, 0.6)}
@@ -62,9 +100,14 @@ const Drawing: React.FC<{ t: number }> = ({ t }) => {
         {[-0.88, -0.2, 0.36, 0.9].map((x, i) => <g key={x}>{pen(path([[x - 0.045, sw, 0], [x - 0.045, sw, -0.42], [x - 0.19, sw, -0.42], [x - 0.19, sw, -0.56], [x + 0.19, sw, -0.56], [x + 0.19, sw, -0.42], [x + 0.045, sw, -0.42], [x + 0.045, sw, 0]]), 24 + i * 3, 14, 3, 0.85)}</g>)}
         {axis(-0.88, "أ", 32)}{axis(-0.2, "ب", 35)}{axis(0.36, "ج", 38)}{axis(0.9, "د", 41)}
         {dim(-1.12, 0, -1.12, 1.66, "٦٫٦٠", 36)}{dim(-0.88, -0.7, -0.2, -0.7, "٢٫٧٠", 40)}{dim(-0.2, -0.7, 0.36, -0.7, "٢٫٢٠", 43)}{dim(0.36, -0.7, 0.9, -0.7, "٢٫١٥", 46)}
+        <rect x={44} y={238} width={992} height={1430} strokeWidth={3} opacity={0.7} />
+        <g transform="translate(66 560) scale(.72)">{pen(PLAN, 10, 22, 6, 0.9)}{pen(FURN, 24, 20, 2.5, 0.7)}</g>
+        {pen("M996 640A108 108 0 1 1 780 640A108 108 0 1 1 996 640", 16, 24, 4)}{pen("M800 700L888 590L976 700M888 590V730M836 655H940M888 655L850 640M888 655L926 640", 36, 12, 4)}{pen("M800 712L742 800", 40, 8, 2.5, 0.8, "8 7")}
+        {[[88, 1.25], [1000, 1]].map(([x, k], i) => <g key={x} transform={`translate(${x} 1266) scale(${k})`}>{pen("M0 0V-120M0 -60L-22 -88M0 -78L20 -104", 28 + i * 4, 10, 3, 0.8)}{pen("M-8 -92C-52 -96 -54 -150 -26 -160C-30 -204 34 -208 32 -164C60 -150 48 -94 8 -92Z", 30 + i * 4, 14, 3, 0.8)}</g>)}
+        {pen("M60 1540H330M60 1580H330M60 1620H330M60 1500H330V1650H60ZM150 1500V1650M240 1500V1650", 40, 14, 2.5, 0.55)}
         <RedWindow k={ramp(t, 8, 20, backOut)} />
       </svg>
-    </AbsoluteFill>
+    </AbsoluteFill></Desk>
   );
 };
 
@@ -120,9 +163,9 @@ const Line: React.FC<{ x: number; lean: number; id: World; f: number; low?: numb
 };
 const clip = (x0: number, l0: number, x1: number, l1: number) => `polygon(${[...edge(x0, l0), ...edge(x1, l1).reverse()].map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(",")})`;
 
-const Label: React.FC<{ text: string; from: number; dark?: boolean }> = ({ text, from, dark }) => {
+const Label: React.FC<{ text: string; from: number }> = ({ text, from }) => {
   const f = useCurrentFrame() - from, k = ramp(f, 0, 9, backOut);
-  return f < 0 ? null : <div style={{ position: "absolute", top: 268, left: 0, right: 0, textAlign: "center", fontFamily: headingFont, fontWeight: 900, fontSize: 168, lineHeight: 1.3, color: dark ? BRAND.navy : "white", transform: `translateY(${(1 - k) * 60}px) scale(${0.86 + 0.14 * k})`, opacity: Math.min(1, k * 1.4) }}>{text}</div>;
+  return f < 0 ? null : <div style={{ position: "absolute", top: 268, left: 0, right: 0, textAlign: "center", fontFamily: headingFont, fontWeight: 900, fontSize: 168, lineHeight: 1.3, color: "white", textShadow: "0 6px 0 #0a1f44, 0 0 34px rgba(5,12,34,.85), 0 10px 30px rgba(5,12,34,.7)", WebkitTextStroke: "14px #0a1f44", paintOrder: "stroke fill", transform: `translateY(${(1 - k) * 60}px) scale(${0.86 + 0.14 * k})`, opacity: Math.min(1, k * 1.4) }}>{text}</div>;
 };
 
 export const SameHouse: React.FC<{ fx: boolean; track: boolean }> = ({ fx, track }) => {
@@ -154,7 +197,7 @@ export const SameHouse: React.FC<{ fx: boolean; track: boolean }> = ({ fx, track
       {shots.map((s) => f >= s.from && f < s.to ? (
         <AbsoluteFill key={s.id} style={{ clipPath: wipe?.id === s.id ? (dir > 0 ? clip(-900, 0, wx, lean) : clip(wx, lean, 1980, 0)) : undefined }}>
           <AbsoluteFill style={jump(s.id, s.from) ?? { transform: `scale(${push(s.from, s.to) + kick(s.from)})`, transformOrigin: "50% 58%" }}>{s.id === "draw" ? s.el : <Sequence from={s.from} durationInFrames={s.to - s.from} layout="none">{s.el}</Sequence>}</AbsoluteFill>
-          {jump(s.id, s.from) ? null : <Label text={NAME[s.id] ?? ""} from={s.from + b(1)} dark={s.id === "frame" || s.id === "done"} />}
+          {jump(s.id, s.from) ? null : <Label text={NAME[s.id] ?? ""} from={s.from + b(1)} />}
         </AbsoluteFill>
       ) : null)}
       {wipe ? <Line x={wx} lean={lean} id={wipe.id} f={f} /> : null}
@@ -164,9 +207,9 @@ export const SameHouse: React.FC<{ fx: boolean; track: boolean }> = ({ fx, track
       }) : null}
       {e >= 0 ? <AbsoluteFill>
         <AbsoluteFill style={{ transform: `translateY(${70 * ramp(e, 0, 14, easeOut)}px) scale(${1.18 - 0.14 * ramp(e, 0, 14, easeOut) + 0.03 * ramp(e, 14, 90, (x) => x)})`, transformOrigin: "50% 62%" }}><Still id="done" /></AbsoluteFill>
-        <div dir="rtl" style={{ position: "absolute", top: 170, left: 0, right: 0, textAlign: "center", fontFamily: headingFont, fontWeight: 900, color: BRAND.navy }}>
+        <div dir="rtl" style={{ position: "absolute", top: 170, left: 0, right: 0, textAlign: "center", fontFamily: headingFont, fontWeight: 900, color: "white", paintOrder: "stroke fill", textShadow: "0 8px 30px rgba(20,16,60,.55)" }}>
           <div style={{ fontSize: 72, lineHeight: 1.25, opacity: ramp(e, 3, 10), transform: `translateY(${(1 - ramp(e, 3, 12, easeOut)) * 40}px)` }}>كل ده…</div>
-          <div style={{ fontSize: 150, lineHeight: 1.2, color: BRAND.red, opacity: ramp(e, b(1), b(1) + 4), transform: `scale(${1.5 - 0.5 * ramp(e, b(1), b(1) + 9, backOut)})` }}>بيت واحد</div>
+          <div style={{ fontSize: 150, lineHeight: 1.2, color: BRAND.red, WebkitTextStroke: "16px white", opacity: ramp(e, b(1), b(1) + 4), transform: `scale(${1.5 - 0.5 * ramp(e, b(1), b(1) + 9, backOut)})` }}>بيت واحد</div>
         </div>
         <div style={{ position: "absolute", top: 1420, left: 0, right: 0, textAlign: "center", opacity: ramp(e, b(2), b(2) + 6), transform: `translateY(${(1 - ramp(e, b(2), b(2) + 10, backOut)) * 70}px)` }}><span style={{ display: "inline-block", background: "white", borderRadius: 40, padding: "26px 44px 18px" }}><Img src={staticFile("brand/logo-color.png")} style={{ height: 190 }} /></span></div>
       </AbsoluteFill> : null}

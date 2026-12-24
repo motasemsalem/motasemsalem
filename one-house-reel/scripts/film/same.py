@@ -8,6 +8,7 @@ import numpy as np
 import room as R
 import trend as TR
 from trend import *
+import same_world as W
 
 SECS = {'frame': 4.6, 'pipes': 4.6, 'done': 4.8}
 CAM = dict(at=(0, -9.5, .72), lens=74)
@@ -18,8 +19,8 @@ WINR = (.46, -.52, .40, .40, .34)               # the red window: x, wall, z, w,
 class Same(Trend):
     def __init__(self, one):
         self.one = one; self.mats(); self.redp = bumpy(mat('redp', '#e1071a', .32, coat=.5), 200, .08, .0004); self.tiles = []
-        w = bpy.context.scene.world.node_tree.nodes['Background']; w.inputs[0].default_value, w.inputs[1].default_value = {'frame': (srgb('#d9dee4'), .8), 'pipes': (srgb('#0a1426'), .35), 'done': (srgb('#bcd8ee'), .75)}[one]
-        self.lamp_ = []; getattr(self, 'w_' + one)()
+        w = bpy.context.scene.world.node_tree.nodes['Background']; w.inputs[0].default_value, w.inputs[1].default_value = {'frame': (srgb('#d9dee4'), .8), 'pipes': (srgb('#0a1426'), .35), 'done': (srgb('#e8b9b0'), .55)}[one]
+        self.lamp_, self.anim = [], []; getattr(self, 'w_' + one)()
         c = self.cam = camera(CAM['at'], (0, 0, CAM['at'][2]), CAM['lens']); c.rotation_euler = (math.pi / 2, 0, 0)
 
     def cutground(self, m, top=None):
@@ -36,7 +37,7 @@ class Same(Trend):
     # ---------- the frame ----------
     def w_frame(self):
         conc = pbr('conc2', 'concrete_wall_008', 1.1, value=1.05, sat=.15); foot = pbr('conc3', 'concrete_wall_008', .8, value=.8, sat=.1); blk = bumpy(pbr('cblk', 'concrete_wall_008', .5, value=1.35, sat=.1), 220, .8, .004); soil = pbr('soilg', 'excavated_soil_wall', 1.6, value=.52, sat=.22); self.steel = bumpy(mat('rebar', '#5b4a42', .55, .7), 200, .5, .001); wood = timber('prop', .8, .5, .7)
-        self.cutground(soil, pbr('sand', 'sandy_gravel_02', 1.2, value=.8, sat=.2)); slab('bgw', (-9, 5, -1), (9, 5.1, 9), mat('bgg', '#d3d8de', .9), 0)
+        self.cutground(soil, pbr('sand', 'sandy_gravel_02', 1.2, value=.8, sat=.2)); W.works(self)
         self.redwin(); C = .085
         for B in (BIG, SMALL):
             x0, x1, y0, y1, w, r = (B[k] for k in ('x0', 'x1', 'y0', 'y1', 'w', 'rise')); cx = (x0 + x1) / 2
@@ -81,7 +82,7 @@ class Same(Trend):
         P = [Vector(p) for p in pts]; D = np.concatenate([[0], np.cumsum([(b - a).length for a, b in zip(P, P[1:])])]); at = lambda d: (lambda i: P[i].lerp(P[i + 1], (d - D[i]) / max(1e-6, D[i + 1] - D[i])))(min(len(P) - 2, int(np.searchsorted(D, d, 'right')) - 1))
         self.tb.append((cu, o, t0, t1)); n = int(D[-1] / gap) if pulses else 0; bm = mat('pulse' + color, color, .3, emit=9)
         q = bm.node_tree.nodes['Principled BSDF'].inputs['Emission Color']; q.default_value = tuple(.45 + .55 * v for v in srgb(color)[:3]) + (1,)
-        if n: self.pl.append(([ball('pl', r * 1.35, (0, 0, 0), bm, None, seg=14) for _ in range(n)], at, D[-1], gap, speed, t1))
+        if n: self.pl.append(([ball('pl', r * (1.35 if r < .03 else 1.08), (0, 0, 0), bm, None, seg=14) for _ in range(n)], at, D[-1], gap, speed, t1))
 
     def w_pipes(self):
         self.tb, self.pl = [], []; bg = mat('bgn', '#0a1830', .9); slab('bgw', (-9, 3.2, -4), (9, 3.3, 9), bg, 0); self.redwin(); self.redp.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value = srgb('#ff1022'); self.redp.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .9
@@ -116,12 +117,12 @@ class Same(Trend):
         wh = mat('tankw', '#e9eef5', .25, coat=.5); q = turned('tank', [(.0001, -.17), (.075, -.17), (.095, -.15), (.095, .15), (.075, .17), (.0001, .17)], wh, None, seg=56); q.rotation_euler.y, q.location = math.pi / 2, (-.50, .02, 1.22)
         for x, z in ((.13, 1.16), (.14, .53)): turned('bs', [(.0001, .0), (.05, .005), (.115, .055), (.122, .062), (.115, .066), (.045, .020), (.0001, .016)], wh, None, seg=48).location = (x, -.02, z)
         for x, z in ((.13, 1.20), (.14, .57)): sweep('tap', arc([(x, .05, z), (x, .05, z + .10), (x, -.03, z + .10), (x, -.03, z + .075)], .02, 6), .009, mat('chr', '#d8dde2', .1, 1), sides=16)
-        self.k1 = light('key', 'AREA', (-3.5, -5, 4), (0, 0, .5), 90, 1.5, '#bcd2ff'); light('rim', 'AREA', (3.5, 2, 3.5), (0, 0, .8), 60, 1.2, '#6fa0ff')
+        W.mains(self); self.k1 = light('key', 'AREA', (-3.5, -5, 4), (0, 0, .5), 90, 1.5, '#bcd2ff'); light('rim', 'AREA', (3.5, 2, 3.5), (0, 0, .8), 60, 1.2, '#6fa0ff')
 
     # ---------- finished ----------
     def w_done(self):
         self.house(); self.redwin(); grass = pbr('lawn', 'leafy_grass', .9, value=1.35, tint='#86b04e'); soil = pbr('soilf', 'excavated_soil_wall', 1.6, value=.95, sat=1.0, tint='#b98a62'); self.cutground(soil, grass)
-        slab('bgw', (-14, 9, -4), (14, 9.1, 14), mat('skyw', '#8fc4ea', .95), 0); st = pbr('paving', 'concrete_pavement', .8, value=1.1, sat=.3)
+        W.street(self); st = pbr('paving', 'concrete_pavement', .8, value=1.1, sat=.3)
         slab('path', (-.80, FACE - .02, -.06), (-.28, -.30, .008), st, .004); self.pop = []
         rs = np.random.RandomState(2); gm = [mat('gr1', '#5f9438', .7), mat('gr2', '#7bb04a', .7)]; v, f = [], []       # blades along the cut edge
         for i in range(2600):
@@ -137,7 +138,7 @@ class Same(Trend):
             mx.data_type = 'RGBA'; mx.inputs[6].default_value, mx.inputs[7].default_value = srgb('#8b8a86'), srgb('#f4efe5'); l.new(cr.outputs[0], mx.inputs[0]); l.new(mx.outputs[2], b.inputs['Base Color'])
         g = lambda k: [o for o in bpy.data.objects if o.type == 'EMPTY' and o.name.split('.')[0] == k]
         self.come = [(o, 1.15 + i * .12, o.location.copy()) for i, o in enumerate(g('door') + g('lamp') + g('win'))]
-        light('sun', 'AREA', (-5, -6, 6.5), (0, 0, .6), 900, .9, '#fff0d6'); light('fill', 'AREA', (4.5, -7, 2.5), (0, 0, .5), 190, 3, '#dcebff'); light('bk', 'AREA', (0, 3, 9), (0, 9, 3), 900, 5, '#ffffff')
+        light('sun', 'AREA', (-5, -6, 6.5), (0, 0, .6), 820, .9, '#ffe2b4'); light('fill', 'AREA', (4.5, -7, 2.5), (0, 0, .5), 190, 3, '#dcebff')
 
     def bush(self, x, y, rr, hh, pot, seed):
         """A clipped shrub (or a tall cypress) covered in small leaves."""
@@ -152,6 +153,7 @@ class Same(Trend):
         return g
 
     def at(self, t):
+        for f in self.anim: f(t)
         if self.one == 'frame':
             for o, t0, home in self.bl: q = ease((t - t0) / .30); o.location = home + Vector((0, -.05 * (1 - q), .38 * (1 - q))); o.rotation_euler = Euler((0, .25 * (1 - q), 0)); o.hide_render = t < t0
         elif self.one == 'pipes':
