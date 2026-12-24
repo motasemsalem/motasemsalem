@@ -1536,15 +1536,6 @@
   "instagram": null
  },
  {
-  "id": "reel-water-trip",
-  "at": "2027-01-01T21:00:00+02:00",
-  "facebook": {
-   "id": "1883145089493494",
-   "state": "scheduled"
-  },
-  "instagram": null
- },
- {
   "id": "reel-bath-layers",
   "at": "2026-12-30T21:00:00+02:00",
   "facebook": {
@@ -1606,6 +1597,24 @@
   "at": "2026-12-26T21:00:00+02:00",
   "facebook": {
    "id": "1837287024219724",
+   "state": "scheduled"
+  },
+  "instagram": null
+ },
+ {
+  "id": "reel-full",
+  "at": "2027-01-01T21:00:00+02:00",
+  "facebook": {
+   "id": "1166164149454374",
+   "state": "scheduled"
+  },
+  "instagram": null
+ },
+ {
+  "id": "reel-water-trip",
+  "at": "2027-01-05T21:00:00+02:00",
+  "facebook": {
+   "id": "1161729206638528",
    "state": "scheduled"
   },
   "instagram": null
