@@ -3,7 +3,6 @@ import { AbsoluteFill, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { backOut, easeInOut, easeOut, ramp } from "../cues";
 import { BRAND, headingFont } from "../theme";
 import { Logo, Tag } from "./ReelParts";
-import { interpolate } from "remotion";
 
 // «الحيطة دي وراها إيه؟»: shots from scripts/film/wall.py, sound from scripts/film/reel_sound.py. 24 fps. The voice starts at 0.30 s.
 export const BEHIND_WALL_FRAMES = 482;
