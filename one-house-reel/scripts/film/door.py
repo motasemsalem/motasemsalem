@@ -361,10 +361,11 @@ class Door:
         g = self.rm = empty('rm', None, (0, 0, 80))
         wall = bumpy(mat('wallp', '#8e9984', .75), 300, .25, .0008); trim = self.oil; e = None
         x0, x1 = -.035, W + .035
-        slab('w', (-3, 0, 0), (x0 - .0, .14, 3), wall, .002, g); slab('w', (x1, 0, 0), (3, .14, 3), wall, .002, g); slab('w', (x0, 0, H + .045), (x1, .14, 3), wall, .002, g)
+        slab('w', (-3, 0, 0), (x0 - .0, .14, 3), wall, 0, g); slab('w', (x1, 0, 0), (3, .14, 3), wall, 0, g); slab('w', (x0, 0, H + .045), (x1, .14, 3), wall, 0, g)       # square edges: no seams in the wall
         slab('wn', (-3, .0, -.0), (-2.9, -4, 3), wall, .002, g); slab('cl', (-3, -4, 2.9), (3, .14, 3.0), mat('gyp', '#efeae2', .7), .002, g)
         fl = pbr('herr', 'herringbone_parquet', 1.6, coat=.25); slab('f', (-3, -4, -.05), (3, .14, 0), fl, .001, g); slab('f2', (-3, .14, -.05), (3, 4, 0), fl, .001, g)
-        slab('fb', (-3, 3.6, 0), (3, 3.7, 3), mat('warmw', '#e9c99c', .8), .002, g)
+        ww = mat('warmw', '#e9c99c', .8); slab('fb', (-3, 3.6, 0), (3, 3.7, 3), ww, .002, g)
+        for x in (-3, 2.9): slab('fs', (x, .14, 0), (x + .1, 3.6, 3), ww, 0, g)       # the far room's side walls
         plank((x0, -.01, 0), (-.003, .15, H + .010), 'z', trim, None, g, .002); plank((W + .003, -.01, 0), (x1, .15, H + .010), 'z', trim, None, g, .002); plank((x0, -.01, H + .004), (x1, .15, H + .045), 'x', trim, None, g, .002)
         plank((-.003, .030 + T / 2 + .001, 0), (.012, .15, H + .004), 'z', trim, None, g, .002); plank((W - .012, .030 + T / 2 + .001, 0), (W + .003, .15, H + .004), 'z', trim, None, g, .002); plank((0, .030 + T / 2 + .001, H - .010), (W, .15, H + .006), 'x', trim, None, g, .002)
         for a, b in ((x0 - .075, x0 + .010), (x1 - .010, x1 + .075)):       # architrave, two steps
@@ -385,7 +386,6 @@ class Door:
         slab('str', (W + .0024, .030 - .012, .985 - .075), (W + .0034, .030 + .014, .985 + .085), self.brass, .0006, g); slab('sth', (W + .0018, .030 - .0075, 1.006), (W + .0026, .030 + .0075, 1.034), self.lead, 0, g); slab('sth', (W + .0018, .030 - .0070, .930), (W + .0026, .030 + .0070, .966), self.lead, 0, g)
         q = asset('pachira_aquatica_01', (1.45, -.45, 0), .8, .95, '_b', 0); q.parent = g; q = lathe('pot', [(.001, 0), (.13, 0), (.15, .02), (.175, .36), (.16, .36), (.145, .31), (.001, .31)], mat('potw', '#8c4a30', .7), g, 48); q.location = (1.45, -.45, 0)
         q = asset('modern_wooden_cabinet', (-1.35, -.30, 0), 0, .8); q.parent = g; q = asset('ceramic_vase_03', (-1.35, -.30, .62), 0, 1); q.parent = g; self.cab = q
-        pc = pbr('rug', 'poly_wool_herringbone', .6, tint='#c9b394', value=1.3); slab('rug', (-.45, -2.2, 0), (1.25, -.55, .012), pc, .004, g)
         light('r1', 'AREA', (-2.2, -2.9, 82.3), (.4, 0, 81.0), 80, 1.1, '#ffe8cd'); self.beyond = light('r2', 'AREA', (.4, 2.6, 82.5), (.4, .1, 80.6), 190, 1.0, '#ffc787'); light('r3', 'AREA', (2.4, -2.6, 81.8), (.5, 0, 81), 32, 1.0, '#d5e4ff')
 
     # ---------- frames ----------
