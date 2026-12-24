@@ -104,8 +104,8 @@ class Layers:
             for q, s in ((a, 1), (b, -1)):
                 g.append(sweep('collar', [q, q + d * s * .052], rad * 1.16, self.grey, sides=28)); g.append(sweep('lip', [q + d * s * .046, q + d * s * .056], rad * 1.25, self.grey, sides=28)); g.append(sweep('seal', [q + d * s * .056, q + d * s * .060], rad * 1.08, self.rubber, sides=28))
         run('w1', (DR.x, DR.y + .10, z - .002), (DR.x, -.13, z + .010), .0245)
-        run('w2', (-.72, -.42, z + .008), (DR.x - .08, -.42, z + .002), .0245)
-        run('w3', (-.78, -.09, z + .012), (-.78, -.34, z + .008), .0245)
+        run('w2', (-.752, -.415, z + .008), (DR.x - .08, -.42, z + .002), .0245)
+        run('w3', (-.78, -.09, z + .012), (-.78, -.372, z + .008), .0245)
         for p in ((-.78, -.40, z + .008), (DR.x, -.42, z + .002)):
             g.append(ball('bend', .032, p, self.grey, None, (1.15, 1.15, 1), 28))
         g.append(W_.pipe('up', .0245, [(-.78, -.10, z + .012), (-.78, -.035, z + .012), (-.78, -.035, .46), (-.78, -.09, .46)], self.grey, .035))
@@ -412,7 +412,7 @@ class Layers:
             for i, o in enumerate(self.ppr): o.hide_render = u < 1.9 + 1.0 * i / len(self.ppr)
             self.look(mix((.75, -1.95, .70), (.42, -1.62, .42)) + h, mix((-.20, -.50, .06), (-.05, -.62, .04)), 30, mix((DR.x, DR.y, .05), (DR.x, DR.y, .05)), 4.5)
         elif one == 'cove':
-            q = .02 + .78 * min(1, u / 3.3)
+            q = .20 + .48 * min(1, u / 3.5)   # from beside the corner to well short of the open edge
             self.state(cove=q)
             x = LX + (1.4 * q - .2) * (RX - LX)
             self.trowel.location = (x + .06, BY - .055, .065); self.trowel.rotation_euler = (.75, .15 + .06 * math.sin(u * 8), 1.45)

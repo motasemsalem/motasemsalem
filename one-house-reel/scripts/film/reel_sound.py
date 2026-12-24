@@ -328,10 +328,10 @@ def bed(name, x, v):
     """Levels the score and lets it breathe with the voice: -28 dB under a line, -20 dB when nobody speaks, so a pause never sounds like the sound dropped out."""
     w = SR // 100; n = len(x) // w
     rms = lambda y: np.sqrt((y[:n * w].reshape(n, w, 2) ** 2).mean((1, 2)))
-    level = 20 * np.log10(np.sqrt(smooth(rms(x) ** 2, 3)) + 1e-5)
+    level = 20 * np.log10(np.sqrt(smooth(rms(x) ** 2, .4)) + 1e-5)       # over a short window, so a dying chord is held up too
     talk = np.convolve(rms(v) > .01, np.ones(31), 'same') > 0          # bridges the gaps between words
     want = smooth(np.where(talk, -28., -20.), .5)
-    gain = np.clip(want - level, -24, 14)
+    gain = np.clip(want - level, -24, 22)
     g = np.interp(np.arange(len(x)) / w, np.arange(n), 10 ** (gain / 20))
     return x * g[:, None]
 
