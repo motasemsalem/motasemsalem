@@ -5,7 +5,8 @@ import { BRAND, headingFont } from "../theme";
 import { Logo } from "./ReelParts";
 
 // The step-by-step films: close, detailed shots from scripts/film, one spoken line and one small label each. Sound from scripts/film/reel_sound.py. 24 fps.
-type Shot = { id: string; len: number; name?: string };
+type Tag = { text: string; y: number; x: number; to?: number; at?: number; red?: boolean };  // names a thing in the picture; x slides to "to" with the camera
+type Shot = { id: string; len: number; name?: string; tags?: Tag[] };
 type Film = { dir: string; hook: string[]; end: string[]; shots: Shot[] };
 
 export const FILMS = {
@@ -48,6 +49,17 @@ export const FILMS = {
       { id: "hook", len: 82 }, { id: "apart", len: 106, name: "كل القطع" }, { id: "box", len: 101, name: "الهيكل" }, { id: "drops", len: 96, name: "السطح والمية" }, { id: "hinge", len: 130, name: "مفصلة سوفت كلوز" }, { id: "handle", len: 72, name: "المقبض" }, { id: "basin", len: 91, name: "الحوض" }, { id: "trap", len: 96, name: "الصرف" }, { id: "hang", len: 106, name: "معلقة على الحيطة" }, { id: "end", len: 106 },
     ],
   },
+  "bordium": {
+    dir: "bordium", hook: ["وحدة الحمام دي", "معمولة من إيه؟"], end: ["بورديوم", "مش خشب"],
+    shots: [
+      { id: "hook", len: 82 }, { id: "board", len: 50, name: "البورديوم: لوح PVC" }, { id: "core", len: 146, name: "البورديوم: لوح PVC" },
+      { id: "soak", len: 176, name: "في المية مع الوقت", tags: [{ text: "خشب MDF", x: 330, to: 260, y: 330, at: 6 }, { text: "بورديوم", x: 745, to: 890, y: 330, at: 114, red: true }] },
+      { id: "drops", len: 96, name: "بيتمسح بفوطة" },
+      { id: "screw", len: 114, name: "الكثافة بتفرق", tags: [{ text: "لوح خفيف", x: 300, y: 1190, at: 20 }, { text: "لوح تقيل", x: 850, y: 1190, at: 50, red: true }] },
+      { id: "check", len: 84, name: "بص على الحرف", tags: [{ text: "لون واحد", x: 250, y: 700, at: 30, red: true }, { text: "خشب من جوه", x: 290, y: 1060, at: 46 }] },
+      { id: "care", len: 79, name: "ابعده عن دول" }, { id: "end", len: 106 },
+    ],
+  },
 } satisfies Record<string, Film>;
 export type FilmId = keyof typeof FILMS;
 export const filmFrames = (id: FilmId) => FILMS[id].shots.reduce((a, s) => a + s.len, 0);
@@ -60,6 +72,11 @@ const Name: React.FC<{ n: number; text: string }> = ({ n, text }) => {
       <div style={{ background: BRAND.navy, color: "white", borderRadius: 26, padding: "8px 34px 16px", fontSize: 52, lineHeight: 1.4, whiteSpace: "nowrap" }}>{text}</div>
     </div>
   );
+};
+
+const Pin: React.FC<Tag & { len: number }> = ({ text, x, to = x, y, at = 0, red, len }) => {
+  const f = useCurrentFrame(), k = ramp(f, at, at + 9, easeOut);
+  return <div dir="rtl" style={{ position: "absolute", top: y, left: x + (to - x) * (f / len), transform: `translateX(-50%) scale(${.8 + .2 * k})`, opacity: k, background: red ? BRAND.red : BRAND.navy, color: "white", borderRadius: 24, padding: "6px 30px 14px", fontSize: 46, lineHeight: 1.4, whiteSpace: "nowrap", fontFamily: headingFont, fontWeight: 800 }}>{text}</div>;
 };
 
 const Title: React.FC<{ lines: string[]; from: number }> = ({ lines, from }) => {
@@ -88,6 +105,7 @@ export const Steps: React.FC<{ film: FilmId; score: boolean }> = ({ film, score 
             {s.id === "hook" ? <Title lines={hook} from={-1} /> : null}
             {s.id === "end" ? <Title lines={end} from={4} /> : null}
             {s.name ? <Name n={n} text={s.name} /> : null}
+            {s.tags?.map((t) => <Pin key={t.text} {...t} len={s.len} />)}
           </Sequence>
         );
       })}

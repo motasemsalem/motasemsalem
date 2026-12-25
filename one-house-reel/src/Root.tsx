@@ -45,6 +45,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="WoodDoor" component={Steps} durationInFrames={filmFrames("wood-door")} fps={24} width={1080} height={1920} defaultProps={{ film: "wood-door" as const, score: true }} />
       <Composition id="WaterTrip" component={Steps} durationInFrames={filmFrames("water-trip")} fps={24} width={1080} height={1920} defaultProps={{ film: "water-trip" as const, score: true }} />
       <Composition id="UnitInside" component={Steps} durationInFrames={filmFrames("unit-inside")} fps={24} width={1080} height={1920} defaultProps={{ film: "unit-inside" as const, score: true }} />
+      <Composition id="Bordium" component={Steps} durationInFrames={filmFrames("bordium")} fps={24} width={1080} height={1920} defaultProps={{ film: "bordium" as const, score: true }} />
       <Composition id="ExtraFloor" component={ExtraFloor} durationInFrames={EXTRA_FLOOR_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ score: true }} />
       <Composition id="ItemizedQuote" component={ItemizedQuote} durationInFrames={ITEMIZED_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ score: true }} />
       <Composition id="BehindWall" component={BehindWall} durationInFrames={BEHIND_WALL_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ score: true }} />
