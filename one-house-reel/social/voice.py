@@ -29,7 +29,7 @@ DIACRITICS = re.compile("[ً-ْٰ]")
 LEXICON = {
     "نت": "نِتّ",
     "ون هاوس": "وَن هاوْس",
-    "بورديوم": "بورْدْيوم",
+    "بورديوم": "Bordium",  # the owner chose this reading by ear; Arabic spellings of it came out wrong
     "سوفت كلوز": "سوفْت كْلوز",
     "باركيه": "باركيه",
     "معاينة": "مُعايْنَة",
