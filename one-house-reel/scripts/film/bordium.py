@@ -108,8 +108,9 @@ class Bordium:
         for s, core in ((-1, self.airy), (1, self.core)):
             x = s * .030; c = slab('co', (x - T / 2 + .0006, 0, 0), (x + T / 2 - .0006, .09, .075), core, 0, g)
             for a in (x - T / 2, x + T / 2 - .0006): slab('sk', (a, 0, 0), (a + .0006, .09, .075), self.navy, .0001, g)
-            cut = lathe('cut', [(.0001, .040), (.0024, .044), (.0024, .090), (.0001, .090)], self.blk, g, 24); cut.location = (x, 0, 0); cut.hide_render = True
-            bo = c.modifiers.new('b', 'BOOLEAN'); bo.object, bo.operation, bo.solver = cut, 'DIFFERENCE', 'EXACT'
+            cut = turned('cut', [(.0001, .040), (.0024, .045), (.0024, .090), (.0001, .090)], self.blk, g, seg=24); cut.location = (x, 0, 0); cut.hide_render = True
+            c.modifiers.clear()
+            bo = c.modifiers.new('b', 'BOOLEAN'); bo.object, bo.operation, bo.solver = cut, 'DIFFERENCE', 'EXACT'; c.data.shade_flat(); cut.data.shade_flat()      # smooth normals over the cut face would shade it like a crack
             e = empty('scr', g, (x, 0, .083)); self.sc.append(e)       # the head's underside at the empty
             turned('sh', [(.0001, -.040), (.0004, -.0395), (.0016, -.034), (.0016, 0), (.0040, .0024), (.0040, .0030), (.0001, .0030)], self.steel, e, seg=36)
             v, f, N = [], [], 26 * 13
