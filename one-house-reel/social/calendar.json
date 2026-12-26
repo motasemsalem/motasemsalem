@@ -1248,9 +1248,12 @@
   "id": "ed-backsplash",
   "facebook": {
    "id": "1189066720285307",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18174810184470246",
+   "state": "published"
+  },
   "at": "2026-12-25T18:00:00+02:00"
  },
  {
@@ -1311,9 +1314,12 @@
   "id": "tr-tweet-sofa",
   "facebook": {
    "id": "1187383987120247",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18113084531340193",
+   "state": "published"
+  },
   "at": "2026-12-25T14:00:00+02:00"
  },
  {
@@ -1468,9 +1474,12 @@
   "at": "2026-12-25T21:00:00+02:00",
   "facebook": {
    "id": "1180683598224520",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null
+  "instagram": {
+   "id": "18183065245383752",
+   "state": "published"
+  }
  },
  {
   "id": "reel-extra-floor",
@@ -1615,6 +1624,15 @@
   "at": "2027-01-02T18:00:00+02:00",
   "facebook": {
    "id": "111210318028466_1190973033428009",
+   "state": "scheduled"
+  },
+  "instagram": null
+ },
+ {
+  "id": "reel-bordium",
+  "at": "2027-01-02T21:00:00+02:00",
+  "facebook": {
+   "id": "1710656170608324",
    "state": "scheduled"
   },
   "instagram": null
