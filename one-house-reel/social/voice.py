@@ -29,7 +29,7 @@ DIACRITICS = re.compile("[ً-ْٰ]")
 LEXICON = {
     "نت": "نِتّ",
     "ون هاوس": "وَن هاوْس",
-    "ضلف": "ضُلاف",  # «ضُلَف», «ضُّلَفْ» and «ضولَف» all lose the fatha on the ل; only the ا keeps ḍ-u-l-a-f, and mid-sentence it stays short
+    "ضلف": "ضُلَفِ",  # the owner picked this one by ear. It needs a noun with «ال» right after it («ضُلَفِ المطبخ»); before a bare word the kasra is heard as an extra ي
     "بورديوم": "Bordium",  # the owner chose this reading by ear; Arabic spellings of it came out wrong
     "سوفت كلوز": "سوفْت كْلوز",
     "باركيه": "باركيه",
