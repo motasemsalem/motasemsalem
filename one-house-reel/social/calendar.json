@@ -1293,9 +1293,12 @@
   "id": "ed-smallbath",
   "facebook": {
    "id": "1189066773618635",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18127450519989262",
+   "state": "published"
+  },
   "at": "2026-12-26T18:00:00+02:00"
  },
  {
@@ -1326,9 +1329,12 @@
   "id": "tr-pov-balcony",
   "facebook": {
    "id": "1187384130453566",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18123345962049769",
+   "state": "published"
+  },
   "at": "2026-12-26T14:00:00+02:00"
  },
  {
@@ -1579,9 +1585,12 @@
   "at": "2026-12-26T21:00:00+02:00",
   "facebook": {
    "id": "1837287024219724",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null
+  "instagram": {
+   "id": "18111623090249613",
+   "state": "published"
+  }
  },
  {
   "id": "reel-full",
