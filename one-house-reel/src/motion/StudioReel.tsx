@@ -6,7 +6,7 @@ import films from "./studios.json";
 // The kitchen, wardrobe and whole-home studios, filmed tap by tap on the real site (scripts/studio-guide/studios.js) and cut to the voice (edit.py).
 type Box = number[];
 type Shot = { id: string; at: number; n: number; rate: number; box: Box | null; path: Box | null; cut: boolean };
-type Film = { url: string; hook: string[]; open: string; openN: number; hookEnd: number; site: number | null; page: number; order: [number, Box]; card: number; end: number; shots: Shot[]; steps: [number, string][]; zooms: number[][] };
+type Film = { url: string; short?: string; hook: string[]; open: string; openN: number; hookEnd: number; site: number | null; page: number; order: [number, Box]; card: number; end: number; shots: Shot[]; steps: [number, string][]; zooms: number[][] };
 export type StudioName = "kitchen" | "wardrobe" | "home";
 const FILMS = films as unknown as Record<StudioName, Film>;
 const V0 = 0.3, F = (s: number) => Math.round((s + V0) * 24);
@@ -76,7 +76,7 @@ export const StudioReel: React.FC<{ film: StudioName; sound: boolean }> = ({ fil
       {card > 0 ? <AbsoluteFill style={{ background: `rgba(8,19,41,${0.86 * card})` }}>
         <div dir="rtl" style={{ position: "absolute", top: 560, left: 0, right: 0, textAlign: "center", fontFamily: headingFont, fontWeight: 900, color: "white", opacity: card, transform: `translateY(${(1 - card) * 60}px)` }}>
           <div style={{ fontSize: 142, lineHeight: 1.3 }}>جرّبه دلوقتي</div>
-          <div style={{ marginTop: 34, display: "inline-block", direction: "ltr", background: BRAND.red, borderRadius: 60, padding: "22px 46px 24px", fontSize: M.url.length > 36 ? 40 : 50, fontWeight: 700 }}>{M.url}</div>
+          <div style={{ marginTop: 34, display: "inline-block", direction: "ltr", background: BRAND.red, borderRadius: 60, padding: "22px 46px 24px", fontSize: (M.short ?? M.url).length > 28 ? 44 : 50, fontWeight: 700, whiteSpace: "nowrap" }}>{M.short ?? M.url}</div>
         </div>
         <div style={{ position: "absolute", top: 1080, left: 0, right: 0, textAlign: "center", opacity: ramp(f, CARD + 8, CARD + 16) }}><span style={{ display: "inline-block", background: "white", borderRadius: 40, padding: "26px 44px 18px" }}><Img src={staticFile("brand/logo-color.png")} style={{ height: 190 }} /></span></div>
       </AbsoluteFill> : null}
