@@ -216,8 +216,8 @@ def ig_reel(post, container=None):
 # --- Commands ---------------------------------------------------------------------------------------------
 
 
-# Two posts a day: lunch break and the evening peak (Cairo). Reels always take the evening slot.
-SLOTS = (14, 21)
+# Two posts a day (Cairo), and 21:00 is kept for the day's video.
+SLOTS = (14, 18, 21)
 
 
 def slots(start):
@@ -229,7 +229,7 @@ def slots(start):
 
 
 def fill(items, start):
-    """Gives `items` (in order) consecutive slots from `start`, moving a reel to the next evening slot."""
+    """Gives `items` (in order) consecutive slots from `start`, a video only at the last hour and a post only before it."""
     queue = list(items)
     first = datetime.fromisoformat(start)
     first = first if first.tzinfo else first.replace(tzinfo=CAIRO)
@@ -238,7 +238,9 @@ def fill(items, start):
             return
         if slot < first:
             continue
-        pick = next((x for x in queue if slot.hour == SLOTS[-1] or not BY_ID[x["id"]].get("video")), queue[0])
+        pick = next((x for x in queue if (slot.hour == SLOTS[-1]) == bool(BY_ID[x["id"]].get("video"))), None)
+        if not pick:
+            continue
         queue.remove(pick)
         pick["at"] = slot.isoformat()
 

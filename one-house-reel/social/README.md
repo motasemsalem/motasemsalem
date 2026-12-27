@@ -13,8 +13,8 @@ The images come from Remotion stills (`src/posts/Finishing.tsx`, rendered into `
 ```console
 cd one-house-reel
 python3 social/publish.py status
-python3 social/publish.py plan --start 2026-12-01   # dates new posts in posts.py: two a day, 14:00 and 21:00 (reels in the evening)
-python3 social/publish.py respace --start 2026-12-01  # moves everything not out yet onto the two-a-day slots
+python3 social/publish.py plan --start 2026-12-01   # dates new posts in posts.py: two a day, 14:00 and 18:00 (videos at 21:00)
+python3 social/publish.py respace --start 2026-12-01  # moves everything not out yet onto those slots
 python3 social/publish.py run                       # posts what is due on Instagram, schedules Facebook 4 weeks ahead
 python3 social/publish.py inbox                     # unanswered comments from the last 7 days
 python3 social/publish.py reply <comment id> "<text>" [--ig]
@@ -28,7 +28,7 @@ python3 social/publish.py report
 
 ## Cadence
 
-Two posts a day, every day: **14:00 and 21:00 Cairo** (lunch break and the evening peak). Reels take the evening slot. The content runs (Sunday and Wednesday) keep at least 8 days queued.
+Two posts a day, every day: **14:00 and 18:00 Cairo**, and **21:00** is kept for the day's video (`plan` leaves it empty when there is none). The content runs (Sunday and Wednesday) keep at least 8 days queued.
 
 ## House style
 
