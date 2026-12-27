@@ -6,9 +6,9 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); D = sys.argv[1]
 # shots: id, when it is touched, playback rate. zooms: from, to, how close, which height of the phone stays put (%)
 FILMS = {
-    'kitchen': dict(url='onehouse-eg.web.app/studio/kitchen', hook=['صمّم مطبخك', 'من موبايلك'], open='orbit', hookEnd=3.6, site=3.75, page=4.65, order=[27.5, [16, 662, 175, 48]], card=28.35, end=31.1,
-        shots=[('wide', 5.05), ('door', 6.55), ('window', 7.5), ('next1', 8.75), ('washer', 10.15), ('washon', 10.75), ('next2', 13.3), ('ell', 14.9), ('u', 15.65), ('two', 16.6), ('back', 17.6), ('room', 18.25), ('colors', 20.05), ('beige', 20.75), ('top', 21.15), ('stone', 21.55), ('down', 22.2), ('doors', 23.0), ('orbit', 24.4, 1.3)],
-        steps=[(4.75, 'اكتب المساحة'), (8.55, 'حدّد الأجهزة'), (13.1, 'جرّب الترتيب'), (19.95, 'غيّر الألوان'), (22.15, 'افتح الضلف'), (26.2, 'اطلب معاينة')],
+    'kitchen': dict(url='onehouse-eg.web.app/studio/kitchen', hook=['صمّم مطبخك', 'من موبايلك'], open='orbit', hookEnd=3.6, site=3.75, page=4.65, order=[27.4, [16, 662, 175, 48]], card=28.2, end=31.0,
+        shots=[('wide', 5.05), ('door', 6.55), ('window', 7.5), ('next1', 8.75), ('washer', 10.15), ('washon', 10.75), ('next2', 13.3), ('ell', 14.9), ('u', 15.65), ('two', 16.6), ('back', 17.6), ('room', 18.25), ('colors', 20.2), ('beige', 20.85), ('top', 21.2), ('stone', 21.6), ('down', 22.3), ('doors', 23.1), ('orbit', 24.4, 1.3)],
+        steps=[(4.75, 'اكتب المساحة'), (8.55, 'حدّد الأجهزة'), (13.1, 'جرّب الترتيب'), (20.1, 'غيّر الألوان'), (22.15, 'افتح الضلف'), (26.2, 'اطلب معاينة')],
         zooms=[(6.3, 8.4, .07, 30), (11.1, 13.0, .16, 12), (14.8, 17.8, .06, 25), (18.6, 19.85, .06, 34), (22.4, 26.1, .07, 30)]),
     'wardrobe': dict(url='onehouse-eg.web.app/studio/furniture/wardrobe', short='onehouse-eg.web.app/design', hook=['دولاب على مقاسك', 'من موبايلك'], open='orbit', hookEnd=3.2, site=3.35, page=4.2, order=[23.35, [16, 662, 175, 48]], card=24.0, end=27.0,
         shots=[('slide', 6.25), ('mirror', 7.1), ('hinge', 8.0), ('next1', 8.4), ('wide', 8.8, 1.5), ('tall', 9.6, 1.5), ('deep', 10.25, 1.3), ('next2', 10.95), ('two', 12.75), ('col', 13.95), ('long', 14.85), ('next3', 16.3, 1.6), ('beige', 17.1), ('grip', 17.6), ('gold', 18.0), ('down', 18.4, 1.4), ('doors', 18.9), ('orbit', 20.1, 1.25)],

@@ -29,7 +29,7 @@ DIACRITICS = re.compile("[ً-ْٰ]")
 LEXICON = {
     "نت": "نِتّ",
     "ون هاوس": "وَن هاوْس",
-    "ضلف": "ضولَف",  # with a written damma the voice still says «ضَلف»; the و makes it «ضُلف»
+    "ضلف": "ضُلاف",  # «ضُلَف», «ضُّلَفْ» and «ضولَف» all lose the fatha on the ل; only the ا keeps ḍ-u-l-a-f, and mid-sentence it stays short
     "بورديوم": "Bordium",  # the owner chose this reading by ear; Arabic spellings of it came out wrong
     "سوفت كلوز": "سوفْت كْلوز",
     "باركيه": "باركيه",
