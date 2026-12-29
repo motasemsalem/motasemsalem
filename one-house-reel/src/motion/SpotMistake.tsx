@@ -156,7 +156,7 @@ export const SpotKitchen: React.FC = () => {
 const ROUNDS = [
   { id: "line", wrongTop: true, wrong: "المواسير ماشية مايلة", right: "الصح: رأسي وأفقي بس", at: 84 },
   { id: "box", wrongTop: false, wrong: "علبة الكهربا مدفونة", right: "سيب لها غطا ظاهر", at: 72 },
-  { id: "earth", wrongTop: true, wrong: "ناقص سلك الأرضي", right: "الأصفر في أخضر = أمان", at: 48 },
+  { id: "earth", wrongTop: true, wrong: "اللي ناقص: سلك الأرضي", right: "الأصفر في أخضر = أمان", at: 48 },
 ];
 const RD = 204;
 const SEEK = 96;
@@ -176,7 +176,7 @@ const Pair: React.FC<{ i: number }> = ({ i }) => {
         return (
           <div key={n} style={{ position: "absolute", left: 0, top: P1 + n * (PH + 14), width: 1080, height: PH, overflow: "hidden", transform: `translateX(${(1 - inn) * (n ? 300 : -300)}px)` }}>
             <Video src={staticFile(`reels/spot-power/${r.id}${bad ? "w" : "r"}.mp4`)} muted style={{ position: "absolute", top: (PH - 790) / 2, width: 1080, height: 790 }} />
-            <div style={{ position: "absolute", inset: 0, boxShadow: `inset 0 0 0 ${14 * Math.min(1, told)}px ${bad ? RED : GREEN}`, background: bad ? "transparent" : `rgba(10,30,60,${0.35 * Math.min(1, told)})` }} />
+            <div style={{ position: "absolute", inset: 0, boxShadow: `inset 0 0 0 ${14 * Math.min(1, told)}px ${bad ? RED : GREEN}`, background: bad ? "transparent" : `rgba(10,30,60,${0.12 * Math.min(1, told)})` }} />
             <div style={{ position: "absolute", right: 34, top: 34, width: 112, height: 112, borderRadius: 30, background: BRAND.navy, color: "white", fontFamily: headingFont, fontWeight: 800, fontSize: 72, lineHeight: "106px", textAlign: "center" }}>{AR[n + 1]}</div>
             <div style={{ position: "absolute", left: 36, bottom: 36 }}><Mark ok={!bad} size={150} k={told} /></div>
           </div>
@@ -192,13 +192,16 @@ const Pair: React.FC<{ i: number }> = ({ i }) => {
 const Ghost: React.FC = () => {
   const f = useCurrentFrame();
   const [a, b, c] = power.line_show[Math.min(f, power.line_show.length - 1)];
-  const k = ramp(f, 80, 92, easeInOut);
+  const k = ramp(f, 72, 82, easeInOut);
   return (
+    <>
+    <Ring at={b} rx={92} ry={92} f={f} from={58} off={76} />
     <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
       <defs><clipPath id="g"><rect x={0} y={0} width={1080} height={1920 * k} /></clipPath></defs>
       <polyline clipPath="url(#g)" points={[a, b, c].map((p) => p.join(",")).join(" ")} fill="none" stroke="#ee7f16" strokeWidth={22} strokeDasharray="34 22" strokeLinecap="round" />
-      <path d="M8 -62 L-26 8 L-2 8 L-12 62 L30 -14 L4 -14 Z" fill="#ffd21f" stroke={BRAND.navy} strokeWidth={6} strokeLinejoin="round" transform={`translate(${b[0] + 92} ${b[1] - 76}) scale(${1.5 * ramp(f, 86, 94, backOut)})`} />
+      <path d="M8 -62 L-26 8 L-2 8 L-12 62 L30 -14 L4 -14 Z" fill="#ffd21f" stroke={BRAND.navy} strokeWidth={6} strokeLinejoin="round" transform={`translate(${b[0] + 92} ${b[1] - 76}) scale(${1.5 * ramp(f, 66, 72, backOut)})`} />
     </svg>
+    </>
   );
 };
 
@@ -226,8 +229,8 @@ const PowerText: React.FC<{ i: number }> = ({ i }) => {
   return (
     <>
       <Stack>
-        <Pill k={ramp(f, 0, 9, easeOut)} size={58}><Mark ok={false} size={64} k={1} />{r.wrong}</Pill>
-        {i === 0 ? <Pill k={ramp(f, 54, 63, easeOut) * (1 - ramp(f, 80, 84))} bg={BRAND.red} size={50}>والمحارة خبّت مكانها</Pill> : null}
+        <Pill k={ramp(f, 0, 9, easeOut)} size={58}>{i < 2 ? <Mark ok={false} size={64} k={1} /> : null}{r.wrong}</Pill>
+        {i === 0 ? <Pill k={ramp(f, 40, 48, easeOut) * (1 - ramp(f, 82, 85))} bg={BRAND.red} size={50}>{f < 64 ? "والمحارة خبّت مكانها" : "والمسمار جه في السلك!"}</Pill> : null}
       </Stack>
       <Stack top={368}><Pill k={ramp(f, r.at, r.at + 9, backOut)} bg="white" color={BRAND.navy} size={54} pop><Mark ok size={60} k={1} />{r.right}</Pill></Stack>
     </>
