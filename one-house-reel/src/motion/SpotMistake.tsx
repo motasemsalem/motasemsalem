@@ -101,7 +101,7 @@ const Sound: React.FC<{ film: string }> = ({ film }) => (
 const LEVELS: (Fix & { level: string; name: string; color: string })[] = [
   { id: "easy", level: "١", name: "سهل", color: GREEN, wrong: "التلاجة لازقة في البوتاجاز", right: "سيب بينهم وحدة", rx: 150, ry: 330 },
   { id: "middle", level: "٢", name: "متوسط", color: "#f59a1b", wrong: "الشباك بيخبط في الحنفية", right: "شباك جرّار يحلّها", rx: 170, ry: 190, ring: 14 },
-  { id: "hard", level: "٣", name: "صعب", color: BRAND.red, wrong: "درج الركن بيخبط في اليد", right: "سيب فاصل في الركن", rx: 170, ry: 150, ring: 11 },
+  { id: "hard", level: "٣", name: "صعب", color: BRAND.red, wrong: "درج الركن بيخبط في جاره", right: "سيب فاصل في الركن", rx: 170, ry: 150, ring: 11 },
 ];
 const K0 = 72;
 const LV = 192;

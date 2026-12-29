@@ -1260,9 +1260,12 @@
   "id": "ed-starterbars",
   "facebook": {
    "id": "1189066826951963",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18084835820762381",
+   "state": "published"
+  },
   "at": "2026-12-27T18:00:00+02:00"
  },
  {
@@ -1341,27 +1344,36 @@
   "id": "tr-myth-gypsum",
   "facebook": {
    "id": "1187384233786889",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18215431375317810",
+   "state": "published"
+  },
   "at": "2026-12-27T14:00:00+02:00"
  },
  {
   "id": "ed-extwall",
   "facebook": {
    "id": "1189066903618622",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18590655937074606",
+   "state": "published"
+  },
   "at": "2026-12-28T18:00:00+02:00"
  },
  {
   "id": "car-wiresteps",
   "facebook": {
    "id": "111210318028466_1187384700453509",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18132397120859881",
+   "state": "published"
+  },
   "at": "2026-12-28T14:00:00+02:00"
  },
  {
@@ -1492,18 +1504,24 @@
   "at": "2026-12-27T21:00:00+02:00",
   "facebook": {
    "id": "40681665744814563",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null
+  "instagram": {
+   "id": "17900876034427314",
+   "state": "published"
+  }
  },
  {
   "id": "reel-itemized-quote",
   "at": "2026-12-28T21:00:00+02:00",
   "facebook": {
    "id": "1126133253801230",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null
+  "instagram": {
+   "id": "18020923709965291",
+   "state": "published"
+  }
  },
  {
   "id": "ed-marblestain",
@@ -1759,5 +1777,14 @@
   },
   "instagram": null,
   "at": "2027-01-07T18:00:00+02:00"
+ },
+ {
+  "id": "reel-spot-kitchen",
+  "at": "2027-01-04T21:00:00+02:00",
+  "facebook": {
+   "id": "27853018221062817",
+   "state": "scheduled"
+  },
+  "instagram": null
  }
 ]
