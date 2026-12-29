@@ -974,9 +974,8 @@ class Build:
             self.shell(rows=99, plaster=1, paint=1, win=1, done=1, stuff=0); self.inside.data.energy = 40
             self.look(mix((-2.6, -4.3, 1.15), (-3.3, -5.6, 1.6)) + h, mix((-.55, 0, 1.45), (-.25, .4, 1.5)), 27, (-1.2, -.2, 1.4), 8)
 
-    def stream(self, cx, cy, z0, u, pour):
+    def stream(self, cx, cy, z0, u, pour, top=-.55):
         """Wet concrete falling from the pump's rubber hose."""
-        top = -.55
         if not hasattr(self, 'jet'):
             self.nz, self.na = 60, 26
             v = [(0, 0, 0)] * (self.nz * self.na)

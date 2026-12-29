@@ -17,6 +17,7 @@ import { FinishingPost, FPOST_H, FPOST_W, FPOSTS, type FPostId, UnitPost, UPOSTS
 import { FacebookPost, POST_H, POST_W, POSTS, type PostId } from "./posts/Posts";
 import { BrandMotion, MOTION_FRAMES } from "./motion/BrandMotion";
 import { HOUSE_FILM_FPS, HOUSE_FILM_FRAMES, HouseFilm } from "./motion/HouseFilm";
+import { SPOT_KITCHEN_FRAMES, SPOT_POWER_FRAMES, SPOT_SITE_FRAMES, SpotKitchen, SpotPower, SpotSite } from "./motion/SpotMistake";
 import { FIVE_MISTAKES_FRAMES, FiveMistakes } from "./motion/FiveMistakes";
 import { FOUR_LIGHTS_FRAMES, FourLights } from "./motion/FourLights";
 import { ITEMIZED_FRAMES, ItemizedQuote } from "./motion/ItemizedQuote";
@@ -36,6 +37,9 @@ export const RemotionRoot: React.FC = () => {
     <>
       <Composition id="HouseFilm" component={HouseFilm} durationInFrames={HOUSE_FILM_FRAMES} fps={HOUSE_FILM_FPS} width={1080} height={1920} defaultProps={{ score: "oud" as const }} />
       <Composition id="FiveMistakes" component={FiveMistakes} durationInFrames={FIVE_MISTAKES_FRAMES} fps={24} width={1080} height={1920} />
+      <Composition id="SpotKitchen" component={SpotKitchen} durationInFrames={SPOT_KITCHEN_FRAMES} fps={24} width={1080} height={1920} />
+      <Composition id="SpotPower" component={SpotPower} durationInFrames={SPOT_POWER_FRAMES} fps={24} width={1080} height={1920} />
+      <Composition id="SpotSite" component={SpotSite} durationInFrames={SPOT_SITE_FRAMES} fps={24} width={1080} height={1920} />
       <Composition id="FourLights" component={FourLights} durationInFrames={FOUR_LIGHTS_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ score: true }} />
       <Composition id="SmallRoom" component={SmallRoom} durationInFrames={SMALL_ROOM_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ score: true }} />
       <Composition id="DesignUnit" component={DesignUnit} durationInFrames={DESIGN_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ fx: false, voice: false }} />
