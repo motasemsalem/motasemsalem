@@ -1,10 +1,11 @@
-"""Sound for the three «اكتشف الغلط» games: no voice; material recordings on the picture's beats and a score made for each (Stable Audio 3, 120 a minute).
+"""Sound for the three «اكتشف الغلط» games: the ElevenLabs voice line by line on its shot, material recordings on the picture's beats, and a score made for each (Stable Audio 3, 120 a minute).
 
-    python3 scripts/film/spot_sound.py [kitchen|power|site]     writes public/music/spot-<film>/{foley,score}.mp3
+    python3 scripts/film/spot_sound.py [kitchen|power|site]     writes public/music/spot-<film>/{voice,foley,score}.mp3
 """
-import sys
+import subprocess, sys
 import numpy as np
 from sound import ROOT, SR, SRC, foley, load, write
+from reel_sound import smooth
 
 knock = lambda at, db=-13, sp=1, pan=0: (634138, 1.10, 1.20, 1.70, at, db, sp, 90, 8000, pan, .15)
 thud = lambda at, db=-15, sp=1, pan=0: (829756, .35, .45, .90, at, db, sp, 60, 7000, pan, .15)
@@ -39,6 +40,35 @@ FILMS = {
         (383714, 2.0, 2.02, 5.2, 20.05, -13, .55, 50, 3000, 0, .15), (383714, 2.4, 2.45, 3.9, 22.2, -15, .6, 50, 3000, 0, .15),
     ]),
 }
+# Each line of the take: where it starts and ends in the file (in its pauses), and the second of the film it is said at.
+VOICE = {
+    'kitchen': [(0, 2.95, .10), (2.95, 4.8, 3.10), (4.8, 6.7, 7.15), (6.7, 7.9, 9.55), (7.9, 10.2, 11.10), (10.2, 12.15, 15.15),
+                (12.15, 13.85, 17.25), (13.85, 15.85, 19.10), (15.85, 17.95, 23.15), (17.95, 19.3, 25.55), (19.3, 22, 27.25)],
+    'power': [(0, 2.45, .10), (2.45, 4.03, 4.10), (4.03, 5.69, 5.55), (5.69, 7.15, 7.10), (7.15, 7.98, 8.65), (7.98, 9.56, 12.55),
+                (9.56, 10.93, 15.35), (10.93, 11.94, 17.10), (11.94, 13.3, 21.10), (13.3, 15.47, 22.85), (15.47, 17.92, 25.65)],
+    'site': [(0, 4, .15), (4, 5.65, 8.05), (5.65, 7.3, 9.55), (7.3, 8.68, 11.10), (8.68, 9.47, 12.65), (9.47, 10.92, 14.10),
+                (10.92, 12.06, 15.70), (12.06, 13.72, 17.05), (13.72, 14.93, 18.75), (14.93, 15.92, 20.15), (15.92, 18.56, 21.45)],
+}
+
+
+def voice(name, sec):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{ROOT}/public/voiceover/spot-{name}/voice.mp3', '-af', 'highpass=f=70,loudnorm=I=-15:TP=-1.5:LRA=9', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    x, out, end = np.frombuffer(raw, np.float32).astype(float), np.zeros(int(sec * SR)), 0
+    for a, b, at in VOICE[name]:
+        y = x[int(a * SR):int(b * SR)]
+        loud = np.flatnonzero(np.abs(y) > .015); y = y[max(0, loud[0] - int(.05 * SR)):loud[-1] + int(.12 * SR)].copy()
+        n = int(.012 * SR); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n)
+        q = int(at * SR)
+        print(f'  {at:5.2f}–{at + len(y) / SR:5.2f}', 'OVERLAPS' if q < end else ''); end = q + len(y)
+        out[q:q + len(y)] += y[:len(out) - q]
+    return np.repeat(out[:, None], 2, 1)
+
+
+def under(x, v):
+    """The score steps back 9 dB while somebody speaks."""
+    w = SR // 100; n = len(x) // w
+    talk = np.convolve(np.sqrt((v[:n * w, 0].reshape(n, w) ** 2).mean(1)) > .01, np.ones(31), 'same') > 0
+    return x * np.interp(np.arange(len(x)) / w, np.arange(n), 10 ** (smooth(np.where(talk, -9., 0.), .3) / 20))[:, None]
 
 
 def score(name, sec, cuts):
@@ -61,4 +91,5 @@ def score(name, sec, cuts):
 for name in sys.argv[1:] or FILMS:
     sec, cuts, cues = FILMS[name]
     out = f'{ROOT}/public/music/spot-{name}'
-    write('foley', foley(cues, sec), out); write('score', score(name, sec, cuts), out)
+    v = voice(name, sec)
+    write('voice', v, out); write('foley', foley(cues, sec), out); write('score', under(score(name, sec, cuts), v), out)

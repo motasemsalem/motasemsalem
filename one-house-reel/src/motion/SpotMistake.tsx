@@ -7,7 +7,7 @@ import pour from "./pour-track.json";
 import power from "./power-track.json";
 import { Logo } from "./ReelParts";
 
-// «اكتشف الغلط»: three games without a voice. Shots and the marks' positions come from scripts/film/{kitchen,power,pourcheck}.py, sound from scripts/film/spot_sound.py. 24 fps, a beat every 12 frames.
+// «اكتشف الغلط»: three games. Shots and the marks' positions come from scripts/film/{kitchen,power,pourcheck}.py, sound from scripts/film/spot_sound.py. 24 fps, a beat every 12 frames.
 const GREEN = "#1fbf75";
 const RED = "#ff3b46";
 const AR = "٠١٢٣٤٥٦٧٨٩";
@@ -92,6 +92,7 @@ const Ask: React.FC<{ first: string }> = ({ first }) => {
 
 const Sound: React.FC<{ film: string }> = ({ film }) => (
   <>
+    <Audio src={staticFile(`music/spot-${film}/voice.mp3`)} />
     <Audio src={staticFile(`music/spot-${film}/score.mp3`)} volume={0.95} />
     <Audio src={staticFile(`music/spot-${film}/foley.mp3`)} volume={1.5} />
   </>

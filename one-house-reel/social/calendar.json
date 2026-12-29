@@ -1782,7 +1782,7 @@
   "id": "reel-spot-kitchen",
   "at": "2027-01-04T21:00:00+02:00",
   "facebook": {
-   "id": "27853018221062817",
+   "id": "1089626654162408",
    "state": "scheduled"
   },
   "instagram": null
@@ -1790,19 +1790,13 @@
  {
   "id": "reel-spot-power",
   "at": "2027-01-05T21:00:00+02:00",
-  "facebook": {
-   "id": "2124287071605976",
-   "state": "scheduled"
-  },
+  "facebook": null,
   "instagram": null
  },
  {
   "id": "reel-spot-site",
   "at": "2027-01-06T21:00:00+02:00",
-  "facebook": {
-   "id": "1060943973725159",
-   "state": "scheduled"
-  },
+  "facebook": null,
   "instagram": null
  }
 ]
