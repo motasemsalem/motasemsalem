@@ -12,7 +12,7 @@ for d in $src/*/; do
 done; wait
 if [ $film = power ]; then ffmpeg -v error -y -sseof -0.05 -i public/reels/spot-power/earth_show.mp4 -vf "loop=-1:1,fps=24" -t 3.1 -c:v libx264 -crf 14 -pix_fmt yuv420p public/reels/spot-power/last.mp4; fi
 npx remotion bundle src/index.ts --out-dir $bundle --log=error > /dev/null
-npx remotion render $bundle $comp $bundle-$film.mp4 --concurrency=4 --crf=17 --log=error
+npx remotion render $bundle $comp $bundle-$film.mp4 --concurrency=4 --crf=$([ $film = site ] && echo 21 || echo 17) --log=error
 I=$(ffmpeg -hide_banner -nostats -i $bundle-$film.mp4 -af ebur128=framelog=quiet -f null - 2>&1 | awk '/I:/{print $2}')
 ffmpeg -v error -y -i $bundle-$film.mp4 -c:v copy -af "volume=$(python3 -c "print(-14.5-($I))")dB,alimiter=limit=.80:level=false:attack=2:release=60" -c:a aac -b:a 192k -ar 48000 -movflags +faststart renders/reels/spot-$film.mp4
 ffmpeg -hide_banner -nostats -i renders/reels/spot-$film.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | grep -E "I:|Peak:|Duration"

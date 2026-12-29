@@ -252,8 +252,8 @@ const Walk: React.FC = () => {
   return (
     <>
       <Stack>
-        <Pill k={1} size={78}><span>الصب كمان <span style={{ color: RED }}>٨ ثواني</span></span></Pill>
-        <Pill k={ramp(f, 22, 32, backOut)} bg="white" color={BRAND.navy} size={56} pop>فيه ٤ غلطات.. الحقهم</Pill>
+        <Pill k={1} size={78}><span>الحق <span style={{ color: RED }}>قبل الصب!</span></span></Pill>
+        <Pill k={ramp(f, 22, 32, backOut)} bg="white" color={BRAND.navy} size={56} pop>فيه ٤ غلطات في ٨ ثواني</Pill>
       </Stack>
       <Timer f={f} from={0} n={8} top={1420} size={210} />
     </>
