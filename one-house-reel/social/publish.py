@@ -409,11 +409,12 @@ def cancel(pid):
 def sync():
     """Drops Facebook ids that no longer exist in the page's queue, so `run` schedules those posts again."""
     t = page_token()
-    queued = set()
+    queued, captions = set(), set()
     after = ""
     while True:
-        r = graph("GET", f"{PAGE_ID}/scheduled_posts", t, fields="id", limit=100, **({"after": after} if after else {}))
+        r = graph("GET", f"{PAGE_ID}/scheduled_posts", t, fields="id,message", limit=100, **({"after": after} if after else {}))
         queued |= {p["id"] for p in r.get("data", [])}
+        captions |= {key(p.get("message")) for p in r.get("data", [])}
         after = r.get("paging", {}).get("cursors", {}).get("after") if r.get("paging", {}).get("next") else ""
         if not after:
             break
@@ -434,6 +435,8 @@ def sync():
                 ok = False
         else:
             ok = fb["id"] in queued or fb["id"].split("_")[-1] in {q.split("_")[-1] for q in queued}
+        # A reel still being processed has no "scheduled" status yet, but it is in the queue under its caption.
+        ok = ok or key(BY_ID[item["id"]]["caption"]) in captions
         if not ok:
             print("not in Facebook's queue any more:", item["id"])
             item["facebook"] = None

@@ -1790,13 +1790,19 @@
  {
   "id": "reel-spot-power",
   "at": "2027-01-05T21:00:00+02:00",
-  "facebook": null,
+  "facebook": {
+   "id": "111210318028466_1195495852975727",
+   "state": "scheduled"
+  },
   "instagram": null
  },
  {
   "id": "reel-spot-site",
   "at": "2027-01-06T21:00:00+02:00",
-  "facebook": null,
+  "facebook": {
+   "id": "111210318028466_1195495972975715",
+   "state": "scheduled"
+  },
   "instagram": null
  }
 ]
