@@ -36,6 +36,8 @@ class Facade(Plot):
         for x in (-W, -.40, W - .25):
             for z0, z1 in ((-.2, F1 - .25), (F1 + .2, TOP - .25)): slab('col', (x, -.004, z0), (x + .25, .25, z1), c, .006)
         for z0, z1 in ((F1 - .25, F1 + .2), (TOP - .25, TOP)): slab('beam', (-W, -.004, z0), (W, .25, z1), c, .006); slab('sl', (-W + .01, .2, z1 - .16), (W - .01, 3.4, z1), c, .004)
+        for x in (-W, W - .12):  # side beams, or the sky shows over the side walls
+            for z0, z1 in ((F1 - .25, F1 + .2), (TOP - .25, TOP)): slab('beam', (x, .25, z0), (x + .12, 3.4, z1), c, .006)
         for n in OPEN: h = OPEN[n]; slab('lintel', (h[0] - .18, -.003, h[3]), (h[1] + .18, .13, h[3] + .13), c, .005)
         slab('balc', (BX[0], -1.15, F1 + .02), (BX[1], .1, F1 + .18), c, .006); slab('gf', (-W + .01, .1, -.1), (W - .01, 3.4, .12), c, .01); slab('step', (-2.75, -.62, -.1), (-.75, .02, .13), c, .008)
         slab('bk', (-W + .01, 3.4, 0), (W - .01, 3.5, TOP), mat('in', '#d9cdb9', .9), .002); self.inner = [self.lamp((x, 1.6, z), (x, 1.8, z - 2), 0, .7, '#ffc58a') for x, z in ((-1.7, 2.75), (1.45, 2.75), (-1.7, 5.9), (1.45, 5.9))]
