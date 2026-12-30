@@ -8,17 +8,17 @@ import power from "./power-track.json";
 import { Logo } from "./ReelParts";
 
 // «اكتشف الغلط»: three games. Shots and the marks' positions come from scripts/film/{kitchen,power,pourcheck}.py, sound from scripts/film/spot_sound.py. 24 fps, a beat every 12 frames.
-const GREEN = "#1fbf75";
-const RED = "#ff3b46";
-const AR = "٠١٢٣٤٥٦٧٨٩";
+export const GREEN = "#1fbf75";
+export const RED = "#ff3b46";
+export const AR = "٠١٢٣٤٥٦٧٨٩";
 type XY = readonly number[];
 
-const Shot: React.FC<{ film: string; id: string }> = ({ film, id }) => {
+export const Shot: React.FC<{ film: string; id: string }> = ({ film, id }) => {
   const f = useCurrentFrame();
   return <Video src={staticFile(`reels/spot-${film}/${id}.mp4`)} muted style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.05 - 0.05 * ramp(f, 0, 8, easeOut)})` }} />;
 };
 
-const Mark: React.FC<{ ok: boolean; size: number; k: number }> = ({ ok, size, k }) => (
+export const Mark: React.FC<{ ok: boolean; size: number; k: number }> = ({ ok, size, k }) => (
   <svg width={size} height={size} viewBox="0 0 100 100" style={{ transform: `scale(${k})`, flex: "none" }}>
     <circle cx="50" cy="50" r="48" fill={ok ? GREEN : BRAND.red} />
     <path d={ok ? "M28 52 L44 68 L73 34" : "M33 33 L67 67 M67 33 L33 67"} stroke="white" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" fill="none" />
@@ -26,7 +26,7 @@ const Mark: React.FC<{ ok: boolean; size: number; k: number }> = ({ ok, size, k 
 );
 
 // A pencil ring drawn by hand round the mistake; it lets go as the thing is put right.
-const Ring: React.FC<{ at: XY; rx: number; ry: number; f: number; from: number; off: number }> = ({ at, rx, ry, f, from, off }) => {
+export const Ring: React.FC<{ at: XY; rx: number; ry: number; f: number; from: number; off: number }> = ({ at, rx, ry, f, from, off }) => {
   const k = ramp(f, from, from + 9, easeInOut);
   const pts = Array.from({ length: 73 }, (_, i) => {
     const a = -2.2 + (i / 72) * Math.PI * 2.16;
@@ -40,7 +40,7 @@ const Ring: React.FC<{ at: XY; rx: number; ry: number; f: number; from: number; 
   );
 };
 
-const Timer: React.FC<{ f: number; from: number; n: number; top: number; left?: number; size?: number }> = ({ f, from, n, top, left = 540, size = 190 }) => {
+export const Timer: React.FC<{ f: number; from: number; n: number; top: number; left?: number; size?: number }> = ({ f, from, n, top, left = 540, size = 190 }) => {
   const t = interpolate(f, [from, from + n * 24], [0, n], clamp);
   const on = ramp(f, from - 7, from, backOut) * (1 - ramp(f, from + n * 24 - 3, from + n * 24 + 3));
   const pulse = 1 - (t % 1);
@@ -56,10 +56,10 @@ const Timer: React.FC<{ f: number; from: number; n: number; top: number; left?: 
   );
 };
 
-const Pill: React.FC<{ children: React.ReactNode; k: number; bg?: string; color?: string; size?: number; pop?: boolean }> = ({ children, k, bg = BRAND.navy, color = "white", size = 60, pop }) => (
+export const Pill: React.FC<{ children: React.ReactNode; k: number; bg?: string; color?: string; size?: number; pop?: boolean }> = ({ children, k, bg = BRAND.navy, color = "white", size = 60, pop }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 22, background: bg, color, borderRadius: 34, padding: `${size * 0.22}px ${size * 0.62}px ${size * 0.36}px`, fontSize: size, lineHeight: 1.4, whiteSpace: "nowrap", opacity: Math.min(1, k * 1.4), transform: pop ? `scale(${0.7 + 0.3 * k})` : `translateY(${(1 - k) * -50}px)` }}>{children}</div>
 );
-const Stack: React.FC<{ children: React.ReactNode; top?: number }> = ({ children, top = 225 }) => (
+export const Stack: React.FC<{ children: React.ReactNode; top?: number }> = ({ children, top = 225 }) => (
   <div dir="rtl" style={{ position: "absolute", top, left: 40, right: 40, display: "flex", flexDirection: "column", alignItems: "center", gap: 16, fontFamily: headingFont, fontWeight: 800 }}>{children}</div>
 );
 
@@ -80,7 +80,7 @@ const Reveal: React.FC<{ r: Fix; rows: XY[]; fixed: number; n?: string }> = ({ r
   );
 };
 
-const Ask: React.FC<{ first: string }> = ({ first }) => {
+export const Ask: React.FC<{ first: string }> = ({ first }) => {
   const f = useCurrentFrame();
   return (
     <Stack top={222}>
@@ -90,7 +90,7 @@ const Ask: React.FC<{ first: string }> = ({ first }) => {
   );
 };
 
-const Sound: React.FC<{ film: string }> = ({ film }) => (
+export const Sound: React.FC<{ film: string }> = ({ film }) => (
   <>
     <Audio src={staticFile(`music/spot-${film}/voice.mp3`)} />
     <Audio src={staticFile(`music/spot-${film}/score.mp3`)} volume={0.95} />

@@ -1,6 +1,6 @@
-"""Sound for the three «اكتشف الغلط» games: the ElevenLabs voice line by line on its shot, material recordings on the picture's beats, and a score made for each (Stable Audio 3, 120 a minute).
+"""Sound for the six games («اكتشف الغلط» ×3, «صح ولا غلط؟», «خمّن المرحلة», «رتّب الخطوات»): the ElevenLabs voice line by line on its shot, material recordings on the picture's beats, and a score made for each (Stable Audio 3, 120 a minute).
 
-    python3 scripts/film/spot_sound.py [kitchen|power|site]     writes public/music/spot-<film>/{voice,foley,score}.mp3
+    python3 scripts/film/spot_sound.py [kitchen|power|site|verdict|guess|order]     writes public/music/spot-<film>/{voice,foley,score}.mp3
 """
 import subprocess, sys
 import numpy as np
@@ -39,6 +39,24 @@ FILMS = {
         metal(V[3] + 1.60, -12, .7), metal(V[3] + 1.78, -14, .85, .2), metal(V[3] + 1.94, -14, .95, -.2),
         (383714, 2.0, 2.02, 5.2, 20.05, -13, .55, 50, 3000, 0, .15), (383714, 2.4, 2.45, 3.9, 22.2, -15, .6, 50, 3000, 0, .15),
     ]),
+    'verdict': (28.5, [4, 8.5, 12.5, 17, 21, 25.5], [
+        *[tick(q + 1 + n, n) for q in Q for n in range(3)], *[thud(q + 4, -9, .8) for q in Q],
+        *[metal(1 + i, -13, .75, .1 * i) for i in range(3)], *[thud(1 + i, -16, 1.1) for i in range(3)],
+        *[brick(4.52 + d, -8 - i, .8 + .15 * i, .25 * (-1) ** i) for i, d in enumerate((0, .10, .26, .45))], thud(4.85, -9, .7),
+        *[metal(6.5 + .35 + .25 * i, -13, .75 + .04 * i, .1) for i in range(4)],
+        (637495, 14.4, 14.6, 16.0, 12.75, -16, 1, 90, 8000, .1, .18), (637495, 14.4, 14.6, 16.0, 13.7, -19, .8, 90, 8000, -.1, .18), thud(15.0, -15, 1),
+        *[brick(21.5 + d, -12 - i, 1.5 + .15 * i, .2 * (-1) ** i) for i, d in enumerate((0, .12, .3))], trowel(23.6, -17, 1),
+    ]),
+    'guess': (27, [4, 8, 12, 16, 20, 24], [
+        *[tick(8 * i + 1 + n, n) for i in range(3) for n in range(3)], *[switch(8 * i + 4.4, -11) for i in range(3)],
+        trowel(16.5, -20, .9), trowel(20.7, -17, .9, -.3), trowel(21.0, -17, 1, .1), trowel(21.3, -17, 1, .3), slide(21.6, -17, .8, -.1), slide(22.6, -18, .9, .1),
+    ]),
+    'order': (25.5, [2, 9, 12, 15, 18, 21], [
+        slide(.05, -15, .9, -.2), knock(.72, -14, 1, .2), slide(.85, -16, 1, .2), knock(1.62, -14, 1.1, -.2),
+        *[tick(2.75 + n, n) for n in range(6)], *[slide(9 + 3 * i, -17, .95 + .05 * i, (.2, -.2)[i % 2]) for i in range(4)],
+        metal(9.45, -13, .8), knock(12.45, -14, 1), trowel(15.35, -16, 1.1), thud(18.45, -12, 1),
+        *[slide(21.05 + .28 * i, -18, 1 + .05 * i, .2 * (-1) ** i) for i in range(4)], *[knock(21.85 + .28 * i, -13, 1 + .06 * i, .2 * (-1) ** i) for i in range(4)],
+    ]),
 }
 # Each line of the take: where it starts and ends in the file (in its pauses), and the second of the film it is said at.
 VOICE = {
@@ -48,6 +66,9 @@ VOICE = {
                 (9.56, 10.93, 15.35), (10.93, 11.94, 17.10), (11.94, 13.3, 21.10), (13.3, 15.47, 22.85), (15.47, 17.92, 25.65)],
     'site': [(0, 3.95, .15), (3.95, 5.6, 8.05), (5.6, 7.15, 9.55), (7.15, 8.55, 11.10), (8.55, 9.34, 12.65), (9.34, 10.85, 14.10),
                 (10.85, 12.02, 15.70), (12.02, 13.75, 17.05), (13.75, 14.9, 18.75), (14.9, 15.9, 20.15), (15.9, 18.48, 21.45)],
+    'verdict': [(.2, 4.4, .10), (4.55, 6.32, 4.10), (6.32, 8.2, 6.55), (8.3, 10.8, 8.65), (11.1, 13.44, 12.55), (13.44, 15.5, 15.05),
+                (15.6, 18.6, 17.10), (18.72, 21.66, 21.05), (21.66, 22.6, 24.05), (22.82, 24.8, 25.60)],
+    'guess': [(.15, 3.75, .10), (3.88, 7.15, 4.40), (7.3, 9.3, 8.10), (9.45, 12.25, 12.35), (12.4, 13.9, 16.10), (14.05, 16.83, 20.35), (16.9, 19.2, 24.20)],
 }
 
 
@@ -88,8 +109,21 @@ def score(name, sec, cuts):
     return np.tanh(y / .55) * .55  # rare peaks rounded off
 
 
+def gas(sec):
+    """Foam hissing out of the gun, then the torch: noise shaped by hand, louder when the camera is close."""
+    rng, out = np.random.default_rng(5), np.zeros((int(sec * SR), 2))
+    for a, b, lo, hi, db, deep in ((0, 8, 2600, 7500, -36, .25), (8, 16, 60, 900, -23, .45)):
+        n = int((b - a) * SR); F = np.fft.rfftfreq(n, 1 / SR); t = np.arange(n) / SR
+        shape = 1 / (1 + (lo / np.maximum(F, 1)) ** 4) / (1 + (F / hi) ** 3) / np.sqrt(np.maximum(F, 40) / 40)
+        wob = 1 + deep * np.interp(t, np.arange(0, b - a + 1, .07), smooth(rng.normal(size=len(np.arange(0, b - a + 1, .07))), 1))
+        for c in (0, 1):
+            y = np.fft.irfft(np.fft.rfft(rng.normal(size=n)) * shape, n); y *= 10 ** (db / 20) / y.std() * wob * np.interp(t, [0, .08, 4, 5, b - a - .3, b - a], [0, 1, 1, .4, .4, 0])
+            out[int(a * SR):int(a * SR) + n, c] += y
+    return out
+
+
 for name in sys.argv[1:] or FILMS:
     sec, cuts, cues = FILMS[name]
     out = f'{ROOT}/public/music/spot-{name}'
     v = voice(name, sec)
-    write('voice', v, out); write('foley', foley(cues, sec), out); write('score', under(score(name, sec, cuts), v), out)
+    write('voice', v, out); write('foley', foley(cues, sec) + (gas(sec) if name == 'guess' else 0), out); write('score', under(score(name, sec, cuts), v), out)

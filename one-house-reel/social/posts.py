@@ -1746,6 +1746,44 @@ https://onehouse-eg.web.app/design
 
 #ون_هاوس #مقاولات #خرسانة #بناء""",
     },
+    {
+        "id": "reel-spot-verdict",
+        "file": "renders/reels/spot-verdict.mp4",
+        "video": True,
+        "caption": f"""٣ معلومات بتتقال في كل موقع 🏗️ أنهي صح وأنهي غلط؟
+
+جرّبناهم قدامك على التربيزة: كمرة من غير حديد، وطوبة واقفة في مية، وبلاط لازق في بعضه تحت الحر.
+جاوب قبل العدّاد ما يخلص، واكتب جبت كام من ٣ في كومنت 👇
+
+{END}
+
+#ون_هاوس #صح_ولا_غلط #مقاولات #تشطيبات""",
+    },
+    {
+        "id": "reel-spot-guess",
+        "file": "renders/reels/spot-guess.mp4",
+        "video": True,
+        "caption": f"""لقطة قريبة أوي من شغل التشطيب 🔍 تعرف دي أنهي مرحلة؟
+
+رغوة صفرا، ونار على السطح، وعلامات على الحيطة. قدامك ٣ ثواني لكل واحدة.
+منشن حد فاكر إنه بيفهم في التشطيب، واكتبوا عرفتوا كام من ٣ 👇
+
+{END}
+
+#ون_هاوس #خمن #تشطيبات #عزل""",
+    },
+    {
+        "id": "reel-spot-order",
+        "file": "renders/reels/spot-order.mp4",
+        "video": True,
+        "caption": f"""الكرسي المعلّق بيتركّب على ٤ خطوات، والمكعبات اتلخبطت 🧩 رتّبها إنت!
+
+اكتب ترتيبك بالحروف قبل ما الـ٦ ثواني تخلص، وشوف طلعت صح ولا لأ 👇
+
+{END}
+
+#ون_هاوس #كرسي_معلق #حمامات #تشطيبات""",
+    },
 ]
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS += [p for p in DAILY_REELS if os.path.exists(os.path.join(_ROOT, p["file"]))]  # not before its video is rendered
