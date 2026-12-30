@@ -1885,5 +1885,14 @@
   },
   "instagram": null,
   "at": "2027-01-11T18:00:00+02:00"
+ },
+ {
+  "id": "reel-spot-verdict",
+  "at": "2027-01-07T21:00:00+02:00",
+  "facebook": {
+   "id": "1483333350629954",
+   "state": "scheduled"
+  },
+  "instagram": null
  }
 ]
