@@ -86,7 +86,7 @@ class Stairs(Plot):
         for i in range(N):
             a_, b_ = empty('ri', g), empty('tr', g); y, t = i * TR, (i + 1) * RS
             slab('mr', (.003, y - .035, i * RS + .046), (W + .012, y - .015, t + .014), m, .002, a_); slab('md', (.01, y - .015, i * RS + .046), (W, y, t + .010), bed, .003, a_)
-            y1 = (i + 1) * TR - .036 if i < N - 1 else RUN + .33
+            y1 = (i + 1) * TR - .014 if i < N - 1 else RUN + .33
             slab('mt', (.003, y - .062, t + .015), (W + .022, y1, t + .045), m, .009, b_); slab('md', (.012, y - .012, t), (W, y1, t + .015), bed, .003, b_)
             f['stone'] += [(a_, i, 0), (b_, i, 1)]
             if not up:
@@ -220,7 +220,7 @@ def s_strip(s, u, n):
 
 def s_marble(s, u, n):
     i0 = 3.0; q = i0 * 2 + (u - .15) / (n - .5) * 7.0
-    s.state(conc=1, plaster=1, stone=min(i0 * 2 + 7, max(q, i0 * 2)) / (4 * N), drop=True); k = inout(u / n)
+    s.state(conc=1, plaster=1, stone=min(i0 * 2 + 7, max(q, i0 * 2)) / (4 * N), drop=True); s.fillin.data.energy = 180; k = inout(u / n)
     s.look(mixv((.02, .08, 1.28), (-.10, .45, 1.62), k) + s.hand(u, .003), mixv((-.68, .98, .60), (-.70, 1.62, 1.05), k), 34, mixv((-.62, .85, .62), (-.62, 1.5, 1.05), k), 4)
 
 def s_rail(s, u, n):
