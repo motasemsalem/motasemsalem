@@ -144,6 +144,8 @@ def ig_wait(container):
         s = graph("GET", container, ig_token(), fields="status_code,status,video_status")
         if s["status_code"] == "FINISHED":
             return
+        if s["status_code"] == "PUBLISHED":
+            raise RuntimeError("Instagram has already published this container")  # never wait on it, never post it twice
         if s["status_code"] in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"Instagram rejected the media: {s.get('status')}")
         if (s.get("video_status") or {}).get("uploading_phase", {}).get("status") == "error":
@@ -331,7 +333,7 @@ def publish(item, now):
         pid, state = live()["facebook"][key(post["caption"])]
         item["facebook"] = {"id": pid, "state": state}
         print("facebook already has", item["id"], flush=True)
-    if not item["instagram"] and key(post["caption"]) in live()["instagram"]:
+    if (not item["instagram"] or item["instagram"]["state"] == "processing") and key(post["caption"]) in live()["instagram"]:  # another run may have finished it
         item["instagram"] = {"id": live()["instagram"][key(post["caption"])], "state": "published"}
         print("instagram already has", item["id"], flush=True)
     if not item["facebook"]:

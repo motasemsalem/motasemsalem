@@ -423,5 +423,75 @@
     "file": "post-photos/n-cement-bags.jpg",
     "w": 1700,
     "h": 1133
+  },
+  "n-col-crew": {
+    "file": "post-photos/n-col-crew.jpg",
+    "w": 1300,
+    "h": 1733
+  },
+  "n-col-bars": {
+    "file": "post-photos/n-col-bars.jpg",
+    "w": 1300,
+    "h": 1625
+  },
+  "n-col-cage": {
+    "file": "post-photos/n-col-cage.jpg",
+    "w": 1300,
+    "h": 1733
+  },
+  "n-col-form": {
+    "file": "post-photos/n-col-form.jpg",
+    "w": 1300,
+    "h": 867
+  },
+  "n-col-plumb": {
+    "file": "post-photos/n-col-plumb.jpg",
+    "w": 1300,
+    "h": 867
+  },
+  "n-studs": {
+    "file": "post-photos/n-studs.jpg",
+    "w": 1300,
+    "h": 867
+  },
+  "n-boards-up": {
+    "file": "post-photos/n-boards-up.jpg",
+    "w": 1300,
+    "h": 1950
+  },
+  "n-joint": {
+    "file": "post-photos/n-joint.jpg",
+    "w": 1300,
+    "h": 1950
+  },
+  "n-ceil-sand": {
+    "file": "post-photos/n-ceil-sand.jpg",
+    "w": 1300,
+    "h": 1950
+  },
+  "n-ceil-room": {
+    "file": "post-photos/n-ceil-room.jpg",
+    "w": 1300,
+    "h": 867
+  },
+  "n-washer": {
+    "file": "post-photos/n-washer.jpg",
+    "w": 1300,
+    "h": 868
+  },
+  "n-lap": {
+    "file": "post-photos/n-lap.jpg",
+    "w": 1300,
+    "h": 867
+  },
+  "n-frame-day": {
+    "file": "post-photos/n-frame-day.jpg",
+    "w": 1300,
+    "h": 867
+  },
+  "n-wallpaper": {
+    "file": "post-photos/n-wallpaper.jpg",
+    "w": 1300,
+    "h": 867
   }
 }
