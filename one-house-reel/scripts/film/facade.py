@@ -24,6 +24,8 @@ class Facade(Plot):
             if abs(o.location.x) < 3.6: o.location.z = -50
         self.pile *= (self.gx > 3.9) & (self.gy > 1); self.land(0)
         self.front = np.where((np.abs(self.gx) < 5), -.06, self.flat)
+        far = bpy.data.objects['far']; far.data.materials.clear(); far.data.materials.append(self.soilm)      # the near ground runs out into the far one
+        self.rim = np.clip((-4.2 - self.gy) / .85, 0, 1) ** 2
         self.shell(); self.layers(); self.stonework(); self.trim(); self.alu(); self.scaff(); self.garden(); self.lamps()
 
     def shell(self):
@@ -178,7 +180,7 @@ class Facade(Plot):
         for i, (g, d) in enumerate(self.win): t = alu * 1.45 - i / n; show(tree(g), t > 0); g.location = d * (1 - ease(min(1, max(0, t / .45))))
         show(self.cur, alu >= 1); show(self.lining, alu > 0); show(tree(self.sc), scaff > 0); show(tree(self.roller), False); show(tree(self.gd), garden > 0); show(self.fix, fix > 0); show(tree(self.stuff), garden <= 0)
         for o, i in self.stones: o.hide_render = garden > 0 and abs(o.location.x) < 5
-        lift(self.soil, self.gx, self.gy, self.front if garden else self.flat + self.pile)
+        h = self.front if garden else self.flat + self.pile; lift(self.soil, self.gx, self.gy, h * (1 - self.rim) - .102 * self.rim)
         for q, e in self.lit: q.data.energy = e * led
         self.emk.default_value = 14 * led
         for q in self.inner: q.data.energy = 60 * room
