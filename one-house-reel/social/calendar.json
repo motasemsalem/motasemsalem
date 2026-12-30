@@ -1380,9 +1380,12 @@
   "id": "tr-chat-paint",
   "facebook": {
    "id": "1187384860453493",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18129339446274149",
+   "state": "published"
+  },
   "at": "2026-12-29T14:00:00+02:00"
  },
  {
@@ -1471,9 +1474,12 @@
   "at": "2026-12-29T18:00:00+02:00",
   "facebook": {
    "id": "1189937270198252",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null
+  "instagram": {
+   "id": "18119296946164497",
+   "state": "published"
+  }
  },
  {
   "id": "reel-four-lights",
@@ -1657,9 +1663,12 @@
   "at": "2026-12-29T21:00:00+02:00",
   "facebook": {
    "id": "2509384356535132",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null
+  "instagram": {
+   "container": "18034844549868203",
+   "state": "processing"
+  }
  },
  {
   "id": "reel-water-trip",
@@ -1799,10 +1808,7 @@
  {
   "id": "reel-spot-site",
   "at": "2027-01-06T21:00:00+02:00",
-  "facebook": {
-   "id": "111210318028466_1195495972975715",
-   "state": "scheduled"
-  },
+  "facebook": null,
   "instagram": null
  }
 ]
