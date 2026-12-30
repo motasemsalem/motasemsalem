@@ -34,7 +34,7 @@ const Claim: React.FC<{ i: number }> = ({ i }) => {
         <Pill k={i ? ramp(f, 0, 9, easeOut) : 1} size={74}><span><span style={{ color: "#4be3a0" }}>صح</span> ولا <span style={{ color: RED }}>غلط</span>؟</span></Pill>
         <Pill k={ramp(f, 9, 19, backOut)} bg="white" color={BRAND.navy} size={62} pop>{CLAIMS[i].claim}</Pill>
       </Stack>
-      <div dir="rtl" style={{ position: "absolute", top: 1330, left: 90, right: 90, display: "flex", justifyContent: "space-between" }}>
+      <div dir="rtl" style={{ position: "absolute", top: 1330, left: 90, right: 90, fontFamily: headingFont, fontWeight: 800, display: "flex", justifyContent: "space-between" }}>
         {[true, false].map((ok) => (
           <div key={String(ok)} style={{ transform: `scale(${ramp(f, 14, 24, backOut) * (1 + 0.03 * Math.sin(f / 4 + (ok ? 0 : Math.PI)))})` }}>
             <Pill k={1} bg={ok ? GREEN : BRAND.red} size={84}>{ok ? "صح" : "غلط"}</Pill>
