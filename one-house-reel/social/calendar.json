@@ -1537,9 +1537,12 @@
   "at": "2026-12-30T18:00:00+02:00",
   "facebook": {
    "id": "1190139746844671",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null
+  "instagram": {
+   "id": "17901837726415435",
+   "state": "published"
+  }
  },
  {
   "id": "tr-tweet-silicone",
@@ -1882,6 +1885,15 @@
   "at": "2027-01-09T21:00:00+02:00",
   "facebook": {
    "id": "1214703081094325",
+   "state": "scheduled"
+  },
+  "instagram": null
+ },
+ {
+  "id": "reel-stairs",
+  "at": "2027-01-10T21:00:00+02:00",
+  "facebook": {
+   "id": "1553416173341303",
    "state": "scheduled"
   },
   "instagram": null
