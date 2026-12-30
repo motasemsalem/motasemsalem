@@ -1392,9 +1392,12 @@
   "id": "tr-tweet-twoweeks",
   "facebook": {
    "id": "1187384993786813",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null,
+  "instagram": {
+   "id": "18120091445115875",
+   "state": "published"
+  },
   "at": "2026-12-30T14:00:00+02:00"
  },
  {
@@ -1891,6 +1894,15 @@
   "at": "2027-01-07T21:00:00+02:00",
   "facebook": {
    "id": "1483333350629954",
+   "state": "scheduled"
+  },
+  "instagram": null
+ },
+ {
+  "id": "reel-spot-guess",
+  "at": "2027-01-08T21:00:00+02:00",
+  "facebook": {
+   "id": "1860573721761254",
    "state": "scheduled"
   },
   "instagram": null
