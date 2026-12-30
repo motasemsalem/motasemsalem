@@ -36,7 +36,7 @@ LEXICON = {
     "معاينة": "مُعايْنَة",
     "تشطيب": "تَشْطيب",
     "محارة": "محَارَه",
-    "الشدة": "الشَدَهَ",  # the owner's own spelling, for the formwork
+    "الشدة": "الشادّة",  # the formwork; any plain spelling, marked or not, is read «الشِدّة» (hardship)
     "سباكة": "سِباكة",
     "سمارت هوم": "سْمارْت هوم",
 }
