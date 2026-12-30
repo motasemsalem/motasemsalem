@@ -14,7 +14,7 @@ const Clip: React.FC<{ film: string; id: string; from: number; n?: number; child
   <Sequence from={from} durationInFrames={n} layout="none"><AbsoluteFill><Shot film={film} id={id} /></AbsoluteFill>{children}</Sequence>
 );
 const Badge: React.FC<{ children: React.ReactNode; size: number; bg?: string }> = ({ children, size, bg = BRAND.red }) => (
-  <span style={{ width: size, height: size, borderRadius: size * 0.3, background: bg, color: "white", fontFamily: headingFont, fontWeight: 800, fontSize: size * 0.66, lineHeight: `${size * 0.93}px`, textAlign: "center", flex: "none" }}>{children}</span>
+  <span style={{ display: "block", width: size, height: size, borderRadius: size * 0.3, background: bg, color: "white", fontFamily: headingFont, fontWeight: 800, fontSize: size * 0.66, lineHeight: `${size * 0.93}px`, textAlign: "center", flex: "none" }}>{children}</span>
 );
 
 // ---- 1: true or false ----
@@ -155,7 +155,7 @@ const Done: React.FC = () => {
       {[1, 2, 3, 4].map((n) => {
         const row = order.end[String(n) as "1"];
         const [x, y] = row[Math.min(f, row.length - 1)];
-        return <div key={n} style={{ position: "absolute", left: x - 62, top: y - 62, transform: `scale(${ramp(f, 14 + n * 7, 24 + n * 7, backOut)})` }}><Badge size={124} bg={GREEN}>{AR[n]}</Badge></div>;
+        return <div key={n} style={{ position: "absolute", left: x - 62, top: y + 10, transform: `scale(${ramp(f, 14 + n * 7, 24 + n * 7, backOut)})` }}><Badge size={124} bg={GREEN}>{AR[n]}</Badge></div>;
       })}
       <Sequence from={42} layout="none"><Ask first="رتبتها صح؟" /></Sequence>
     </>
