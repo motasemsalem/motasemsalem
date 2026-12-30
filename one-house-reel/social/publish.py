@@ -141,11 +141,13 @@ def fb_reel(post, at=None):
 
 def ig_wait(container):
     for _ in range(60):
-        s = graph("GET", container, ig_token(), fields="status_code,status")
+        s = graph("GET", container, ig_token(), fields="status_code,status,video_status")
         if s["status_code"] == "FINISHED":
             return
         if s["status_code"] in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"Instagram rejected the media: {s.get('status')}")
+        if (s.get("video_status") or {}).get("uploading_phase", {}).get("status") == "error":
+            raise RuntimeError("Instagram lost the upload")  # it would say "in progress" for ever
         time.sleep(10)
     raise RuntimeError("Instagram is still processing the media after 10 minutes")
 
@@ -186,17 +188,19 @@ def ig_carousel(post):
 
 
 def ig_file(path):
-    """A lighter copy of a reel for Instagram (its upload processing stalls on big files): H.264 at about 6 Mbit/s."""
+    """A lighter copy of a reel for Instagram (its upload processing stalls on big files): H.264, 25 MB at most."""
     if os.path.getsize(path) < 20_000_000:
         return path
-    out = os.path.join("/tmp", "ig-" + os.path.basename(path))
+    out = os.path.join("/tmp", "ig25-" + os.path.basename(path))
     if not os.path.exists(out):
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "6M", "-bufsize", "12M",
+        secs = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path], capture_output=True, text=True, check=True).stdout)
+        rate = min(6000, int(24_000 * 8 / secs) - 128)  # kbit/s
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", f"{rate}k", "-bufsize", f"{rate}k",
                         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out], check=True)
     return out
 
 
-def ig_reel(post, container=None):
+def ig_reel(post, container=None, again=False):
     """Uploads and publishes a reel. Returns the media id, or ("processing", container) if Instagram is still on it:
     the next run picks it up from there instead of uploading again."""
     t = ig_token()
@@ -209,6 +213,8 @@ def ig_reel(post, container=None):
     except RuntimeError as e:
         if "still processing" in str(e):
             return ("processing", container)
+        if "lost the upload" in str(e) and not again:
+            return ig_reel(post, again=True)
         raise
     return graph("POST", f"{IG_ID}/media_publish", t, creation_id=container)["id"]
 
