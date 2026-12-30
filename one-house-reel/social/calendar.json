@@ -1578,7 +1578,10 @@
    "id": "1703976084740739",
    "state": "scheduled"
   },
-  "instagram": null
+  "instagram": {
+   "id": "18145463197621596",
+   "state": "published"
+  }
  },
  {
   "id": "tr-myth-oldtiles",
@@ -1894,6 +1897,15 @@
   "at": "2027-01-10T21:00:00+02:00",
   "facebook": {
    "id": "1553416173341303",
+   "state": "scheduled"
+  },
+  "instagram": null
+ },
+ {
+  "id": "reel-tank",
+  "at": "2027-01-11T21:00:00+02:00",
+  "facebook": {
+   "id": "1758667412313546",
    "state": "scheduled"
   },
   "instagram": null
