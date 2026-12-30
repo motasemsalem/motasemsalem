@@ -13,8 +13,8 @@ The images come from Remotion stills (`src/posts/Finishing.tsx`, rendered into `
 ```console
 cd one-house-reel
 python3 social/publish.py status
-python3 social/publish.py plan --start 2026-12-01   # dates new posts in posts.py: two a day, 14:00 and 18:00 (videos at 21:00)
-python3 social/publish.py respace --start 2026-12-01  # moves everything not out yet onto those slots
+python3 social/publish.py plan --start 2026-12-01   # dates new posts in posts.py: photo posts every other day at 14:00, videos daily at 21:00
+python3 social/publish.py respace --start 2026-12-01  # moves the photo posts not out yet onto those slots
 python3 social/publish.py run                       # posts what is due on Instagram, schedules Facebook 4 weeks ahead
 python3 social/publish.py inbox                     # unanswered comments from the last 7 days
 python3 social/publish.py reply <comment id> "<text>" [--ig]
@@ -28,7 +28,7 @@ python3 social/publish.py report
 
 ## Cadence
 
-Two posts a day, every day: **14:00 and 18:00 Cairo**, and **21:00** is kept for the day's video (`plan` leaves it empty when there is none). The content runs (Sunday and Wednesday) keep at least 8 days queued.
+**One video every day at 21:00 Cairo, and one photo post every other day at 14:00** (the owner asked for fewer posts and a daily video on 30 Dec 2026; the videos reach 10 to 100 times more people). The content runs (Sunday and Wednesday) write new photo posts only when fewer than 8 days of them are queued, and report how many days of video are left, because the next videos are made with the owner in the session.
 
 ## House style
 
@@ -50,7 +50,7 @@ The page should read like a big, confident brand. Never like a hard sell.
   - Finishing and renovation, on photos (`renders/finishing-posts/`).
   - Both close on «احجز معاينتك المجانية».
 - Product offers (bathroom sets and units) are back on: the owner's own offer images may carry their prices and «ضمان مدى الحياة» as he made them, but the caption never mentions a price or a warranty.
-- **Weekly mix (from 25 Dec 2026; the owner asked for variety and fewer single images).** Each week of 14 posts holds:
+- **Weekly mix (from 25 Dec 2026; the owner asked for variety and fewer single images).** Out of every 14 photo posts:
   - 3 carousels (`CPOSTS` in `src/posts/Carousel.tsx`, stills `car-<id>-<n>` → `renders/carousels/<id>-<n>.png`): a process in 4–6 steps, cover + steps + end slide. A step either shows a layers cross-section (`layers`) or its own photo.
   - 4 trendy posts (`TPOSTS` in `src/posts/Trendy.tsx`, stills `tr-<id>` → `renders/trendy-posts/<id>.png`), one of each look: chat (a funny site chat), tweet (a phrase everyone has heard), pov, myth. Light and close to people, but the fact line is always correct.
   - 4 editorial engineer posts (`EPOSTS`, below).

@@ -20,7 +20,7 @@
 # META_IG_TOKEN, if set, is used for every Instagram call instead.
 # Never write a token into this repo. Times are Cairo time. Run from one-house-reel/.
 import json, os, subprocess, sys, time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -225,13 +225,15 @@ def ig_reel(post, container=None, again=False):
 
 
 # Two posts a day (Cairo), and 21:00 is kept for the day's video.
-SLOTS = (14, 18, 21)
+SLOTS = (14, 21)  # a video every night at 21:00; a photo post every other day at 14:00 (the owner's choice, 30 Dec 2026)
 
 
 def slots(start):
     day = datetime.fromisoformat(start).replace(tzinfo=None).replace(hour=0, minute=0, second=0, microsecond=0, tzinfo=CAIRO)
     while True:
         for h in SLOTS:
+            if h != SLOTS[-1] and (day.date() - date(2027, 1, 1)).days % 2:
+                continue
             yield day.replace(hour=h)
         day += timedelta(days=1)
 
@@ -258,21 +260,22 @@ def plan(start):
     cal = load()
     have = {i["id"] for i in cal}
     new = [{"id": p["id"], "facebook": None, "instagram": None} for p in POSTS if p["id"] not in have]
-    if cal:
-        last = max(when(i) for i in cal) + timedelta(hours=1)
-        start = max(datetime.fromisoformat(start).replace(tzinfo=None).replace(tzinfo=CAIRO), last).isoformat()
-    fill(new, start)
+    for video in (False, True):  # photo posts and videos queue separately
+        kind = lambda i: bool(BY_ID.get(i["id"], {}).get("video")) == video
+        day = datetime.fromisoformat(start).replace(tzinfo=None).replace(tzinfo=CAIRO)
+        last = max((when(i) for i in cal if kind(i)), default=day) + timedelta(hours=1)
+        fill([i for i in new if kind(i)], max(day, last).isoformat())
     cal += new
     save(cal)
     status()
 
 
 def respace(start):
-    """Re-dates every post that hasn't gone out yet onto the two-a-day slots from `start`, moving Facebook's copies."""
+    """Re-dates every photo post that hasn't gone out yet onto the slots from `start`, moving Facebook's copies. Videos keep their dates."""
     sync()  # a post whose time has passed is live: it must not be dropped and posted again
     cal = load()
     now = datetime.now(CAIRO)
-    pending = sorted((i for i in cal if not (i["facebook"] or {}).get("state") == "published" and not i["instagram"]), key=when)
+    pending = sorted((i for i in cal if not (i["facebook"] or {}).get("state") == "published" and not i["instagram"] and not BY_ID[i["id"]].get("video") and when(i) >= datetime.fromisoformat(start).replace(tzinfo=CAIRO)), key=when)
     fill(pending, start)
     pending = [i for i in pending if when(i) > now]
     t = page_token()
