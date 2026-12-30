@@ -10,6 +10,18 @@ type Shot = { id: string; len: number; name?: string; tags?: Tag[] };
 type Film = { dir: string; hook: string[]; end: string[]; shots: Shot[] };
 
 export const FILMS = {
+  "stairs": {
+    dir: "stairs", hook: ["السلم ده", "كان شوية خشب"], end: ["سلم بتطلعه كل يوم", "ووراه كل ده"],
+    shots: [{ id: "hook", len: 86 }, { id: "form", len: 96, name: "شدة السلم" }, { id: "steel", len: 96, name: "حديد السلم" }, { id: "risers", len: 77, name: "قوالب الدرج" }, { id: "pour", len: 110, name: "الصب من تحت لفوق" }, { id: "strip", len: 86, name: "فك الشدة" }, { id: "marble", len: 120, name: "رخام: قايمة وبعدين نايمة" }, { id: "rail", len: 86, name: "الدرابزين" }, { id: "end", len: 115 }],
+  },
+  "tank": {
+    dir: "tank", hook: ["تحت رجلك أوضة", "مليانة مية"], end: ["غطا صغير", "ومحدش عارف تحته إيه"],
+    shots: [{ id: "hook", len: 86 }, { id: "dig", len: 86, name: "الحفر" }, { id: "steel", len: 101, name: "حديد الأرضية والحيطان" }, { id: "base", len: 91, name: "صب الأرضية" }, { id: "walls", len: 110, name: "شدة الحيطان والصب" }, { id: "coat", len: 101, name: "العزل وشين" }, { id: "test", len: 106, name: "اختبار المية" }, { id: "roof", len: 96, name: "السقف" }, { id: "float", len: 101, name: "العوّامة" }, { id: "end", len: 120 }],
+  },
+  "facade": {
+    dir: "facade", hook: ["طوب أحمر", "هيبقى واجهة بيت"], end: ["نفس الحيطة", "بس بقت بيت"],
+    shots: [{ id: "hook", len: 86 }, { id: "dash", len: 82, name: "الطرطشة" }, { id: "plas", len: 115, name: "البؤج والأوتار والمحارة" }, { id: "stone", len: 110, name: "تركيب الحجر" }, { id: "trim", len: 91, name: "الكرانيش والبراويز" }, { id: "paint", len: 91, name: "الدهان" }, { id: "alu", len: 96, name: "الألوميتال والباب" }, { id: "light", len: 91, name: "الإضاءة" }, { id: "end", len: 120 }],
+  },
   "one-room": {
     dir: "room", hook: ["أوضة واحدة", "بتطلع من الأرض إزاي؟"], end: ["أوضة عادية", "وراها كل ده"],
     shots: [

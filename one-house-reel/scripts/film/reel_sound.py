@@ -329,6 +329,34 @@ LINES = {'bordium': [(0, .2), (2.61, 3.6), (4.44, 5.6), (8.23, 9.45), (10.21, 11
          'one-room': [(0, 0.2), (3.24, 3.78), (6.6, 8.07), (10.36, 12.28), (13.72, 16.49), (16.84, 20.91), (19.8, 24.12), (23.88, 28.7), (28.16, 33.7), (31.36, 38.7), (33.8, 42.28), (36.4, 46.28), (40.3, 51.28), (42.48, 55.49)]}
 
 
+def many(kind, start, stop, n, db, speed=1., pan=0.):
+    """A material's sound n times between two seconds, each strike a little different."""
+    a, hit, b, lo, hi, room = {'wood': (.35, .45, .9, 60, 7000, .15), 'steel': (1.95, 2.02, 2.4, 250, 9500, .10), 'brick': (5.1, 5.2, 5.9, 80, 8000, .12), 'trowel': (2.35, 2.5, 3.45, 120, 8000, .12),
+                               'brush': (7., 7.1, 8.3, 150, 6000, .12), 'earth': (.7, .75, 1.4, 35, 4000, .12), 'click': (0, .1, .23, 150, 9000, .2), 'clamp': (1.1, 1.2, 1.7, 60, 7000, .15)}[kind]
+    sid = dict(wood=829756, steel=464567, brick=483409, trowel=676610, brush=802603, earth=104002, click=788643, clamp=634138)[kind]; gap = (stop - start) / max(1, n - 1)
+    return [(sid, a, hit, b, start + i * gap, db - i % 2 * 2, speed * (1 + .06 * (i % 3)), lo, hi, pan + .3 * (i / max(1, n - 1) - .5), room) for i in range(n)]
+
+
+def pour(start, seconds, db, speed=.55, lo=60, hi=3000):
+    """One long pour, overlapped from the same recording: low and slow for concrete, bright for water."""
+    out, step = [], 2.6 / speed
+    while seconds > .3: out.append((383714, 2., 2.02, 2. + min(3.8, seconds * speed + .4), start, db, speed, lo, hi, 0, .12)); start += step; seconds -= step
+    return out
+
+
+REELS['stairs'] = (36.42, .2, 0, many('wood', .3, 1.0, 3, -20) + many('steel', 1.2, 1.7, 3, -22) + pour(1.8, .7, -24) + many('brick', 2.7, 3.2, 3, -20)
+                   + many('wood', 3.9, 7.2, 8, -17, .9) + many('steel', 7.9, 11.2, 10, -20, 1.05) + many('wood', 11.8, 14.4, 8, -17, 1.1) + pour(15., 4.1, -20) + many('trowel', 15.6, 18.6, 3, -23, .7)
+                   + many('wood', 19.6, 22.4, 6, -17, .8) + many('brick', 23.3, 27.3, 8, -18, .9) + many('steel', 28.2, 30.2, 8, -21, 1.2) + many('clamp', 30.6, 30.6, 1, -18) + many('click', 32.2, 32.2, 1, -17))
+REELS['tank'] = (41.58, .2, 0, many('earth', .15, .15, 1, -18, .6) + many('steel', .6, 1., 3, -22) + many('wood', 1.3, 1.6, 2, -20) + pour(2.0, .6, -22, 1., 150, 9000) + many('earth', 4.0, 6.7, 6, -17, .65)
+                 + many('steel', 7.5, 11.1, 12, -20, 1.) + pour(11.6, 3.4, -20) + many('wood', 15.4, 16.8, 5, -16, .85) + pour(17.1, 2.6, -21) + many('brush', 20.1, 23.3, 5, -19, .75)
+                 + pour(24.1, 3.7, -19, 1.05, 180, 11000) + many('steel', 28.5, 29.7, 5, -21, 1.) + pour(30.2, 2., -21) + pour(32.6, 3.2, -22, 1.3, 300, 11000) + many('steel', 39.2, 39.2, 1, -13, .5) + many('click', 40.2, 40.2, 1, -18))
+REELS['facade'] = (36.83, .2, 0, many('trowel', .2, 1.2, 3, -21, .8) + many('brick', 1.5, 1.9, 3, -20) + many('wood', 2.3, 2.6, 2, -21) + many('click', 3.0, 3.0, 1, -17) + many('trowel', 3.8, 6.4, 5, -18, .7)
+                   + many('earth', 7.1, 7.9, 4, -22, 1.1) + many('trowel', 8.9, 11.3, 4, -18, 1.) + many('brick', 11.9, 15.9, 11, -17, 1.) + many('brick', 16.6, 19.6, 6, -19, .75) + many('brush', 20.4, 23.4, 5, -19, .7)
+                   + many('clamp', 24.3, 26.9, 5, -18, .9) + many('steel', 24.9, 27.2, 4, -22, 1.2) + many('click', 29.0, 29.9, 4, -17) + many('click', 30.25, 30.25, 1, -16, .85))
+LINES |= {'stairs': [(.08, .2), (2.36, 3.8), (6.08, 7.9), (9.2, 11.75), (12.48, 15.1), (15.68, 19.6), (18.44, 23.3), (21.92, 28.3), (24.16, 32.2)],
+          'tank': [(.149, .2), (2.68, 3.8), (6.4, 7.5), (11.4, 12.55), (13.04, 15.45), (16.24, 20.0), (19.48, 24.2), (23.64, 28.65), (25.36, 32.7), (27.92, 37.2)]}
+
+
 def onset(x, a):
     """Where the word nearest to second a really begins: the end of the silence before it, so no word is cut in two."""
     w = int(.01 * SR)

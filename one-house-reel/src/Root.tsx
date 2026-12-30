@@ -51,6 +51,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="StudioGuide" component={StudioGuide} durationInFrames={GUIDE_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ sound: false }} />
       <Composition id="SameHouse" component={SameHouse} durationInFrames={SAME_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ fx: false, track: false }} />
       <Composition id="OneRoom" component={Steps} durationInFrames={filmFrames("one-room")} fps={24} width={1080} height={1920} defaultProps={{ film: "one-room" as const, score: true }} />
+      <Composition id="Stairs" component={Steps} durationInFrames={filmFrames("stairs")} fps={24} width={1080} height={1920} defaultProps={{ film: "stairs" as const, score: true }} />
+      <Composition id="Tank" component={Steps} durationInFrames={filmFrames("tank")} fps={24} width={1080} height={1920} defaultProps={{ film: "tank" as const, score: true }} />
+      <Composition id="Facade" component={Steps} durationInFrames={filmFrames("facade")} fps={24} width={1080} height={1920} defaultProps={{ film: "facade" as const, score: true }} />
       <Composition id="BathLayers" component={Steps} durationInFrames={filmFrames("bath-layers")} fps={24} width={1080} height={1920} defaultProps={{ film: "bath-layers" as const, score: true }} />
       <Composition id="WoodDoor" component={Steps} durationInFrames={filmFrames("wood-door")} fps={24} width={1080} height={1920} defaultProps={{ film: "wood-door" as const, score: true }} />
       <Composition id="WaterTrip" component={Steps} durationInFrames={filmFrames("water-trip")} fps={24} width={1080} height={1920} defaultProps={{ film: "water-trip" as const, score: true }} />
