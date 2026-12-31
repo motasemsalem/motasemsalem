@@ -1,5 +1,5 @@
 import { Audio, Video } from "@remotion/media";
-import { AbsoluteFill, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Freeze, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { easeOut, ramp } from "../cues";
 import { BRAND, headingFont } from "../theme";
 import { Logo } from "./ReelParts";
@@ -7,7 +7,7 @@ import { Logo } from "./ReelParts";
 // The step-by-step films: close, detailed shots from scripts/film, one spoken line and one small label each. Sound from scripts/film/reel_sound.py. 24 fps.
 type Tag = { text: string; y: number; x: number; to?: number; at?: number; red?: boolean };  // names a thing in the picture; x slides to "to" with the camera
 type Shot = { id: string; len: number; name?: string; tags?: Tag[] };
-type Film = { dir: string; hook: string[]; end: string[]; shots: Shot[] };
+type Film = { dir: string; hook: string[]; end: string[]; shots: Shot[]; clue?: [string, number] };  // clue: the shot and frame where a step was left out on purpose
 
 export const FILMS = {
   "stairs": {
@@ -23,40 +23,48 @@ export const FILMS = {
     shots: [{ id: "hook", len: 86 }, { id: "dash", len: 82, name: "الطرطشة" }, { id: "plas", len: 115, name: "البؤج والأوتار والمحارة" }, { id: "stone", len: 110, name: "تركيب الحجر" }, { id: "trim", len: 91, name: "الكرانيش والبراويز" }, { id: "paint", len: 91, name: "الدهان" }, { id: "alu", len: 96, name: "الألوميتال والباب" }, { id: "light", len: 91, name: "الإضاءة" }, { id: "end", len: 120 }],
   },
   "villa": {
-    dir: "villa", hook: ["حتة أرض فاضية", "هتبقى بيت"], end: ["حتة أرض", "بقت بيت"],
+    dir: "villa", clue: ["found", 100], hook: ["حتة أرض فاضية", "هتبقى بيت"], end: ["حتة أرض", "بقت بيت"],
     shots: [{ id: "hook", len: 86 }, { id: "dig", len: 96, name: "الحفر" }, { id: "found", len: 106, name: "حديد القواعد والصب" }, { id: "fill", len: 82, name: "العزل والردم" }, { id: "cols", len: 106, name: "الأعمدة" }, { id: "slab", len: 120, name: "سقف الدور الأرضي" }, { id: "up", len: 110, name: "الدور التاني" }, { id: "brick", len: 110, name: "المباني" }, { id: "plas", len: 86, name: "المحارة" }, { id: "fin", len: 115, name: "الدهان والحجر والألوميتال" }, { id: "yard", len: 91, name: "البلاط والزرع" }, { id: "end", len: 120 }],
   },
   "flat": {
-    dir: "flat", hook: ["شقة على الطوب", "هتبقى ريسبشن"], end: ["نفس الشقة", "بس بقت بيت"],
+    dir: "flat", clue: ["paint", 30], hook: ["شقة على الطوب", "هتبقى ريسبشن"], end: ["نفس الشقة", "بس بقت بيت"],
     shots: [{ id: "hook", len: 86 }, { id: "pipes", len: 96, name: "مواسير الكهربا" }, { id: "plas", len: 110, name: "البؤج والأوتار والمحارة" }, { id: "ceil", len: 115, name: "سقف الجبس" }, { id: "tile", len: 105, name: "البلاط" }, { id: "paint", len: 105, name: "الدهان والألوميتال" }, { id: "feat", len: 105, name: "حيطة التليفزيون" }, { id: "furn", len: 100, name: "الفرش" }, { id: "end", len: 120 }],
   },
   "rooftop": {
-    dir: "rooftop", hook: ["سطح كراكيب", "هيبقى قعدة"], end: ["نفس السطح", "بس بقى قعدة"],
+    dir: "rooftop", clue: ["test", 70], hook: ["سطح كراكيب", "هيبقى قعدة"], end: ["نفس السطح", "بس بقى قعدة"],
     shots: [{ id: "hook", len: 86 }, { id: "plas", len: 91, name: "تنضيف ومحارة السور" }, { id: "memb", len: 110, name: "العزل" }, { id: "test", len: 91, name: "اختبار المية" }, { id: "foam", len: 110, name: "الفوم وخرسانة الميول" }, { id: "tile", len: 100, name: "البلاط والدهان" }, { id: "perg", len: 96, name: "البرجولة" }, { id: "furn", len: 96, name: "الفرش والزرع" }, { id: "end", len: 120 }],
   },
   "kitchen_build": {
-    dir: "kitchen_build", hook: ["حيطة ومواسير", "هتبقى مطبخ"], end: ["نفس الحيطة", "بس بقت مطبخ"],
+    dir: "kitchen_build", clue: ["plas", 20], hook: ["حيطة ومواسير", "هتبقى مطبخ"], end: ["نفس الحيطة", "بس بقت مطبخ"],
     shots: [{ id: "hook", len: 86 }, { id: "pipes", len: 91, name: "مواسير المية والكهربا" }, { id: "plas", len: 86, name: "المحارة" }, { id: "tile", len: 105, name: "البلاط والسيراميك" }, { id: "base", len: 96, name: "الوحدات الأرضي" }, { id: "top", len: 96, name: "الرخامة والوحدات العلوي" }, { id: "door", len: 96, name: "الأبواب والأدراج" }, { id: "kit", len: 96, name: "الأجهزة" }, { id: "end", len: 124 }],
   },
   "bath_build": {
-    dir: "bath_build", hook: ["أربع حيطان طوب", "هيبقوا حمّام"], end: ["نفس الأربع حيطان", "بس بقوا حمّام"],
+    dir: "bath_build", clue: ["seal", 85], hook: ["أربع حيطان طوب", "هيبقوا حمّام"], end: ["نفس الأربع حيطان", "بس بقوا حمّام"],
     shots: [{ id: "hook", len: 86 }, { id: "pipes", len: 91, name: "المواسير والشاسيه" }, { id: "plas", len: 81, name: "المحارة" }, { id: "seal", len: 96, name: "عزل المية" }, { id: "tile", len: 105, name: "السيراميك" }, { id: "sani", len: 96, name: "الدش والقاعدة" }, { id: "unit", len: 168, name: "وحدة البورديوم" }, { id: "end", len: 120 }],
   },
   "fence": {
-    dir: "fence", hook: ["بيت مفتوح على الشارع", "هيبقى ليه سور وبوابة"], end: ["نفس البيت", "بس بقى ليه سور"],
+    dir: "fence", clue: ["dig", 110], hook: ["بيت مفتوح على الشارع", "هيبقى ليه سور وبوابة"], end: ["نفس البيت", "بس بقى ليه سور"],
     shots: [{ id: "hook", len: 96 }, { id: "dig", len: 120, name: "الحفر والأساس" }, { id: "piers", len: 130, name: "الأعمدة" }, { id: "rows", len: 82, name: "المباني" }, { id: "plas", len: 98, name: "المحارة والدهان والحجر" }, { id: "lou", len: 90, name: "شرايح الألومنيوم" }, { id: "gate", len: 106, name: "البوابة" }, { id: "end", len: 125 }],
   },
   "pool": {
-    dir: "pool", hook: ["حتة من الجنينة", "هتبقى حمّام سباحة"], end: ["نفس الجنينة", "بس بقى فيها مية"],
+    dir: "pool", clue: ["fill", 85], hook: ["حتة من الجنينة", "هتبقى حمّام سباحة"], end: ["نفس الجنينة", "بس بقى فيها مية"],
     shots: [{ id: "hook", len: 96 }, { id: "dig", len: 82, name: "الحفر" }, { id: "steel", len: 115, name: "الحديد والمواسير" }, { id: "shell", len: 120, name: "الخرسانة" }, { id: "coat", len: 80, name: "العزل" }, { id: "tile", len: 96, name: "الموزاييك" }, { id: "deck", len: 96, name: "البلاط حواليه" }, { id: "fill", len: 92, name: "المية" }, { id: "end", len: 124 }],
   },
   "gypsum": {
-    dir: "gypsum", hook: ["سقف خرسانة", "هيبقى نوره مستخبي"], end: ["نفس السقف", "بس كله هيبص لفوق"],
+    dir: "gypsum", clue: ["led", 110], hook: ["سقف خرسانة", "هيبقى نوره مستخبي"], end: ["نفس السقف", "بس كله هيبص لفوق"],
     shots: [{ id: "hook", len: 92 }, { id: "laser", len: 82, name: "تحديد المنسوب" }, { id: "frame", len: 100, name: "العلّاقات والقطاعات" }, { id: "curve", len: 72, name: "شكل السقف" }, { id: "board", len: 88, name: "ألواح الجبس بورد" }, { id: "tape", len: 104, name: "الوصلات والمعجون" }, { id: "paint", len: 62, name: "الدهان" }, { id: "led", len: 126, name: "النور المخفي" }, { id: "end", len: 110 }],
   },
   "parquet": {
-    dir: "parquet", hook: ["خرسانة خشنة", "هتبقى باركيه"], end: ["نفس الأرضية", "بس امشي حافي"],
+    dir: "parquet", clue: ["level", 105], hook: ["خرسانة خشنة", "هتبقى باركيه"], end: ["نفس الأرضية", "بس امشي حافي"],
     shots: [{ id: "hook", len: 86 }, { id: "clean", len: 86, name: "تنضيف الأرضية" }, { id: "level", len: 118, name: "مونة التسوية" }, { id: "under", len: 72, name: "طبقة العزل" }, { id: "first", len: 82, name: "أول صف" }, { id: "herr", len: 86, name: "السبعات" }, { id: "gap", len: 130, name: "الفاصل والوزرة" }, { id: "end", len: 110 }],
+  },
+  "window": {
+    dir: "window", clue: ["seal", 80], hook: ["فتحة في الحيطة", "هتبقى شباك"], end: ["نفس الفتحة", "بس بتدخّل النور والهوا"],
+    shots: [{ id: "hook", len: 86 }, { id: "tape", len: 140, name: "المقاسات" }, { id: "frame", len: 94, name: "الحلق على الميزان" }, { id: "foam", len: 74, name: "الفوم" }, { id: "plas", len: 88, name: "المحارة والرخامة" }, { id: "sash", len: 72, name: "الضلف" }, { id: "seal", len: 92, name: "السيليكون والسلك" }, { id: "end", len: 106 }],
+  },
+  "power_trip": {
+    dir: "power_trip", clue: ["wire", 75], hook: ["دوسة على مفتاح", "وراها مشوار"], end: ["كل ده", "قبل ما ترفع صباعك"],
+    shots: [{ id: "hook", len: 98 }, { id: "meter", len: 96, name: "العدّاد" }, { id: "panel", len: 114, name: "لوحة المفاتيح" }, { id: "wire", len: 118, name: "السلك من جوه" }, { id: "walls", len: 82, name: "جوه الحيطة" }, { id: "switch", len: 114, name: "المفتاح من جوه" }, { id: "bulb", len: 74, name: "اللمبة" }, { id: "end", len: 108 }],
   },
   "one-room": {
     dir: "room", hook: ["أوضة واحدة", "بتطلع من الأرض إزاي؟"], end: ["أوضة عادية", "وراها كل ده"],
@@ -110,7 +118,8 @@ export const FILMS = {
   },
 } satisfies Record<string, Film>;
 export type FilmId = keyof typeof FILMS;
-export const filmFrames = (id: FilmId) => FILMS[id].shots.reduce((a, s) => a + s.len, 0);
+const QUIZ = 156, FLIP = 4;  // the closing question: the film runs back, then stops where something is missing
+export const filmFrames = (id: FilmId) => { const f: Film = FILMS[id]; return f.shots.reduce((a, s) => a + s.len, 0) + (f.clue ? QUIZ : 0); };
 
 const Name: React.FC<{ n: number; text: string }> = ({ n, text }) => {
   const k = ramp(useCurrentFrame(), 3, 14, easeOut);
@@ -139,8 +148,29 @@ const Title: React.FC<{ lines: string[]; from: number }> = ({ lines, from }) => 
   );
 };
 
+const Ask: React.FC<{ text: string; from: number; size: number; top: number; red?: boolean }> = ({ text, from, size, top, red }) => {
+  const k = ramp(useCurrentFrame(), from, from + 9, easeOut);
+  return <div dir="rtl" style={{ position: "absolute", top, left: 0, right: 0, textAlign: "center", fontFamily: headingFont, fontWeight: 800, opacity: k, transform: `scale(${.85 + .15 * k})` }}><span style={{ display: "inline-block", background: red ? BRAND.red : BRAND.navy, color: "white", borderRadius: 34, padding: "10px 44px 20px", fontSize: size, lineHeight: 1.4, whiteSpace: "nowrap" }}>{text}</span></div>;
+};
+
+const Quiz: React.FC<{ film: Film }> = ({ film: { dir, shots, clue } }) => {
+  const f = useCurrentFrame(), back = [...shots].reverse(), hold = back.length * FLIP, k = ramp(f, hold, QUIZ, (x) => x), q = ramp(f, hold + 4, hold + 16, easeOut);
+  return (
+    <AbsoluteFill style={{ background: BRAND.navy }}>
+      {back.map((s, i) => <Sequence key={s.id} from={i * FLIP} durationInFrames={FLIP} layout="none"><Video src={staticFile(`reels/${dir}/${s.id}.mp4`)} trimBefore={Math.floor(s.len * .6)} muted style={{ width: 1080, height: 1920 }} /></Sequence>)}
+      <Sequence from={hold} layout="none">
+        <AbsoluteFill style={{ transform: `scale(${1 + .10 * k})` }}><Freeze frame={0}><Video src={staticFile(`reels/${dir}/${clue![0]}.mp4`)} trimBefore={clue![1]} muted style={{ width: 1080, height: 1920 }} /></Freeze></AbsoluteFill>
+      </Sequence>
+      <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 48%, transparent 22%, ${BRAND.navy} 105%)`, opacity: .85 * q }} />
+      <div style={{ position: "absolute", top: 640, left: 0, right: 0, textAlign: "center", fontFamily: headingFont, fontWeight: 800, fontSize: 460, lineHeight: 1, color: "white", opacity: .92 * q, transform: `scale(${.6 + .4 * q + .03 * Math.sin(f / 7)})`, textShadow: "0 12px 60px rgba(0,0,0,.55)" }}>؟</div>
+      <Ask text="في خطوة ناقصة" from={hold} size={92} top={222} />
+      <Ask text="لقيتها؟ اكتبها في كومنت" from={hold + 36} size={66} top={1330} red />
+    </AbsoluteFill>
+  );
+};
+
 export const Steps: React.FC<{ film: FilmId; score: boolean }> = ({ film, score }) => {
-  const { dir, hook, end, shots }: Film = FILMS[film];
+  const { dir, hook, end, shots, clue }: Film = FILMS[film];
   let at = 0, n = 0, last = "";
   return (
     <AbsoluteFill style={{ background: BRAND.navy }}>
@@ -151,12 +181,14 @@ export const Steps: React.FC<{ film: FilmId; score: boolean }> = ({ film, score 
           <Sequence key={s.id} from={from} durationInFrames={s.len} layout="none">
             <Video src={staticFile(`reels/${dir}/${s.id}.mp4`)} muted style={{ width: 1080, height: 1920 }} />
             {s.id === "hook" ? <Title lines={hook} from={-1} /> : null}
+            {s.id === "hook" && clue ? <Ask text="في خطوة ناقصة.. هتلاقيها؟" from={46} size={54} top={1430} /> : null}
             {s.id === "end" ? <Title lines={end} from={4} /> : null}
             {s.name ? <Name n={n} text={s.name} /> : null}
             {s.tags?.map((t) => <Pin key={t.text} {...t} len={s.len} />)}
           </Sequence>
         );
       })}
+      {clue ? <Sequence from={at} durationInFrames={QUIZ} layout="none"><Quiz film={FILMS[film]} /></Sequence> : null}
       <Logo />
       {score ? <Audio src={staticFile(`music/${film}/score.mp3`)} /> : null}
       <Audio src={staticFile(`music/${film}/foley.mp3`)} volume={1.6} />

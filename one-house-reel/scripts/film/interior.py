@@ -19,7 +19,7 @@ class Inside(Plot):
         if win: slab('li', (win[0] - .15, y1 - .003, win[3]), (win[1] + .15, y1 + .125, win[3] + .14), c, .005)
         self.junk = [copy(r.choice(self.proto), (r.uniform(-w + .4, w - .4), r.uniform(y0 + 1.8, y1 - .3), .035), (r.choice((0, math.pi / 2)), 0, r.random() * 6)) for _ in range(rubble)]
         self.coats(paint); em = self.em = mat('led', '#ffe2b8', .5); q = em.node_tree.nodes['Principled BSDF']; q.inputs['Emission Color'].default_value = (1, .60, .27, 1); self.emk = q.inputs['Emission Strength']
-        self.fill = light('fill', 'AREA', (0, y0 + .1, h * .65), (0, y1, 1.2), 0, 2.4, '#f6f3ff'); self.port = light('port', 'AREA', ((win[0] + win[1]) / 2 if win else 0, y1 + .5, 1.6), (0, y0, .8), 0, 1.6, '#dbe7ff')
+        self.fill = light('fill', 'AREA', (0, y0 + .1, h * .65), (0, y1, 1.2), 0, 2.4, '#f6f3ff'); self.fill.visible_glossy = False; self.port = light('port', 'AREA', ((win[0] + win[1]) / 2 if win else 0, y1 + .5, 1.6), (0, y0, .8), 0, 1.6, '#dbe7ff')
         self.dayw = 1.; self.build()
 
     # ---- services: lines chased into the wall -------------------------------------------------

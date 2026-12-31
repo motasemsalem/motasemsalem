@@ -401,6 +401,28 @@ REELS['parquet'] = (32.08, .2, 0, many('trowel', .15, .4, 2, -20, .8) + many('tr
     + many('clamp', 22.6, 23.6, 2, -22, 1.2) + many('wood', 25.2, 26.8, 3, -17, .8) + many('wood', 28.0, 28.9, 3, -19, .8) + many('click', 29.0, 29.0, 1, -15, .85))
 LINES['parquet'] = [(0, 0.2), (2.96, 3.93), (6.2, 7.52), (10.84, 12.43), (12.92, 15.43), (15.72, 18.85), (18.32, 22.43), (23.12, 27.85)]
 
+REELS['window'] = (31.33, .2, 0, many('steel', .3, .6, 2, -21, 1.2) + many('trowel', 1.2, 1.7, 3, -19, .9) + many('wood', 2.0, 2.4, 2, -18, .9) + many('wood', 3.0, 3.2, 2, -19) + many('click', 3.4, 3.4, 1, -16)
+    + many('click', 4.6, 8.4, 4, -20, 1.2) + many('steel', 9.8, 10.6, 3, -17, .9) + many('clamp', 11.4, 12.8, 4, -20, 1.3) + many('trowel', 16.7, 18.6, 4, -17, .85) + many('wood', 19.2, 19.6, 2, -16, .7)
+    + many('wood', 20.4, 22.6, 4, -17, .85) + many('clamp', 25.6, 26.4, 2, -20, 1.2) + many('wood', 28.0, 28.9, 3, -19, .8) + many('click', 29.0, 29.0, 1, -15, .85))
+LINES['window'] = [(0, 0.2), (2.6, 3.93), (8.16, 9.77), (11.72, 13.68), (14.4, 16.77), (17.68, 20.43), (19.96, 23.43), (23.28, 27.27)]
+
+# the films that end on "a step is missing": which of the three questions in voiceover/missing is asked (seconds in that take)
+ASK = [(0, 5.72), (5.72, 10.26), (10.26, 15.45)]
+MISSING = {'power_trip': 1, 'villa': 0, 'flat': 1, 'rooftop': 2, 'kitchen_build': 0, 'bath_build': 1, 'fence': 2, 'pool': 0, 'gypsum': 1, 'parquet': 2, 'window': 0}
+QUIZ, SHOTS_BACK = 6.5, 4 / 24
+
+
+def quiz(name):
+    """The closing question: the voice's own line, and the film's cuts ticking by as it runs back."""
+    a, b = ASK[MISSING[name]]; raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{ROOT}/public/voiceover/missing/voice.mp3', '-af', 'highpass=f=70,loudnorm=I=-15:TP=-1.5:LRA=9', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(float); a = onset(x, a) if a else 0; b = onset(x, b) if b < 15 else len(x) / SR
+    y = x[max(0, int((a - .03) * SR)):int((b - .03) * SR)].copy(); n = int(.012 * SR); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n)
+    out = np.zeros(int(QUIZ * SR)); q = int(.25 * SR); y = y[:len(out) - q]; out[q:q + len(y)] = y
+    return np.repeat(out[:, None], 2, 1), many('click', .02, .02 + 8 * SHOTS_BACK, 9, -21, 1.3)
+
+REELS['power_trip'] = (33.50, .2, 0, many('click', .85, .85, 1, -13, .85) + many('steel', 8.3, 8.3, 1, -22, 1.2) + many('click', 9.4, 12.2, 7, -16, .8) + many('click', 24.0, 24.0, 1, -13, .7) + many('click', 26.4, 26.4, 1, -16, 1.1))
+LINES['power_trip'] = [(0, 0.2), (3.92, 4.43), (7.36, 8.43), (11.72, 13.18), (13.92, 15.42), (16.08, 18.1), (18.6, 21.52), (22.84, 26.27), (24.24, 29.35)]
+
 
 def onset(x, a):
     """Where the word nearest to second a really begins: the end of the silence before it, so no word is cut in two."""
@@ -462,7 +484,13 @@ if __name__ == '__main__':
     name = sys.argv[1]
     length, at, start, cues = REELS[name]
     out = f'{ROOT}/public/music/{name}'
-    write('voice', voice(name, length, at), out); write('foley', foley(cues, length), out)
+    v, f = voice(name, length, at), foley(cues, length)
+    ask = quiz(name) if name in MISSING else None
+    if ask:
+        v, f = np.concatenate([v, ask[0]]), np.concatenate([f, foley(ask[1], QUIZ)])
+    write('voice', v, out); write('foley', f, out)
     if os.path.exists(f'{SRC}/{name}.wav'):
         m = score(name, length, start)
-        write('score', bed(name, m, voice(name, length, at)), out)
+        if ask:  # the tune starts over under the question
+            m = np.concatenate([m[:int(length * SR)], np.zeros((max(0, int(length * SR) - len(m)), 2)), score(name, QUIZ, start)])
+        write('score', bed(name, m, v[:len(m)]), out)

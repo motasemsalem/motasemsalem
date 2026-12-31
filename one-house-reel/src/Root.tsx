@@ -54,6 +54,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Stairs" component={Steps} durationInFrames={filmFrames("stairs")} fps={24} width={1080} height={1920} defaultProps={{ film: "stairs" as const, score: true }} />
       <Composition id="Tank" component={Steps} durationInFrames={filmFrames("tank")} fps={24} width={1080} height={1920} defaultProps={{ film: "tank" as const, score: true }} />
       <Composition id="Facade" component={Steps} durationInFrames={filmFrames("facade")} fps={24} width={1080} height={1920} defaultProps={{ film: "facade" as const, score: true }} />
+      <Composition id="PowerTrip" component={Steps} durationInFrames={filmFrames("power_trip")} fps={24} width={1080} height={1920} defaultProps={{ film: "power_trip" as const, score: true }} />
+      <Composition id="Window" component={Steps} durationInFrames={filmFrames("window")} fps={24} width={1080} height={1920} defaultProps={{ film: "window" as const, score: true }} />
       <Composition id="Parquet" component={Steps} durationInFrames={filmFrames("parquet")} fps={24} width={1080} height={1920} defaultProps={{ film: "parquet" as const, score: true }} />
       <Composition id="Gypsum" component={Steps} durationInFrames={filmFrames("gypsum")} fps={24} width={1080} height={1920} defaultProps={{ film: "gypsum" as const, score: true }} />
       <Composition id="Pool" component={Steps} durationInFrames={filmFrames("pool")} fps={24} width={1080} height={1920} defaultProps={{ film: "pool" as const, score: true }} />
