@@ -70,6 +70,10 @@ export const FILMS = {
     dir: "garden", clue: ["turf", 40], hook: ["ازرعها النهارده", "وابنك يقعد في ضلّها"], end: ["البيت بيتبني في شهور", "والجنينة في عمر"],
     shots: [{ id: "hook", len: 106 }, { id: "clear", len: 82, name: "تنضيف وطينة جديدة" }, { id: "stone", len: 84, name: "سكّة الحجر" }, { id: "turf", len: 72, name: "النجيلة" }, { id: "plant", len: 78, name: "الشتلة" }, { id: "grow", len: 110, name: "سنة ورا سنة" }, { id: "swing", len: 78, name: "المرجيحة" }, { id: "end", len: 120 }],
   },
+  "shop": {
+    dir: "shop", clue: ["kit", 88], hook: ["كل محل ناجح", "بدأ بباب مقفول"], end: ["افتح بابك", "الناس مستنياك"],
+    shots: [{ id: "hook", len: 106 }, { id: "bare", len: 84, name: "أول يوم" }, { id: "lines", len: 86, name: "السباكة والكهربا" }, { id: "skin", len: 98, name: "المحارة والسيراميك" }, { id: "count", len: 88, name: "الكاونتر" }, { id: "kit", len: 94, name: "المكن والرفوف" }, { id: "sign", len: 74, name: "اليافطة" }, { id: "cup", len: 78, name: "أول طلب" }, { id: "end", len: 106 }],
+  },
   "one-room": {
     dir: "room", hook: ["أوضة واحدة", "بتطلع من الأرض إزاي؟"], end: ["أوضة عادية", "وراها كل ده"],
     shots: [
