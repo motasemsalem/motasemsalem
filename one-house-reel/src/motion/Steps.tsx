@@ -82,6 +82,10 @@ export const FILMS = {
     dir: "ac", clue: ["cu", 30], hook: ["ساقعة.. منين؟", "بص فوق السقف"], end: ["أحسن شغل", "محدّش بياخد باله منه"],
     shots: [{ id: "hook", len: 110 }, { id: "unit", len: 96, name: "المكنة تتعلّق" }, { id: "cu", len: 92, name: "مواسير النحاس" }, { id: "duct", len: 90, name: "مجاري الهوا" }, { id: "lid", len: 88, name: "السقف يقفل" }, { id: "grille", len: 84, name: "خط الهوا" }, { id: "live", len: 84, name: "الأوضة" }, { id: "end", len: 110 }],
   },
+  "lobby": {
+    dir: "lobby", clue: ["steps", 85], hook: ["المدخل", "أول حاجة بتقول أهلاً"], end: ["بيقول أهلاً", "لكل الناس"],
+    shots: [{ id: "hook", len: 106 }, { id: "bare", len: 86, name: "طوب وخرسانة" }, { id: "steps", len: 92, name: "الرخام" }, { id: "walls", len: 96, name: "حجر وخشب" }, { id: "lift", len: 78, name: "الأسانسير" }, { id: "boxes", len: 78, name: "صناديق البريد" }, { id: "rings", len: 84, name: "النور" }, { id: "end", len: 112 }],
+  },
   "one-room": {
     dir: "room", hook: ["أوضة واحدة", "بتطلع من الأرض إزاي؟"], end: ["أوضة عادية", "وراها كل ده"],
     shots: [
