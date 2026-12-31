@@ -97,7 +97,7 @@ class Bath:
         """The real one: navy board, a gold strip under the top band, one long gold handle at the doors' meeting line, the name plate top right, one-piece white basin."""
         body = mat('board', '#0b2a55', .34, coat=.3)
         self.body = body.node_tree.nodes['Principled BSDF'].inputs['Base Color']
-        ply, gold = mat('ply', '#dfe3e6', .6), mat('gold2', '#c9a04a', .2, 1)
+        ply, gold = mat('bordw', '#e9ecec', .55), mat('gold2', '#c9a04a', .2, 1)
         y0, y1, z1 = -D, -.004, Z + HH
         t = .016
         def pc(lo, hi, m, start, off, spin=0, bev=.0015):

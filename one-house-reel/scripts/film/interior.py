@@ -117,7 +117,7 @@ class Inside(Plot):
         if hasattr(self, 'tl'):
             n = len(self.tl)
             for i, q in enumerate(self.tl):
-                t = tile * 1.12 - i / n; q[1].hide_render = tile * 1.12 - (i - 4) / n <= 0; q[0].hide_render = t <= 0; at = q[0].get('at') or tuple(q[0].location); q[0]['at'] = at; k = 1 - ease(min(1, max(0, t / .10))); q[0].location = Vector(at) + Vector((0, -.2 * k, .45 * k)); q[0].rotation_euler.x = -.3 * k
+                t = tile * 1.12 - i / n; q[1].hide_render = tile <= 0 or tile * 1.12 - (i - 4) / n <= 0; q[0].hide_render = t <= 0; at = q[0].get('at') or tuple(q[0].location); q[0]['at'] = at; k = 1 - ease(min(1, max(0, t / .10))); q[0].location = Vector(at) + Vector((0, -.2 * k, .45 * k)); q[0].rotation_euler.x = -.3 * k
             self.grout.hide_render = tile < 1
         self.emk.default_value = .3 + 9 * on
         for q, e in self.lit: q.data.energy = e * on * (g.get('spot', 0) > 0)

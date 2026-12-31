@@ -143,7 +143,7 @@ class Flat(Plot):
         n = len(self.tl)
         for i, q in enumerate(self.tl):
             t = tile * 1.12 - i / n
-            q[1].hide_render = tile * 1.12 - (i - 5) / n <= 0; q[0].hide_render = t <= 0; at = q[0].get('at') or tuple(q[0].location); q[0]['at'] = at; k = 1 - ease(min(1, max(0, t / .10))); q[0].location = Vector(at) + Vector((0, -.25 * k, .5 * k)); q[0].rotation_euler.x = -.35 * k
+            q[1].hide_render = tile <= 0 or tile * 1.12 - (i - 5) / n <= 0; q[0].hide_render = t <= 0; at = q[0].get('at') or tuple(q[0].location); q[0]['at'] = at; k = 1 - ease(min(1, max(0, t / .10))); q[0].location = Vector(at) + Vector((0, -.25 * k, .5 * k)); q[0].rotation_euler.x = -.35 * k
         for g, i in self.clip: show(tree(g), clip > 0 and tile * 1.12 - i / n > .10)
         self.grout.hide_render = not (tile >= 1 and clip <= 0); show(self.sk2, paint >= 1); show(tree(self.win), alu > 0); self.win.location = (0, 1.2 * (1 - ease(alu)), 0); show(self.cur, cur > 0)
         for o in self.cur: o.scale = (1, 1, 1)
