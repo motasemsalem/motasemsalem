@@ -408,7 +408,7 @@ LINES['window'] = [(0, 0.2), (2.6, 3.93), (8.16, 9.77), (11.72, 13.68), (14.4, 1
 
 # the films that end on "a step is missing": which of the three questions in voiceover/missing is asked (seconds in that take)
 ASK = [(0, 5.72), (5.72, 10.26), (10.26, 15.45)]
-MISSING = {'shop': 0, 'garden': 2, 'power_trip': 1, 'villa': 0, 'flat': 1, 'rooftop': 2, 'kitchen_build': 0, 'bath_build': 1, 'fence': 2, 'pool': 0, 'gypsum': 1, 'parquet': 2, 'window': 0}
+MISSING = {'kids': 1, 'shop': 0, 'garden': 2, 'power_trip': 1, 'villa': 0, 'flat': 1, 'rooftop': 2, 'kitchen_build': 0, 'bath_build': 1, 'fence': 2, 'pool': 0, 'gypsum': 1, 'parquet': 2, 'window': 0}
 QUIZ, SHOTS_BACK = 6.5, 4 / 24
 
 
@@ -428,6 +428,9 @@ LINES['garden'] = [(0, 0.2), (4.16, 4.77), (6.92, 8.18), (9.92, 11.68), (12.28, 
 
 REELS['shop'] = (33.92, .2, 0, many('steel', .2, 1.0, 6, -17, .8) + many('wood', 2.8, 3.4, 4, -19) + many('click', 4.0, 4.0, 1, -16) + many('trowel', 4.9, 6.6, 2, -23, .6) + many('steel', 8.3, 10.9, 5, -19, 1.1) + many('trowel', 11.6, 13.2, 4, -18, .85) + many('clamp', 13.7, 15.0, 6, -21, 1.4) + many('wood', 15.5, 17.6, 7, -17, .85) + many('clamp', 19.2, 22.2, 7, -20, 1.2) + many('click', 24.9, 24.9, 1, -14, .8) + pour(26.1, 1.8, -23, 1.3, 300, 6000))
 LINES['shop'] = [(0, 0.2), (2.96, 4.77), (5.96, 8.27), (9.04, 11.85), (12.64, 15.93), (15.84, 19.6), (19.2, 23.52), (20.8, 26.6), (23.2, 29.85)]
+
+REELS['kids'] = (35.17, .2, 0, many('wood', .4, .6, 2, -18) + many('wood', 1.0, 1.4, 3, -18) + many('wood', 2.0, 2.4, 3, -18) + many('wood', 3.0, 3.4, 3, -18) + many('trowel', 4.8, 7.4, 4, -20, .7) + many('wood', 9.4, 11.6, 9, -17, .7) + many('wood', 12.2, 14.0, 4, -20, .85) + many('trowel', 16.2, 17.6, 2, -20, 1.6) + many('wood', 19.3, 21.4, 7, -18, .9) + many('wood', 23.1, 25.2, 5, -19, .8) + many('wood', 27.0, 28.8, 5, -19, .75) + many('trowel', 29.6, 30.0, 1, -21, 1.6))
+LINES['kids'] = [(0, 0.2), (2.68, 4.93), (5.2, 8.43), (7.72, 12.27), (10.8, 16.35), (12.8, 19.35), (15.6, 23.18), (19.2, 27.02), (22.48, 30.85)]
 
 
 def onset(x, a):

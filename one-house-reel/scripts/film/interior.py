@@ -87,10 +87,10 @@ class Inside(Plot):
 
     def window(self, n=2, name='alu', col='#1d2023'):
         x0, x1, z0, z1 = self.WIN; fr, gl = mat('aluf', col, .35, .5), pane(); g = empty('win'); a, b, c, d = x0 + .015, x1 - .015, z0 + .015, z1 - .015; y = self.Y1 + .03
-        for lo, hi in (((a, y, c), (a + .05, y + .08, d)), ((b - .05, y, c), (b, y + .08, d)), ((a, y, c), (b, y + .08, c + .05)), ((a, y, d - .05), (b, y + .08, d))): slab('al', lo, hi, fr, .003, g)
+        for lo, hi in (((a, y, c), (a + .05, y + .08, d)), ((b - .05, y, c), (b, y + .08, d)), ((a + .049, y + .001, c), (b - .049, y + .079, c + .05)), ((a + .049, y + .001, d - .05), (b - .049, y + .079, d))): slab('al', lo, hi, fr, .003, g)
         for i in range(n):
             p, q = a + .05 + (b - a - .1) * i / n, a + .05 + (b - a - .1) * (i + 1) / n; t = y + (.015 if i % 2 else .045)
-            for lo, hi in (((p, t, c + .05), (p + .04, t + .025, d - .05)), ((q - .04, t, c + .05), (q, t + .025, d - .05)), ((p, t, c + .05), (q, t + .025, c + .10)), ((p, t, d - .10), (q, t + .025, d - .05))): slab('as', lo, hi, fr, .002, g)
+            for lo, hi in (((p, t, c + .05), (p + .04, t + .025, d - .05)), ((q - .04, t, c + .05), (q, t + .025, d - .05)), ((p + .039, t + .001, c + .05), (q - .039, t + .024, c + .10)), ((p + .039, t + .001, d - .10), (q - .039, t + .024, d - .05))): slab('as', lo, hi, fr, .002, g)
             slab('ag', (p + .03, t + .009, c + .08), (q - .03, t + .015, d - .08), gl, 0, g)
         self.add(name, g, (0, 1.2, 0)); return g
 
