@@ -94,6 +94,10 @@ export const FILMS = {
     dir: "path", clue: ["sand", 60], hook: ["آخر عشر خطوات", "والنور مستنّيك"], end: ["البيت بيبدأ", "من قبل ما تفتح الباب"],
     shots: [{ id: "hook", len: 110 }, { id: "dig", len: 88, name: "الحفر والبردورة" }, { id: "gravel", len: 76, name: "الزلط والدك" }, { id: "sand", len: 78, name: "الرمل" }, { id: "pave", len: 100, name: "الحجر" }, { id: "plant", len: 96, name: "الزرع والنور" }, { id: "end", len: 120 }],
   },
+  "tower": {
+    dir: "tower", clue: ["open", 60], hook: ["كل شباك", "وراه حكاية"], end: ["إحنا بنبني الحيطان", "وانتو بتعملوا الحكاية"],
+    shots: [{ id: "hook", len: 100 }, { id: "found", len: 86, name: "القواعد والميدة" }, { id: "rise", len: 84, name: "دور ورا دور" }, { id: "brick", len: 76, name: "المباني" }, { id: "skin", len: 88, name: "التشطيب والشبابيك" }, { id: "open", len: 86 }, { id: "lives", len: 128, name: "ناس وحكايات" }, { id: "end", len: 118 }],
+  },
   "one-room": {
     dir: "room", hook: ["أوضة واحدة", "بتطلع من الأرض إزاي؟"], end: ["أوضة عادية", "وراها كل ده"],
     shots: [
