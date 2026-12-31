@@ -1788,6 +1788,17 @@ https://onehouse-eg.web.app/design
 #ون_هاوس #أسطح #برجولة #عزل""",
     },
     {
+        "id": "reel-kitchen_build",
+        "file": "renders/reels/kitchen_build.mp4",
+        "video": True,
+        "caption": """من حيطة طوب ومواسير لأول فنجان قهوة ☕
+سباكة، ومحارة، وبلاط، ووحدات، ورخام، وأجهزة. أماكن المواسير بتتحدد قبل ما الوحدات تتصنع، مش بعدها.
+
+في مطبخك، أكتر حاجة نفسك تغيّرها إيه؟
+
+#ون_هاوس #مطابخ #تشطيبات #ديكور""",
+    },
+    {
         "id": "reel-one-room",
         "file": "renders/reels/one-room.mp4",
         "video": True,

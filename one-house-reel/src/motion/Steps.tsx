@@ -34,6 +34,10 @@ export const FILMS = {
     dir: "rooftop", hook: ["سطح كراكيب", "هيبقى قعدة"], end: ["نفس السطح", "بس بقى قعدة"],
     shots: [{ id: "hook", len: 86 }, { id: "plas", len: 91, name: "تنضيف ومحارة السور" }, { id: "memb", len: 110, name: "العزل" }, { id: "test", len: 91, name: "اختبار المية" }, { id: "foam", len: 110, name: "الفوم وخرسانة الميول" }, { id: "tile", len: 100, name: "البلاط والدهان" }, { id: "perg", len: 96, name: "البرجولة" }, { id: "furn", len: 96, name: "الفرش والزرع" }, { id: "end", len: 120 }],
   },
+  "kitchen_build": {
+    dir: "kitchen_build", hook: ["حيطة ومواسير", "هتبقى مطبخ"], end: ["نفس الحيطة", "بس بقت مطبخ"],
+    shots: [{ id: "hook", len: 86 }, { id: "pipes", len: 91, name: "مواسير المية والكهربا" }, { id: "plas", len: 86, name: "المحارة" }, { id: "tile", len: 105, name: "البلاط والسيراميك" }, { id: "base", len: 96, name: "الوحدات الأرضي" }, { id: "top", len: 96, name: "الرخامة والوحدات العلوي" }, { id: "door", len: 96, name: "الأبواب والأدراج" }, { id: "kit", len: 96, name: "الأجهزة" }, { id: "end", len: 124 }],
+  },
   "one-room": {
     dir: "room", hook: ["أوضة واحدة", "بتطلع من الأرض إزاي؟"], end: ["أوضة عادية", "وراها كل ده"],
     shots: [
