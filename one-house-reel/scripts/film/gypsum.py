@@ -149,6 +149,6 @@ def s_led(s, u, n): v = u / n; q = inout((v - .55) / .25); s.put(plas=1, **upto(
 def s_end(s, u, n): v = u / n; s.put(plas=1, **{**DONE, 'chand': min(1, .1 + v / .22), 'furn': min(1, .05 + v / .28)}, on=1 if v > 0 else 0, night=.92); s.pan(u, n, (.10, -1.3, 1.25), (-.05, -2.5, 1.22), (0, 1.5, 2.2), (0, 1.6, 1.80), 19)
 
 
-SHOTS = {'hook': (3.6, '', s_hook), 'laser': (3.4, '', s_laser), 'frame': (4.2, '', s_frame), 'curve': (3.2, '', s_curve), 'board': (4.0, '', s_board), 'tape': (4.0, '', s_tape), 'paint': (3.0, '', s_paint), 'led': (5.4, '', s_led), 'end': (4.6, '', s_end)}
+SHOTS = {'hook': (3.84, '', s_hook), 'laser': (3.42, '', s_laser), 'frame': (4.17, '', s_frame), 'curve': (3, '', s_curve), 'board': (3.67, '', s_board), 'tape': (4.34, '', s_tape), 'paint': (2.59, '', s_paint), 'led': (5.25, '', s_led), 'end': (4.59, '', s_end)}
 
 if __name__ == '__main__': main('gypsum', SHOTS, lambda k: Ceiling())

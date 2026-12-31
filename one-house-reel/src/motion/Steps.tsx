@@ -50,6 +50,10 @@ export const FILMS = {
     dir: "pool", hook: ["حتة من الجنينة", "هتبقى حمّام سباحة"], end: ["نفس الجنينة", "بس بقى فيها مية"],
     shots: [{ id: "hook", len: 96 }, { id: "dig", len: 82, name: "الحفر" }, { id: "steel", len: 115, name: "الحديد والمواسير" }, { id: "shell", len: 120, name: "الخرسانة" }, { id: "coat", len: 80, name: "العزل" }, { id: "tile", len: 96, name: "الموزاييك" }, { id: "deck", len: 96, name: "البلاط حواليه" }, { id: "fill", len: 92, name: "المية" }, { id: "end", len: 124 }],
   },
+  "gypsum": {
+    dir: "gypsum", hook: ["سقف خرسانة", "هيبقى نوره مستخبي"], end: ["نفس السقف", "بس كله هيبص لفوق"],
+    shots: [{ id: "hook", len: 92 }, { id: "laser", len: 82, name: "تحديد المنسوب" }, { id: "frame", len: 100, name: "العلّاقات والقطاعات" }, { id: "curve", len: 72, name: "شكل السقف" }, { id: "board", len: 88, name: "ألواح الجبس بورد" }, { id: "tape", len: 104, name: "الوصلات والمعجون" }, { id: "paint", len: 62, name: "الدهان" }, { id: "led", len: 126, name: "النور المخفي" }, { id: "end", len: 110 }],
+  },
   "one-room": {
     dir: "room", hook: ["أوضة واحدة", "بتطلع من الأرض إزاي؟"], end: ["أوضة عادية", "وراها كل ده"],
     shots: [
