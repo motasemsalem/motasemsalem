@@ -1558,9 +1558,12 @@
   "at": "2026-12-31T21:00:00+02:00",
   "facebook": {
    "id": "1169560692621943",
-   "state": "scheduled"
+   "state": "published"
   },
-  "instagram": null
+  "instagram": {
+   "id": "18135087512474731",
+   "state": "published"
+  }
  },
  {
   "id": "ed-valves",
@@ -1969,6 +1972,15 @@
   "at": "2027-01-06T21:00:00+02:00",
   "facebook": {
    "id": "1515457010774868",
+   "state": "scheduled"
+  },
+  "instagram": null
+ },
+ {
+  "id": "reel-pool",
+  "at": "2027-01-07T21:00:00+02:00",
+  "facebook": {
+   "id": "1910912109927410",
    "state": "scheduled"
   },
   "instagram": null
