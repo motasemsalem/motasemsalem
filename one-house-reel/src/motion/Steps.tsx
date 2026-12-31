@@ -26,6 +26,10 @@ export const FILMS = {
     dir: "villa", hook: ["حتة أرض فاضية", "هتبقى بيت"], end: ["حتة أرض", "بقت بيت"],
     shots: [{ id: "hook", len: 86 }, { id: "dig", len: 96, name: "الحفر" }, { id: "found", len: 106, name: "حديد القواعد والصب" }, { id: "fill", len: 82, name: "العزل والردم" }, { id: "cols", len: 106, name: "الأعمدة" }, { id: "slab", len: 120, name: "سقف الدور الأرضي" }, { id: "up", len: 110, name: "الدور التاني" }, { id: "brick", len: 110, name: "المباني" }, { id: "plas", len: 86, name: "المحارة" }, { id: "fin", len: 115, name: "الدهان والحجر والألوميتال" }, { id: "yard", len: 91, name: "البلاط والزرع" }, { id: "end", len: 120 }],
   },
+  "flat": {
+    dir: "flat", hook: ["شقة على الطوب", "هتبقى ريسبشن"], end: ["نفس الشقة", "بس بقت بيت"],
+    shots: [{ id: "hook", len: 86 }, { id: "pipes", len: 96, name: "مواسير الكهربا" }, { id: "plas", len: 110, name: "البؤج والأوتار والمحارة" }, { id: "ceil", len: 115, name: "سقف الجبس" }, { id: "tile", len: 105, name: "البلاط" }, { id: "paint", len: 105, name: "الدهان والألوميتال" }, { id: "feat", len: 105, name: "حيطة التليفزيون" }, { id: "furn", len: 100, name: "الفرش" }, { id: "end", len: 120 }],
+  },
   "one-room": {
     dir: "room", hook: ["أوضة واحدة", "بتطلع من الأرض إزاي؟"], end: ["أوضة عادية", "وراها كل ده"],
     shots: [
