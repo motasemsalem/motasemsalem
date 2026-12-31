@@ -66,6 +66,10 @@ export const FILMS = {
     dir: "power_trip", clue: ["wire", 75], hook: ["دوسة على مفتاح", "وراها مشوار"], end: ["كل ده", "قبل ما ترفع صباعك"],
     shots: [{ id: "hook", len: 98 }, { id: "meter", len: 96, name: "العدّاد" }, { id: "panel", len: 114, name: "لوحة المفاتيح" }, { id: "wire", len: 118, name: "السلك من جوه" }, { id: "walls", len: 82, name: "جوه الحيطة" }, { id: "switch", len: 114, name: "المفتاح من جوه" }, { id: "bulb", len: 74, name: "اللمبة" }, { id: "end", len: 108 }],
   },
+  "garden": {
+    dir: "garden", clue: ["turf", 40], hook: ["ازرعها النهارده", "وابنك يقعد في ضلّها"], end: ["البيت بيتبني في شهور", "والجنينة في عمر"],
+    shots: [{ id: "hook", len: 106 }, { id: "clear", len: 82, name: "تنضيف وطينة جديدة" }, { id: "stone", len: 84, name: "سكّة الحجر" }, { id: "turf", len: 72, name: "النجيلة" }, { id: "plant", len: 78, name: "الشتلة" }, { id: "grow", len: 110, name: "سنة ورا سنة" }, { id: "swing", len: 78, name: "المرجيحة" }, { id: "end", len: 120 }],
+  },
   "one-room": {
     dir: "room", hook: ["أوضة واحدة", "بتطلع من الأرض إزاي؟"], end: ["أوضة عادية", "وراها كل ده"],
     shots: [

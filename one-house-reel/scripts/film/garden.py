@@ -11,6 +11,14 @@ PATH = [(1.55 + .55 * math.sin(i * .62) + i * .10, -7.6 + i * .62) for i in rang
 def clear_of(x, y): return min(math.hypot(x - a, y - b) for a, b in PATH) > .36
 
 
+def leafy(t):
+    """The scanned leaves are almost black in this light: lift them to a living green."""
+    for m in {s.material for o in tree(t) if o.type == 'MESH' for s in o.material_slots if s.material}:
+        b = next((q for q in m.node_tree.nodes if q.type == 'BSDF_PRINCIPLED'), None); k = b and b.inputs['Base Color'].links
+        if not k or not any(w in m.name.lower() for w in ('leav', 'leaf', 'foli', 'branch', 'twig')): print('MAT', m.name); continue
+        h = m.node_tree.nodes.new('ShaderNodeHueSaturation'); h.inputs['Value'].default_value, h.inputs['Saturation'].default_value = 2.6, 1.15; m.node_tree.links.new(k[0].from_socket, h.inputs['Color']); m.node_tree.links.new(h.outputs[0], b.inputs['Base Color'])
+
+
 class Garden(Pool):
     def steelwork(self): pass
     def shell(self): pass
@@ -48,28 +56,28 @@ class Garden(Pool):
         for i in range(70):
             x_ = bx + r.uniform(.10, .75); y_ = r.uniform(y0 + .1, y1 - .1); h = r.uniform(.14, .32); g = empty('flw', None, (x_, y_, -.05)); sweep('s', [(0, 0, 0), (.01, 0, h)], .004, g0, sides=6, parent=g); [ball('p', .016, (.01 + .020 * math.cos(k * 1.257), .020 * math.sin(k * 1.257), h), fl[i % 4], g, (1, 1, .5), 8) for k in range(5)]; ball('c', .011, (.01, 0, h + .006), fl[1] if i % 4 != 1 else fl[2], g, (1, 1, .7), 8); a(g, -.4)
         # the tree, its stake, its watering can
-        t = self.tree = asset('jacaranda_tree', (0, 0, 0), 2.1, 1); big(t, 5.4); self.ts = t.scale.copy(); t.location = (TX, TY, -.02); self.stk = sweep('stk', [(TX + .10, TY, -.1), (TX + .10, TY, 1.15)], .014, mat('pole', '#c98f4e', .5), sides=12); self.hole2 = lathe('hol', [(.001, .004), (.34, .004), (.40, .05), (.30, .012)], self.tilth[0].data.materials[0], None, 40); self.hole2.location = (TX, TY, -.02)
+        t = self.tree = asset('jacaranda_tree', (0, 0, 0), 2.1, 1); big(t, 6.9); self.ts = t.scale.copy(); t.location = (TX, TY, -.02); leafy(t); self.stk = sweep('stk', [(TX + .10, TY, -.1), (TX + .10, TY, 1.15)], .014, mat('pole', '#c98f4e', .5), sides=12); self.hole2 = lathe('hol', [(.001, .004), (.34, .004), (.40, .05), (.30, .012)], self.tilth[0].data.materials[0], None, 40); self.hole2.location = (TX, TY, -.02)
         g = self.can = empty('can'); cm = mat('canm', '#c8442f', .3, .2, coat=.5); lathe('cb', [(.001, 0), (.11, 0), (.12, .02), (.115, .22), (.10, .24), (.001, .24)], cm, g, 40); sweep('cs', [(.10, 0, .05), (.22, 0, .16), (.34, 0, .30)], .016, cm, sides=14, parent=g); lathe('cr', [(.001, 0), (.045, 0), (.02, -.05), (.001, -.05)], cm, g, 24); g.children[-1].location = (.355, 0, .315); g.children[-1].rotation_euler.y = .85; sweep('ch', arc([(-.09, 0, .20), (-.20, 0, .26), (-.16, 0, .08), (-.11, 0, .06)], .05), .009, cm, sides=10, parent=g)
         dm = mat('drop', '#cfe8f2', .05); self.dr2 = [ball('dr', .007, (0, 0, -50), dm, None, (1, 1, 1.8), 8) for _ in range(60)]
         # the swing on its bough
-        g = self.swg = empty('swg', None, (TX + .95, TY - .55, 2.75)); rp = bumpy(mat('rope', '#c9ae82', .9), 260, .5, .001); wd = pbr('teak', 'red_oak_veneer', .9, value=.9, rough=.55); [sweep('rp', [(s * .24, 0, 0), (s * .24, 0, -2.18)], .010, rp, sides=10, parent=g) for s in (-1, 1)]; slab('sw', (-.32, -.12, -2.21), (.32, .12, -2.17), wd, .010, g); self.bgh = sweep('bgh', [(TX, TY, 2.5), (TX + .5, TY - .28, 2.72), (TX + 1.35, TY - .80, 2.80)], .055, bumpy(mat('bark', '#6b5a48', .9), 40, 1, .01), sides=18); self.fu = []
+        g = self.swg = empty('swg', None, (TX - .55, TY - 1.35, 2.75)); rp = bumpy(mat('rope', '#c9ae82', .9), 260, .5, .001); wd = pbr('teak', 'red_oak_veneer', .9, value=.9, rough=.55); [sweep('rp', [(s * .24, 0, 0), (s * .24, 0, -2.18)], .010, rp, sides=10, parent=g) for s in (-1, 1)]; slab('sw', (-.32, -.12, -2.21), (.32, .12, -2.17), wd, .010, g); self.bgh = sweep('bgh', [(TX, TY, 2.3), (TX - .22, TY - .6, 2.68), (TX - .72, TY - 1.75, 2.80)], .055, bumpy(mat('bark', '#6b5a48', .9), 40, 1, .01), sides=18); self.fu = []
         g = empty('bnc'); [slab('b', (-.75, -.20 + k * .10, .42), (.75, -.12 + k * .10, .455), wd, .006, g) for k in range(5)]; [slab('bl', (s * .6 - .03, -.18, 0), (s * .6 + .03, .26, .42), self.black, .004, g) for s in (-1, 1)]; [slab('bb', (-.75, .27 + .02 * k, .56 + k * .12), (.75, .295 + .02 * k, .64 + k * .12), wd, .006, g) for k in range(3)]; g.location = (2.9, B1 - .75, .0); self.fu.append((g, Vector((0, 0, .8))))
-        em = self.gl2 = mat('blb', '#ffdca8', .4); q = em.node_tree.nodes['Principled BSDF']; q.inputs['Emission Color'].default_value = (1, .58, .24, 1); self.glk = q.inputs['Emission Strength']; self.lg = []
+        em = self.gl2 = mat('blb', '#ffdca8', .4); q = em.node_tree.nodes['Principled BSDF']; q.inputs['Emission Color'].default_value = (1, .58, .24, 1); self.glk = q.inputs['Emission Strength']; self.lg, self.bol = [], []
         for a_, b_ in (PATH[1], PATH[4], PATH[7]):
-            x_ = a_ + .52; sweep('bo', [(x_, b_, -.05), (x_, b_, .42)], .035, self.black, sides=16); slab('bg', (x_ - .037, b_ - .037, .34), (x_ + .037, b_ + .037, .39), em, .004); l = self.lamp((x_, b_, .50), (x_, b_, 0), 0, .1); self.lg.append((l, 9))
+            x_ = a_ + .52; self.bol += [sweep('bo', [(x_, b_, -.05), (x_, b_, .42)], .035, self.black, sides=16), slab('bg', (x_ - .037, b_ - .037, .34), (x_ + .037, b_ + .037, .39), em, .004)]; l = self.lamp((x_, b_, .50), (x_, b_, 0), 0, .1); self.lg.append((l, 9))
         P, Q = Vector((TX, TY, 2.7)), Vector((.9, -1.45, 2.95))
         for i in range(15): t = (i + .5) / 15; p = P.lerp(Q, t) + Vector((0, 0, -.45 * 4 * t * (1 - t) * .5)); ball('sb', .032, p, em, None, (1, 1, 1.2), 14)
-        self.str_ = [o for o in bpy.data.objects if o.name.startswith('sb')] + [sweep('swr', [tuple(P.lerp(Q, t / 20) + Vector((0, 0, -.45 * 2 * (t / 20) * (1 - t / 20) + .035))) for t in range(21)], .004, self.black, sides=6)]; l = self.lamp((2.4, -3.2, 2.4), (2.4, -3.4, 0), 0, .8); self.lg.append((l, 40)); l = self.lamp((TX + .4, TY - .6, .2), (TX, TY, 3), 0, .2); self.lg.append((l, 22))
+        self.str_ = [o for o in bpy.data.objects if o.name.startswith('sb')] + [sweep('swr', [tuple(P.lerp(Q, t / 20) + Vector((0, 0, -.45 * 2 * (t / 20) * (1 - t / 20) + .035))) for t in range(21)], .004, self.black, sides=6)]; l = self.lamp((2.4, -3.2, 2.4), (2.4, -3.4, 0), 0, .8); self.lg.append((l, 40)); l = self.lamp((TX + .4, TY - .6, .2), (TX, TY, 3), 0, .2); self.lg.append((l, 75)); l = self.lamp((TX - .9, TY - 2.4, 2.3), (TX - .5, TY - 1.3, .4), 0, .4); self.lg.append((l, 32))
 
     def go2(self, u=0, clear=0, soil=0, stone=0, turf=0, beds=0, plant=0, grow=0, pour=0, night=0, led=0, swing=0, wind=1):
         self.state(**KEEP, night=night, led=led, room=led); show(tree(self.stuff) + [o for o, _ in self.stones] + [self.lawn] + self.blades[:2600], False); h = self.front * (1 - self.rim) - .102 * self.rim; lift(self.soil, self.gx, self.gy, np.where(self.hole, -3.5, h))
         o, x, y = self.pf; q = ease(clear); lift(o, x, y, self.base0 + self.rough * self.edge * (1 - q) - .05 * q * self.edge); n = len(self.jk); [setattr(j, 'hide_render', clear * n * 1.02 > i) for i, j in enumerate(self.jk)]
         o, x, y = self.tilth; o.hide_render = soil <= 0; f = smooth(((soil * 1.25) - (B1 - y) / (B1 - B0) + self.tn * .05) / .12); lift(o, x, y, -.17 + .125 * f + self.tn * .012 * f)
-        self.fly(self.ss, stone, .3); n = self.tnx; t = turf * n
+        self.fly(self.ss, stone, .3); show(self.bol, stone >= 1); n = self.tnx; t = turf * n
         for i, s in enumerate(self.tf): m = len(s); [setattr(p, 'hide_render', not (t - i) * m > j) for j, p in enumerate(s)]
         for p, i, v in self.bd2: p.hide_render = not (t - i) > v + .02; p.scale = (1, 1, 1 + .25 * grow)
         show([self.trl], 0 < turf < 1); i = min(n - 1, int(t)); v = t - i; self.trl.location = (A0 + .08 + (i + .5) * self.tw, self.ty[1] - (self.ty[1] - self.ty[0]) * v, .10 - .06 * v); self.trl.rotation_euler.x = v * 22
-        self.fly(self.bs2, beds, .3); s = .20 * ease(min(1, plant * 1.6)) + .80 * inout(grow); show(tree(self.tree) + [self.hole2], plant > 0); self.tree.scale = self.ts * max(.001, s) * 1; self.tree.rotation_euler.y = .010 * math.sin(u * 1.7) * wind; show([self.stk], plant > .5 and grow < .45); show([self.hole2], plant > 0 and grow < .5)
+        self.fly(self.bs2, beds, .3); s = .13 * ease(min(1, plant * 1.6)) + .87 * inout(grow); show(tree(self.tree) + [self.hole2], plant > 0); self.tree.scale = self.ts * max(.001, s) * 1; self.tree.rotation_euler.y = .010 * math.sin(u * 1.7) * wind; show([self.stk], plant > .5 and grow < .45); show([self.hole2], plant > 0 and grow < .5)
         show(tree(self.can) + self.dr2, pour > 0); self.can.location = (TX - .62, TY - .12, .72); self.can.rotation_euler = (0, .55, .1)
         for i, d in enumerate(self.dr2): k = (u * 1.5 + i * .618) % 1; d.location = (TX - .13 + .02 * math.sin(i * 2.1) + k * .12, TY - .08 + .03 * math.cos(i * 1.7), .74 - .74 * k * k - .02) if pour > 0 else (0, 0, -50)
         show(tree(self.swg) + [self.bgh], grow >= .97); self.swg.rotation_euler = (.30 * swing * math.sin(u * 2.4), 0, .15); self.fly(self.fu, min(1, max(0, grow * 1.6 - .6)), .3); show(self.str_, grow >= .97)
@@ -83,17 +91,17 @@ def upt(name): i = [a for a, _ in STEPS].index(name); return {a: 1 for a, _ in S
 def s_hook(s, u, n):
     p = u / n * 7.6; k, t = {}, .15
     for a, d in STEPS: k[a] = min(1, max(0, (p - t) / d)); t += d
-    q = inout((p - t - .05) / .6); s.go2(u, **k, night=q, led=q, swing=k['grow'] >= .97); s.shoot(u, n, (5.6, -11.6, 2.3), (5.0, -11.3, 2.0), (3.1, -3.4, 1.35), (3.0, -3.2, 1.6), 23)
+    q = inout((p - t - .05) / .6); s.go2(u, **k, night=q, led=q, swing=k['grow'] >= .97); s.shoot(u, n, (5.2, -10.7, 1.9), (4.8, -10.9, 1.8), (3.1, -3.4, 1.55), (3.0, -3.2, 1.75), 21)
 def s_clear(s, u, n): v = u / n; s.go2(u, clear=min(1, .05 + v / .58), soil=min(1, max(0, (v - .5) / .46))); s.shoot(u, n, (5.9, -9.9, 2.0), (5.2, -9.7, 2.3), (2.9, -3.9, .3), (3.0, -4.2, .2), 23, (3.5, -5, 0), 8)
 def s_stone(s, u, n): s.go2(u, clear=1, soil=1, stone=min(1, .08 + u / (n - .5))); s.shoot(u, n, (2.9, -9.3, 1.15), (2.5, -9.0, 1.4), (1.9, -4.6, .1), (1.95, -4.4, .1), 23, (1.9, -5.5, 0), 6)
 def s_turf(s, u, n): s.go2(u, **upt('stone'), turf=min(1, .10 + .9 * u / (n - .3))); s.shoot(u, n, (4.9, -9.2, 1.05), (5.5, -9.6, 1.6), (2.4, -4.4, .1), (3.0, -4.2, .2), 23, (3.2, -5.6, 0), 6)
 def s_plant(s, u, n): s.go2(u, **upt('beds'), plant=min(1, .15 + u / 1.0), pour=u > 1.2); s.shoot(u, n, (3.0, -7.0, .85), (3.4, -7.3, .95), (TX - .1, TY, .50), (TX, TY, .55), 26, (TX, TY, .5), 5)
 def s_grow(s, u, n):
-    v = min(1, u / (n - .35)); d = .5 + .5 * math.cos(v * 6 * math.pi); s.go2(u, **upt('plant'), grow=v, night=.28 * (1 - d) * (v < 1), wind=3); s.shoot(u, n, (4.9, -9.4, .75), (5.4, -11.0, 1.25), (3.7, TY, .9), (3.4, -4.2, 1.9), 23, (TX, TY, 1), 8)
-def s_swing(s, u, n): s.go2(u, **upt('grow'), swing=1); s.shoot(u, n, (6.0, -8.6, 1.0), (5.6, -8.9, 1.05), (4.4, -4.6, 1.35), (4.2, -4.4, 1.45), 25, (TX + .9, TY - .5, .8), 5)
-def s_end(s, u, n): q = inout((u - .2) / 1.5); s.go2(u, **upt('grow'), swing=.8, night=q, led=inout((u - .8) / .8)); s.shoot(u, n, (4.6, -9.6, 1.35), (5.1, -11.4, 1.9), (3.2, -3.8, 1.35), (3.0, -3.2, 1.65), 23)
+    v = min(1, u / (n - .35)); d = .5 + .5 * math.cos(v * 6 * math.pi); s.go2(u, **upt('plant'), grow=v, night=.28 * (1 - d) * (v < 1), wind=3); s.shoot(u, n, (4.9, -8.6, .75), (5.3, -10.6, 1.25), (3.7, TY, .9), (3.4, -4.2, 1.9), 23, (TX, TY, 1), 8)
+def s_swing(s, u, n): s.go2(u, **upt('grow'), swing=1); s.shoot(u, n, (4.9, -9.6, .95), (4.5, -9.9, 1.0), (3.45, -5.6, 1.35), (3.35, -5.4, 1.5), 25, (TX - .55, TY - 1.35, .8), 6)
+def s_end(s, u, n): q = inout((u - .2) / 1.5); s.go2(u, **upt('grow'), swing=.8, night=q, led=inout((u - .8) / .8)); s.shoot(u, n, (4.6, -9.0, 1.35), (5.0, -10.9, 1.8), (3.3, -3.8, 1.75), (3.1, -3.2, 2.05), 21)
 
 
-SHOTS = {'hook': (4.0, '', s_hook), 'clear': (4.0, '', s_clear), 'stone': (3.4, '', s_stone), 'turf': (3.6, '', s_turf), 'plant': (4.0, '', s_plant), 'grow': (5.0, '', s_grow), 'swing': (4.0, '', s_swing), 'end': (4.8, '', s_end)}
+SHOTS = {'hook': (4.42, '', s_hook), 'clear': (3.42, '', s_clear), 'stone': (3.5, '', s_stone), 'turf': (3, '', s_turf), 'plant': (3.25, '', s_plant), 'grow': (4.59, '', s_grow), 'swing': (3.25, '', s_swing), 'end': (5, '', s_end)}
 
 if __name__ == '__main__': main('garden', SHOTS, lambda k: Garden())
