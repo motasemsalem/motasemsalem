@@ -408,7 +408,7 @@ LINES['window'] = [(0, 0.2), (2.6, 3.93), (8.16, 9.77), (11.72, 13.68), (14.4, 1
 
 # the films that end on "a step is missing": which of the three questions in voiceover/missing is asked (seconds in that take)
 ASK = [(0, 5.72), (5.72, 10.26), (10.26, 15.45)]
-MISSING = {'kids': 1, 'shop': 0, 'garden': 2, 'power_trip': 1, 'villa': 0, 'flat': 1, 'rooftop': 2, 'kitchen_build': 0, 'bath_build': 1, 'fence': 2, 'pool': 0, 'gypsum': 1, 'parquet': 2, 'window': 0}
+MISSING = {'ac': 2, 'kids': 1, 'shop': 0, 'garden': 2, 'power_trip': 1, 'villa': 0, 'flat': 1, 'rooftop': 2, 'kitchen_build': 0, 'bath_build': 1, 'fence': 2, 'pool': 0, 'gypsum': 1, 'parquet': 2, 'window': 0}
 QUIZ, SHOTS_BACK = 6.5, 4 / 24
 
 
@@ -431,6 +431,9 @@ LINES['shop'] = [(0, 0.2), (2.96, 4.77), (5.96, 8.27), (9.04, 11.85), (12.64, 15
 
 REELS['kids'] = (35.17, .2, 0, many('wood', .4, .6, 2, -18) + many('wood', 1.0, 1.4, 3, -18) + many('wood', 2.0, 2.4, 3, -18) + many('wood', 3.0, 3.4, 3, -18) + many('trowel', 4.8, 7.4, 4, -20, .7) + many('wood', 9.4, 11.6, 9, -17, .7) + many('wood', 12.2, 14.0, 4, -20, .85) + many('trowel', 16.2, 17.6, 2, -20, 1.6) + many('wood', 19.3, 21.4, 7, -18, .9) + many('wood', 23.1, 25.2, 5, -19, .8) + many('wood', 27.0, 28.8, 5, -19, .75) + many('trowel', 29.6, 30.0, 1, -21, 1.6))
 LINES['kids'] = [(0, 0.2), (2.68, 4.93), (5.2, 8.43), (7.72, 12.27), (10.8, 16.35), (12.8, 19.35), (15.6, 23.18), (19.2, 27.02), (22.48, 30.85)]
+
+REELS['ac'] = (31.42, .2, 0, many('trowel', 1.4, 2.6, 2, -22, .8) + many('steel', 4.8, 5.8, 4, -20, 1.4) + many('steel', 7.6, 8.2, 2, -19, .9) + many('clamp', 8.9, 11.6, 6, -20, 1.1) + many('trowel', 12.6, 15.0, 4, -22, 1.3) + many('steel', 16.2, 17.3, 4, -20, 1.3) + many('wood', 17.6, 19.2, 5, -18, .75) + many('click', 20.6, 20.6, 1, -16) + many('wood', 23.6, 25.6, 5, -19, .8) + many('click', 27.6, 27.6, 1, -14, .8))
+LINES['ac'] = [(0, 0.2), (2.96, 4.93), (6.08, 8.93), (8.84, 12.77), (11.28, 16.52), (14.08, 20.18), (16.76, 23.68), (19.32, 27.18)]
 
 
 def onset(x, a):

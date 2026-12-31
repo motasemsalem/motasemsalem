@@ -78,6 +78,10 @@ export const FILMS = {
     dir: "kids", clue: ["baby", 60], hook: ["أوضة واحدة", "هتشوفه وهو بيكبر"], end: ["العلامات دي", "أغلى من أي ديكور"],
     shots: [{ id: "hook", len: 110 }, { id: "raw", len: 84, name: "الحيطان والكهربا" }, { id: "paint", len: 92, name: "الدهان والأرضية" }, { id: "baby", len: 98, name: "أول سنة" }, { id: "mark", len: 72, name: "أول علامة" }, { id: "four", len: 92, name: "أربع سنين" }, { id: "nine", len: 92, name: "تسع سنين" }, { id: "teen", len: 92, name: "سبعتاشر سنة" }, { id: "end", len: 112 }],
   },
+  "ac": {
+    dir: "ac", clue: ["cu", 30], hook: ["ساقعة.. منين؟", "بص فوق السقف"], end: ["أحسن شغل", "محدّش بياخد باله منه"],
+    shots: [{ id: "hook", len: 110 }, { id: "unit", len: 96, name: "المكنة تتعلّق" }, { id: "cu", len: 92, name: "مواسير النحاس" }, { id: "duct", len: 90, name: "مجاري الهوا" }, { id: "lid", len: 88, name: "السقف يقفل" }, { id: "grille", len: 84, name: "خط الهوا" }, { id: "live", len: 84, name: "الأوضة" }, { id: "end", len: 110 }],
+  },
   "one-room": {
     dir: "room", hook: ["أوضة واحدة", "بتطلع من الأرض إزاي؟"], end: ["أوضة عادية", "وراها كل ده"],
     shots: [
