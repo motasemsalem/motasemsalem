@@ -143,6 +143,6 @@ def s_gate(s, u, n): s.go(**upto('out'), gate=min(1, .03 + u / (n * .62)), open_
 def s_end(s, u, n): q = inout((u - .1) / 1.4); l = inout((u - .8) / .7); s.go(**DONE_, open_=1 - .94 * inout((u - 1.2) / (n - 2.0)), led=l, night=q); s.shoot(u, n, (-3.3, -11.0, 1.5), (-4.8, -13.0, 2.3), (-1.6, -5, 2.0), (-1.3, -4, 2.4), 24)
 
 
-SHOTS = {'hook': (3.6, '', s_hook), 'dig': (4.4, '', s_dig), 'piers': (4.6, '', s_piers), 'rows': (3.6, '', s_rows), 'plas': (4.2, '', s_plas), 'lou': (3.8, '', s_lou), 'gate': (4.4, '', s_gate), 'end': (5.0, '', s_end)}
+SHOTS = {'hook': (4, '', s_hook), 'dig': (5, '', s_dig), 'piers': (5.42, '', s_piers), 'rows': (3.42, '', s_rows), 'plas': (4.09, '', s_plas), 'lou': (3.75, '', s_lou), 'gate': (4.42, '', s_gate), 'end': (5.21, '', s_end)}
 
 if __name__ == '__main__': main('fence', SHOTS, lambda k: Fence())
