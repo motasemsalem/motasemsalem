@@ -376,6 +376,11 @@ REELS['kitchen_build'] = (36.50, .2, 0, many('brick', .1, .3, 2, -20) + many('st
     + many('wood', 23.6, 26.6, 9, -19, 1.2) + many('steel', 27.7, 30.6, 5, -21, .8) + many('wood', 28.4, 30.0, 3, -20, .7) + many('click', 32.0, 32.0, 1, -15, .85))
 LINES['kitchen_build'] = [(0, 0.2), (2.84, 3.93), (6.48, 7.72), (8.32, 11.31), (12.16, 15.68), (15.32, 19.68), (18.92, 23.68), (21.6, 27.68), (24.64, 31.68)]
 
+REELS['bath_build'] = (35.12, .2, 0, many('brick', .1, .3, 2, -20) + many('steel', .5, .7, 2, -21) + many('trowel', .9, 1.1, 2, -20) + many('trowel', 1.2, 1.4, 1, -21, .7) + many('brick', 1.5, 1.9, 3, -20, .9) + many('clamp', 2.2, 2.4, 2, -20) + many('wood', 2.6, 2.9, 3, -19) + many('click', 3.1, 3.1, 1, -17)
+    + many('clamp', 3.8, 6.9, 7, -19, 1.1) + many('steel', 4.6, 6.0, 2, -22) + many('trowel', 7.7, 10.2, 5, -17, .8) + many('trowel', 11.0, 14.2, 5, -20, .62) + many('brick', 15.1, 18.6, 11, -19, .9)
+    + many('clamp', 19.6, 22.2, 4, -19, 1.2) + many('brick', 20.6, 20.6, 1, -18, .6) + many('wood', 23.6, 28.0, 9, -17, .9) + many('clamp', 27.0, 28.4, 2, -20, 1.3) + many('click', 31.4, 31.4, 1, -15, .85))
+LINES['bath_build'] = [(0, 0.2), (2.56, 3.93), (6.08, 7.72), (7.92, 11.1), (11.2, 15.1), (14.72, 19.48), (17.52, 23.48), (23.52, 30.48)]
+
 
 def onset(x, a):
     """Where the word nearest to second a really begins: the end of the silence before it, so no word is cut in two."""

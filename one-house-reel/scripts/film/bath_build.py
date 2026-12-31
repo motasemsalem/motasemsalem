@@ -118,6 +118,6 @@ def s_unit(s, u, n): s.put(**upto(6), unit=min(1, .02 + u / (n - .6))); s.pan(u,
 def s_end(s, u, n): s.put(**DONE, on=inout((u - .5) / .8), night=.9 * inout((u - .1) / 1.3)); s.pan(u, n, (-.35, -.15, 1.35), (.05, -2.35, 1.55), (UX + .05, 1.7, 1.0), (-.08, 1.5, 1.12), 22)
 
 
-SHOTS = {'hook': (3.6, '', s_hook), 'pipes': (3.8, '', s_pipes), 'plas': (3.4, '', s_plas), 'seal': (4.0, '', s_seal), 'tile': (4.4, '', s_tile), 'sani': (4.0, '', s_sani), 'unit': (5.4, '', s_unit), 'end': (5.0, '', s_end)}
+SHOTS = {'hook': (3.6, '', s_hook), 'pipes': (3.8, '', s_pipes), 'plas': (3.4, '', s_plas), 'seal': (4.0, '', s_seal), 'tile': (4.4, '', s_tile), 'sani': (4.0, '', s_sani), 'unit': (7.0, '', s_unit), 'end': (5.0, '', s_end)}
 
 if __name__ == '__main__': main('bath_build', SHOTS, lambda k: Bathroom())

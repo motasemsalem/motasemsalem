@@ -38,6 +38,10 @@ export const FILMS = {
     dir: "kitchen_build", hook: ["حيطة ومواسير", "هتبقى مطبخ"], end: ["نفس الحيطة", "بس بقت مطبخ"],
     shots: [{ id: "hook", len: 86 }, { id: "pipes", len: 91, name: "مواسير المية والكهربا" }, { id: "plas", len: 86, name: "المحارة" }, { id: "tile", len: 105, name: "البلاط والسيراميك" }, { id: "base", len: 96, name: "الوحدات الأرضي" }, { id: "top", len: 96, name: "الرخامة والوحدات العلوي" }, { id: "door", len: 96, name: "الأبواب والأدراج" }, { id: "kit", len: 96, name: "الأجهزة" }, { id: "end", len: 124 }],
   },
+  "bath_build": {
+    dir: "bath_build", hook: ["أربع حيطان طوب", "هيبقوا حمّام"], end: ["نفس الأربع حيطان", "بس بقوا حمّام"],
+    shots: [{ id: "hook", len: 86 }, { id: "pipes", len: 91, name: "المواسير والشاسيه" }, { id: "plas", len: 81, name: "المحارة" }, { id: "seal", len: 96, name: "عزل المية" }, { id: "tile", len: 105, name: "السيراميك" }, { id: "sani", len: 96, name: "الدش والقاعدة" }, { id: "unit", len: 168, name: "وحدة البورديوم" }, { id: "end", len: 120 }],
+  },
   "one-room": {
     dir: "room", hook: ["أوضة واحدة", "بتطلع من الأرض إزاي؟"], end: ["أوضة عادية", "وراها كل ده"],
     shots: [

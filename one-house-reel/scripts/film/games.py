@@ -1,6 +1,6 @@
 """What the January games share (verdict.py, guess.py, order.py): the command line, and small things that move.
 
-    python3 scripts/film/<game>.py <out dir> <pct> <samples> <shot[,shot]> [step | f=1,2]     frames already there are skipped
+    python3 scripts/film/<game>.py <out dir> <pct> <samples> <shot[,shot]> [step | f=1,2 | shot:1,2;shot:3]     frames already there are skipped
     python3 scripts/film/<game>.py track                                                        writes src/motion/<game>-track.json
 """
 import json, sys
@@ -73,7 +73,7 @@ def main(name, shots, make, spots=None):
     arg, now = sys.argv[5] if len(sys.argv) > 5 else '1', None
     for one in sorted(names.split(','), key=lambda o: list(shots).index(o)):
         sec, kind, fn = shots[one]; os.makedirs(f'{out}/{one}', exist_ok=True)
-        todo = [f for f in (map(int, arg[2:].split(',')) if arg.startswith('f=') else range(0, round(sec * FPS), int(arg))) if not os.path.exists(f'{out}/{one}/f{f:04d}.png')]
+        todo = [f for f in (map(int, dict(q.split(':') for q in arg.split(';'))[one].split(',')) if ':' in arg else map(int, arg[2:].split(',')) if arg.startswith('f=') else range(0, round(sec * FPS), int(arg))) if not os.path.exists(f'{out}/{one}/f{f:04d}.png')]
         if not todo: continue
         if kind != now: R.setup(pct, samples); s, now = make(kind), kind
         for f in todo: fn(s, f / FPS, sec); render(f'{out}/{one}/f{f:04d}.png')
