@@ -86,6 +86,10 @@ export const FILMS = {
     dir: "lobby", clue: ["steps", 85], hook: ["المدخل", "أول حاجة بتقول أهلاً"], end: ["بيقول أهلاً", "لكل الناس"],
     shots: [{ id: "hook", len: 106 }, { id: "bare", len: 86, name: "طوب وخرسانة" }, { id: "steps", len: 92, name: "الرخام" }, { id: "walls", len: 96, name: "حجر وخشب" }, { id: "lift", len: 78, name: "الأسانسير" }, { id: "boxes", len: 78, name: "صناديق البريد" }, { id: "rings", len: 84, name: "النور" }, { id: "end", len: 112 }],
   },
+  "column": {
+    dir: "column", clue: ["form", 90], hook: ["شايلك من زمان", "ومحدّش شافه من جوه"], end: ["مش كل اللي شايلك", "بيقول إنه شايلك"],
+    shots: [{ id: "hook", len: 106 }, { id: "bars", len: 84, name: "أسياخ الحديد" }, { id: "ties", len: 76, name: "الكانات" }, { id: "form", len: 96, name: "الشدّة" }, { id: "pour", len: 90, name: "الخرسانة والهزّاز" }, { id: "cure", len: 98, name: "اللف والمية" }, { id: "rise", len: 98, name: "دور ورا دور" }, { id: "end", len: 112 }],
+  },
   "one-room": {
     dir: "room", hook: ["أوضة واحدة", "بتطلع من الأرض إزاي؟"], end: ["أوضة عادية", "وراها كل ده"],
     shots: [
