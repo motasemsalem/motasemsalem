@@ -111,7 +111,7 @@ class Parquet(Inside):
         show([self.roll], 0 < un < 1); i = min(n - 1, int(t)); v = t - i; self.roll.location = (-W + (i + .5) * self.rw, Y1 - (Y1 - Y0) * v, UN + .085 - .03 * v); show(self.seam, un >= 1)
         n = len(self.bo); t = bo * (n + 8); sp = 8.
         for i, (o, at, d) in enumerate(self.bo): q = min(1, max(0, (t - i) / sp)); o.hide_render = q <= 0; e = 1 - ease(q); o.location = at + Vector((d.x * .10 * e, -abs(d.y) * .12 * e - .1 * e, .32 * e)); o.rotation_euler = (-.35 * e, 0, 0)
-        i = min(n - 1, max(0, int(t) - 7)); at = self.bo[i][1]; show(tree(self.mal) + [self.tap], 0 < bo < 1 and g.get('tool', 0) > 0); self.tap.location = at + Vector((0, -.16, .016)); self.mal.location = at + Vector((0, -.26 - .10 * abs(math.sin(g.get('tool', 0) * 9)), .05))
+        i = min(n - 1, max(0, int(t) - 7)); at = next((self.bo[j][1] for j in range(i, -1, -1) if abs(self.bo[j][1].x + .05) < .45), self.bo[i][1]); show(tree(self.mal) + [self.tap], 0 < bo < 1 and g.get('tool', 0) > 0); self.tap.location = at + Vector((0, -.16, .016)); self.mal.location = at + Vector((0, -.26 - .10 * abs(math.sin(g.get('tool', 0) * 9)), .05))
         wd = g.get('wedge', 0); m = len(self.wed); [setattr(q, 'hide_render', not (bo > 0 and wd > 0 and q.location.y > Y1 - (Y1 - Y0) * 1.05 * bo and g.get('skirt', 0) <= .02)) for q in self.wed]
         self.shk.default_value = 2.6 * on
 
@@ -131,12 +131,12 @@ def s_hook(s, u, n):
 def s_clean(s, u, n): s.put(**BASE, clean=min(.99, .04 + u / (n * 1.05))); s.pan(u, n, (-.9, -1.6, 1.1), (-.6, -2.0, 1.2), (.3, 1.2, .1), (.2, .9, .1), 22, (0, .5, 0), 5)
 def s_level(s, u, n): s.put(**BASE, clean=1, level=min(.94, .06 + .95 * u / n)); s.pan(u, n, (1.2, -1.5, .75), (1.0, -2.1, .95), (-.3, 1.3, .1), (-.2, .8, .1), 22, (0, .6, 0), 5)
 def s_under(s, u, n): s.put(**BASE, **upto(2), under=min(1, .03 + u / (n - .4))); s.pan(u, n, (-1.0, -1.9, 1.35), (-.6, -2.2, 1.4), (.3, .9, .1), (.2, .8, .15), 21)
-def s_first(s, u, n): s.put(**BASE, **upto(3), boards=.05 + .10 * u / n, tool=u + .01, wedge=1); s.pan(u, n, (-.7, .55, .85), (.0, .65, .75), (-.1, 2.4, .0), (.2, 2.4, .0), 23, (0, 2.3, .05), 4)
+def s_first(s, u, n): s.put(**BASE, **upto(3), boards=.10 + .16 * u / n, tool=u + .01, wedge=1); s.pan(u, n, (-.65, .30, .85), (-.05, .35, .80), (-.1, 2.0, .0), (.1, 1.95, .0), 23, (0, 2.0, .05), 4)
 def s_herr(s, u, n): s.put(**BASE, **upto(3), boards=.07 + .93 * min(1, u / (n - .3)), wedge=1); s.pan(u, n, (.7, -1.4, 1.0), (.2, -2.3, 1.35), (-.2, 1.6, .15), (0, 1.0, .2), 21)
 def s_gap(s, u, n): s.put(**BASE, **upto(4), wedge=1, skirt=min(1, max(0, (u - n * .52) / (n * .36)))); s.pan(u, n, (-1.15, .75, .42), (-.95, .45, .52), (-1.95, 1.9, .06), (-1.8, 2.0, .10), 30, (-1.9, 1.7, .05), 4)
 def s_end(s, u, n): q = inout((u - 1.0) / 1.2); s.put(**BASE, **{**DONE, 'furn': min(1, .05 + u / 1.3)}, on=q, night=.9 * q); s.pan(u, n, (-.55, -1.7, .85), (.10, -2.35, 1.45), (.1, 1.5, .55), (0, 1.5, .75), 21)
 
 
-SHOTS = {'hook': (3.6, '', s_hook), 'clean': (3.4, '', s_clean), 'level': (4.4, '', s_level), 'under': (3.6, '', s_under), 'first': (4.2, '', s_first), 'herr': (3.4, '', s_herr), 'gap': (6.0, '', s_gap), 'end': (4.6, '', s_end)}
+SHOTS = {'hook': (3.59, '', s_hook), 'clean': (3.59, '', s_clean), 'level': (4.92, '', s_level), 'under': (3, '', s_under), 'first': (3.42, '', s_first), 'herr': (3.59, '', s_herr), 'gap': (5.42, '', s_gap), 'end': (4.59, '', s_end)}
 
 if __name__ == '__main__': main('parquet', SHOTS, lambda k: Parquet())

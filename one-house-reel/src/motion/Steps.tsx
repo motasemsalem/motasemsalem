@@ -54,6 +54,10 @@ export const FILMS = {
     dir: "gypsum", hook: ["سقف خرسانة", "هيبقى نوره مستخبي"], end: ["نفس السقف", "بس كله هيبص لفوق"],
     shots: [{ id: "hook", len: 92 }, { id: "laser", len: 82, name: "تحديد المنسوب" }, { id: "frame", len: 100, name: "العلّاقات والقطاعات" }, { id: "curve", len: 72, name: "شكل السقف" }, { id: "board", len: 88, name: "ألواح الجبس بورد" }, { id: "tape", len: 104, name: "الوصلات والمعجون" }, { id: "paint", len: 62, name: "الدهان" }, { id: "led", len: 126, name: "النور المخفي" }, { id: "end", len: 110 }],
   },
+  "parquet": {
+    dir: "parquet", hook: ["خرسانة خشنة", "هتبقى باركيه"], end: ["نفس الأرضية", "بس امشي حافي"],
+    shots: [{ id: "hook", len: 86 }, { id: "clean", len: 86, name: "تنضيف الأرضية" }, { id: "level", len: 118, name: "مونة التسوية" }, { id: "under", len: 72, name: "طبقة العزل" }, { id: "first", len: 82, name: "أول صف" }, { id: "herr", len: 86, name: "السبعات" }, { id: "gap", len: 130, name: "الفاصل والوزرة" }, { id: "end", len: 110 }],
+  },
   "one-room": {
     dir: "room", hook: ["أوضة واحدة", "بتطلع من الأرض إزاي؟"], end: ["أوضة عادية", "وراها كل ده"],
     shots: [
