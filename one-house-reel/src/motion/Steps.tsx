@@ -90,6 +90,10 @@ export const FILMS = {
     dir: "column", clue: ["form", 90], hook: ["شايلك من زمان", "ومحدّش شافه من جوه"], end: ["مش كل اللي شايلك", "بيقول إنه شايلك"],
     shots: [{ id: "hook", len: 106 }, { id: "bars", len: 84, name: "أسياخ الحديد" }, { id: "ties", len: 76, name: "الكانات" }, { id: "form", len: 96, name: "الشدّة" }, { id: "pour", len: 90, name: "الخرسانة والهزّاز" }, { id: "cure", len: 98, name: "اللف والمية" }, { id: "rise", len: 98, name: "دور ورا دور" }, { id: "end", len: 112 }],
   },
+  "path": {
+    dir: "path", clue: ["sand", 60], hook: ["آخر عشر خطوات", "والنور مستنّيك"], end: ["البيت بيبدأ", "من قبل ما تفتح الباب"],
+    shots: [{ id: "hook", len: 110 }, { id: "dig", len: 88, name: "الحفر والبردورة" }, { id: "gravel", len: 76, name: "الزلط والدك" }, { id: "sand", len: 78, name: "الرمل" }, { id: "pave", len: 100, name: "الحجر" }, { id: "plant", len: 96, name: "الزرع والنور" }, { id: "end", len: 120 }],
+  },
   "one-room": {
     dir: "room", hook: ["أوضة واحدة", "بتطلع من الأرض إزاي؟"], end: ["أوضة عادية", "وراها كل ده"],
     shots: [

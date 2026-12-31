@@ -54,6 +54,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Stairs" component={Steps} durationInFrames={filmFrames("stairs")} fps={24} width={1080} height={1920} defaultProps={{ film: "stairs" as const, score: true }} />
       <Composition id="Tank" component={Steps} durationInFrames={filmFrames("tank")} fps={24} width={1080} height={1920} defaultProps={{ film: "tank" as const, score: true }} />
       <Composition id="Facade" component={Steps} durationInFrames={filmFrames("facade")} fps={24} width={1080} height={1920} defaultProps={{ film: "facade" as const, score: true }} />
+      <Composition id="Path" component={Steps} durationInFrames={filmFrames("path")} fps={24} width={1080} height={1920} defaultProps={{ film: "path" as const, score: true }} />
       <Composition id="Column" component={Steps} durationInFrames={filmFrames("column")} fps={24} width={1080} height={1920} defaultProps={{ film: "column" as const, score: true }} />
       <Composition id="Lobby" component={Steps} durationInFrames={filmFrames("lobby")} fps={24} width={1080} height={1920} defaultProps={{ film: "lobby" as const, score: true }} />
       <Composition id="Ac" component={Steps} durationInFrames={filmFrames("ac")} fps={24} width={1080} height={1920} defaultProps={{ film: "ac" as const, score: true }} />
