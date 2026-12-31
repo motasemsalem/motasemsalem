@@ -196,6 +196,6 @@ def s_end(s, u, n):
     q = inout((u - .1) / 1.4); l = inout((u - .7) / .8); t = 2.3; s.go(u, **DRY, pump=1, fur=1, water=WL, ring=fall(u, t) if u > t - .7 else None, at=RING, t0=t, led=l, night=q); s.shoot(u, n, (5.0, -8.8, 1.4), (5.7, -11.2, 2.8), (2.7, -3.6, .75), (3.0, -3.0, 1.25), 23)
 
 
-SHOTS = {'hook': (4.0, '', s_hook), 'dig': (3.6, '', s_dig), 'steel': (4.6, '', s_steel), 'shell': (5.0, '', s_shell), 'coat': (3.4, '', s_coat), 'tile': (3.8, '', s_tile), 'deck': (3.8, '', s_deck), 'fill': (4.0, '', s_fill), 'end': (5.0, '', s_end)}
+SHOTS = {'hook': (4, '', s_hook), 'dig': (3.42, '', s_dig), 'steel': (4.8, '', s_steel), 'shell': (5, '', s_shell), 'coat': (3.34, '', s_coat), 'tile': (4, '', s_tile), 'deck': (4, '', s_deck), 'fill': (3.84, '', s_fill), 'end': (5.17, '', s_end)}
 
 if __name__ == '__main__': main('pool', SHOTS, lambda k: Pool())

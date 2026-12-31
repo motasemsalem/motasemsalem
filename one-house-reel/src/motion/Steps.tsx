@@ -46,6 +46,10 @@ export const FILMS = {
     dir: "fence", hook: ["بيت مفتوح على الشارع", "هيبقى ليه سور وبوابة"], end: ["نفس البيت", "بس بقى ليه سور"],
     shots: [{ id: "hook", len: 96 }, { id: "dig", len: 120, name: "الحفر والأساس" }, { id: "piers", len: 130, name: "الأعمدة" }, { id: "rows", len: 82, name: "المباني" }, { id: "plas", len: 98, name: "المحارة والدهان والحجر" }, { id: "lou", len: 90, name: "شرايح الألومنيوم" }, { id: "gate", len: 106, name: "البوابة" }, { id: "end", len: 125 }],
   },
+  "pool": {
+    dir: "pool", hook: ["حتة من الجنينة", "هتبقى حمّام سباحة"], end: ["نفس الجنينة", "بس بقى فيها مية"],
+    shots: [{ id: "hook", len: 96 }, { id: "dig", len: 82, name: "الحفر" }, { id: "steel", len: 115, name: "الحديد والمواسير" }, { id: "shell", len: 120, name: "الخرسانة" }, { id: "coat", len: 80, name: "العزل" }, { id: "tile", len: 96, name: "الموزاييك" }, { id: "deck", len: 96, name: "البلاط حواليه" }, { id: "fill", len: 92, name: "المية" }, { id: "end", len: 124 }],
+  },
   "one-room": {
     dir: "room", hook: ["أوضة واحدة", "بتطلع من الأرض إزاي؟"], end: ["أوضة عادية", "وراها كل ده"],
     shots: [
