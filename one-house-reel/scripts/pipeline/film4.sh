@@ -12,10 +12,13 @@ ffmpeg -v error -y -i $W/fin/$1.mp4 -i $W/fin/$1.wav -map 0:v -map 1:a -c:v copy
 if [ $(stat -c %s $R) -gt 75000000 ]; then ffmpeg -v error -y -i $R -c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p -c:a copy -movflags +faststart $W/fin/$1-s.mp4; cp $W/fin/$1-s.mp4 $R; fi
 ffmpeg -hide_banner -nostats -i $R -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | grep -E "I:|Peak:|Duration"; ls -la $R
 ffmpeg -v error -y -i $R -vf "fps=1/2,scale=200:-1,tile=8x4" -frames:v 1 $W/z-$1.png
-python3 - $R <<'P'
+ffmpeg -v error -y -i $R -vn -ac 1 -ar 16000 $W/fin/$1-16k.wav
+python3 - $W/fin/$1-16k.wav <<'P'
 import sys
+import numpy as np
+from scipy.io import wavfile
 from faster_whisper import WhisperModel
-s, _ = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=2).transcribe(sys.argv[1], language='ar', beam_size=5)
+s, _ = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=2).transcribe(wavfile.read(sys.argv[1])[1].astype(np.float32) / 32768, language='ar', beam_size=5)
 print(' '.join(x.text.strip() for x in s))
 P
 echo film-ready
