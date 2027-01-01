@@ -2002,5 +2002,14 @@
    "state": "scheduled"
   },
   "instagram": null
+ },
+ {
+  "id": "reel-window",
+  "at": "2027-01-10T21:00:00+02:00",
+  "facebook": {
+   "id": "1663837355496666",
+   "state": "scheduled"
+  },
+  "instagram": null
  }
 ]
