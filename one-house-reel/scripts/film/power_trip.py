@@ -11,6 +11,7 @@ def glow(name, col, k=0):
     m = mat(name, col, .35); b = m.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value = srgb(col); b.inputs['Emission Strength'].default_value = k; return m, b.inputs['Emission Strength']
 
 
+TILT = -1.02; UP = Vector((math.cos(TILT), 0, -math.sin(TILT)))      # the big wire runs up the frame
 class Trip(Inside):
     def __init__(self): super().__init__(W, Y0, Y1, H, None, (), paint=('#d9cbb4', '#d0c1a8', '#e2d6c2'), rubble=0)
 
@@ -31,8 +32,8 @@ class Trip(Inside):
 
     def panel_(self):
         """A flush board: a main breaker, a row of six, the cover off its hinges."""
-        g = self.pn = empty('pn', None, (PX, Y1 - .03, PZ)); g_ = mat('pbox', '#dcdad4', .45); dk = mat('pin', '#8b8f92', .5)
-        slab('b', (-.22, .025, -.17), (.22, .03, .17), dk, 0, g); [slab('bf', lo, hi, g_, .004, g) for lo, hi in (((-.23, -.02, .16), (.23, .03, .185)), ((-.23, -.02, -.185), (.23, .03, -.16)), ((-.23, -.02, -.18), (-.205, .03, .18)), ((.205, -.02, -.18), (.23, .03, .18)))]
+        g = self.pn = empty('pn', None, (PX, Y1 - .045, PZ)); g_ = mat('pbox', '#dcdad4', .45); dk = mat('pin', '#8b8f92', .5)
+        slab('b', (-.204, .016, -.159), (.204, .021, .159), dk, 0, g); [slab('bf', lo, hi, g_, .004, g) for lo, hi in (((-.23, -.02, .16), (.23, .03, .185)), ((-.23, -.02, -.185), (.23, .03, -.16)), ((-.23, -.02, -.16), (-.205, .03, .16)), ((.205, -.02, -.16), (.23, .03, .16)))]
         slab('rail', (-.20, .012, -.018), (.20, .02, .018), self.galv, .001, g); self.brk_ = []
         for i, x in enumerate((-.165, -.105, -.063, -.021, .021, .063, .105)):
             w = .034 if i == 0 else .019; slab('br', (x - w, -.012, -.045), (x + w, .014, .045), self.wh, .003, g); slab('bw', (x - w + .003, -.022, -.018), (x + w - .003, -.010, .022), self.wh, .003, g); h = empty('h', g, (x, -.022, .002)); slab('hd', (-w * .55, -.016, -.006), (w * .55, .002, .008), mat('tog', '#24282c', .35) if i else self.red, .002, h); self.brk_.append(h); slab('ld', (x - .004, -.0125, .030), (x + .004, -.0118, .036), self.gm, 0, g)
@@ -67,7 +68,7 @@ class Trip(Inside):
 
     def meter_(self):
         """The meter in its box on the stair wall: a disc that turns, digits that climb."""
-        p = M; w = bumpy(speckled('mw', '#b9ad99', '#ab9f8b', '#c6bba8', 6, .85, 0, .6, .002), 60, .5, .002); slab('mw', p + Vector((-2.5, .02, -3)), p + Vector((2.5, .2, 3)), w, 0); g = self.mt = empty('mt', None, p); bx = mat('mbx', '#c9ccca', .4); [slab('mb', lo, hi, bx, .004, g) for lo, hi in (((-.20, -.09, -.26), (-.185, .02, .26)), ((.185, -.09, -.26), (.20, .02, .26)), ((-.20, -.09, .245), (.20, .02, .26)), ((-.20, -.09, -.26), (.20, .02, -.245)), ((-.20, .012, -.26), (.20, .02, .26)))]
+        p = M; w = bumpy(speckled('mw', '#b9ad99', '#ab9f8b', '#c6bba8', 6, .85, 0, .6, .002), 60, .5, .002); slab('mw', p + Vector((-2.5, .02, -3)), p + Vector((2.5, .2, 3)), w, 0); g = self.mt = empty('mt', None, p); bx = mat('mbx', '#c9ccca', .4); [slab('mb', lo, hi, bx, .004, g) for lo, hi in (((-.20, -.09, -.245), (-.185, .012, .245)), ((.185, -.09, -.245), (.20, .012, .245)), ((-.20, -.09, .245), (.20, .02, .26)), ((-.20, -.09, -.26), (.20, .02, -.245)), ((-.20, .012, -.245), (.20, .02, .245)))]
         slab('mc', (-.115, -.055, -.10), (.115, .012, .17), mat('mbk', '#e9e8e2', .35), .012, g); slab('mg', (-.095, -.060, .045), (.095, -.054, .150), self.black, .006, g); self.dg = []
         for i in range(6):
             x = -.070 + i * .028; slab('dw', (x - .011, -.0625, .098), (x + .011, -.060, .136), self.wh if i < 5 else self.red, .001, g); bpy.ops.object.text_add(); t = bpy.context.object; t.data.size = .036; t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'; t.rotation_euler.x = math.pi / 2; t.location = (x, -.0632, .117); t.parent = g; t.data.materials.append(self.black if i < 5 else self.wh); self.dg.append(t)
@@ -89,14 +90,14 @@ class Trip(Inside):
             pts = arc([(-1.1, y, z), (-.5, y + .012, z - .008), (.0, y, z + .006), (.30, y - .01, z)], .2); sweep('iw', pts, .040, m, sides=36, parent=g)
             for j in range(7):
                 a = j * math.pi / 3; q = 0 if j == 6 else .0195; P = [(.29 + t * .30, y - .01 + q * math.cos(a + t * 1.6), z + q * math.sin(a + t * 1.6)) for t in np.linspace(0, 1, 14)]; sweep('sd', P, .0095, self.cop, sides=14, parent=g)
-        self.es = [ball('e', .0062, (0, 0, -40), self.gm, None, (2.2, 1, 1), 12) for _ in range(46)]; slab('wbk', p + Vector((-4, .7, -2.4)), p + Vector((4, .75, 2.4)), mat('dkb', '#2b3d55', .8), 0); light('wl', 'AREA', p + Vector((-.3, -1.0, .9)), p, 15, .7, '#fff2e0'); light('wr_', 'AREA', p + Vector((1.0, -.2, -.3)), p + Vector((.3, 0, 0)), 9, .4, '#ffb870')
+        self.es = [ball('e', .0062, (0, 0, -40), self.gm, None, (2.2, 1, 1), 12) for _ in range(46)]; [setattr(e, 'parent', g) for e in self.es]; g.rotation_euler.y = TILT; slab('wbk', p + Vector((-4, .20, -2.4)), p + Vector((4, .25, 2.4)), pbr('brbig', 'red_brick_03', 3.2, value=1.5, sat=1.1), 0); light('wl', 'AREA', p + Vector((-.3, -1.0, .9)), p, 15, .7, '#fff2e0'); light('wr_', 'AREA', p + Vector((1.0, -.2, -.3)), p + Vector((.3, 0, 0)), 9, .4, '#ffb870')
 
     def inner_(self):
         """The switch from behind its plate: a rocker that tips a copper blade on to its contact."""
         p = SW; g = empty('in', None, p); dk = mat('bak', '#5b6470', .5); slab('wbk', (-4, .7, -2.2), (4, .75, 2.4), mat('dkb', '#2b3d55', .8), 0, g); slab('hb', (-.30, .06, -.24), (.30, .09, .24), dk, .01, g); [slab('hs', lo, hi, dk, .008, g) for lo, hi in (((-.30, -.05, .21), (.30, .09, .24)), ((-.30, -.05, -.24), (.30, .09, -.21)))]
         r = self.rk = empty('rk', g, (0, -.02, .10)); slab('ro', (-.15, -.05, -.012), (.15, .05, .030), self.wh, .012, r); slab('rs', (-.012, -.02, -.06), (.012, .02, 0), self.wh, .006, r); b = self.bd = empty('bd', g, (-.17, .0, .03)); slab('b', (0, -.018, -.006), (.34, .018, .006), self.cop, .002, b); ball('bc', .022, (.325, 0, -.008), mat('slv', '#dfe2e4', .15, 1), b, (1, 1, .45), 24)
         slab('pv', (-.20, -.022, -.09), (-.15, .022, .036), self.cop, .003, g); slab('ct', (.12, -.022, -.038), (.20, .022, -.010), self.cop, .003, g); ball('cc', .022, (.155, 0, -.006), mat('slv', '#dfe2e4', .15, 1), g, (1, 1, .45), 24); self.iw = []
-        for x, z in ((-.175, -.09), (.16, -.038)): P = arc([(x, 0, z), (x, 0, z - .06), (x * 1.5, 0, z - .10), (x * 1.5, 0, -.60)], .04); sweep('iw', P, .020, self.red, sides=24, parent=g); self.iw.append([Vector(q) + p for q in P])
+        for x, z in ((-.175, -.09), (.16, -.038)): P = arc([(x, 0, z), (x, 0, z - .05), (x * 1.35, 0, -.19), (x * 1.35, 0, -.60)], .024, 8); sweep('iw', P, .020, self.red, sides=24, parent=g); self.iw.append([Vector(q) + p for q in P])
         self.skl = light('sk', 'POINT', p + Vector((.155, -.06, .01)), p, 0, .01, '#ffcf8a'); light('il', 'AREA', p + Vector((-.5, -1.1, .8)), p, 24, .6, '#fff2e0'); light('ir', 'AREA', p + Vector((.9, -.7, -.1)), p, 6, .4, '#ffbe88')
 
     def extra(self, on, night, g):
@@ -111,8 +112,8 @@ class Trip(Inside):
         self.bl.data.energy = 95 * on; self.fk.default_value = 26 * on; self.disc.rotation_euler.z = u * 5.5; v = 14207.3 + u * .55
         for i, t in enumerate(self.dg): c = str(int(v * 10)).zfill(6)[i]; t.data.body = c if t.data.body != c else t.data.body
         e = g.get('flow', 0)
-        for i, o in enumerate(self.es): t = (u * .42 + i / 23) % 1; s = i % 2; y, z = ((.02, .045), (-.005, -.045))[s]; o.location = B2 + Vector(((-1.05 + 1.65 * t) if s == 0 else (.60 - 1.65 * t), y - .040 * math.cos(i * 1.3) - .004, z + .036 * math.sin(i * 1.3))); o.hide_render = e <= 0
-        c = g.get('close', 0); self.rk.rotation_euler.y = -.20 + .40 * c; self.bd.rotation_euler.y = -.16 + .16 * c + .0; self.skl.data.energy = g.get('arc', 0) * 5
+        for i, o in enumerate(self.es): t = (u * .42 + i / 23) % 1; s = i % 2; y, z = ((.02, .045), (-.005, -.045))[s]; o.location = Vector(((-1.05 + 1.65 * t) if s == 0 else (.60 - 1.65 * t), y - .040 * math.cos(i * 1.3) - .004, z + .036 * math.sin(i * 1.3))); o.hide_render = e <= 0
+        c = g.get('close', 0); self.rk.rotation_euler.y = -.20 + .40 * c; self.rk.location.z = .131 - .036 * c; self.bd.rotation_euler.y = -.16 + .184 * c; self.skl.data.energy = g.get('arc', 0) * 5
 
 
 BASE = dict(plas=1, paint=1, lid=1, tile=1, furn=1, spot=0, alu=1)
@@ -121,7 +122,7 @@ def s_hook(s, u, n):
     a, b = Vector((SX - .16, Y1 - .62, SZ + .10)), Vector((.05, -2.15, 1.55)); c, d = Vector((SX + .02, Y1, SZ)), Vector((.0, Y1, 1.55)); s.pan(u, n, a.lerp(b, v), a.lerp(b, v) + Vector((0, .02, 0)), c.lerp(d, v), c.lerp(d, v), 30 - 6 * v, c.lerp(d, v), 5)
 def s_meter(s, u, n): s.put(**BASE, u=u, night=.9); s.pan(u, n, M + Vector((-.32, -.72, .22)), M + Vector((-.06, -.62, .10)), M + Vector((0, 0, .02)), M + Vector((0, 0, .03)), 34, M + Vector((0, -.05, .06)), 5)
 def s_panel(s, u, n): s.put(plas=1, paint=1, lid=1, tile=1, u=u, on=0, night=.55, door=ease(min(1, u / .8)), breaker=max(0, (u - 1.1) / (n - 1.7) * 7)); c = Vector((PX, Y1, PZ)); s.pan(u, n, c + Vector((.34, -.86, .10)), c + Vector((.05, -.70, .03)), c + Vector((0, 0, .0)), c, 34, c + Vector((0, -.04, 0)), 5)
-def s_wire(s, u, n): s.put(**BASE, u=u, flow=1, night=.9); s.pan(u, n, B2 + Vector((-.45, -1.0, .30)), B2 + Vector((.30, -.85, .16)), B2 + Vector((-.15, 0, .0)), B2 + Vector((.16, 0, 0)), 28, B2 + Vector((.1, 0, 0)), 5)
+def s_wire(s, u, n): s.put(**BASE, u=u, flow=1, night=.9); a, b = B2 - UP * .30, B2 + UP * .16; s.pan(u, n, a + Vector((-.22, -.95, .10)), b + Vector((.16, -.86, .06)), a, b, 28, b, 5)
 def s_walls(s, u, n): t = u / n; s.put(u=u, night=.5, live=.5, way=.02 + .98 * t, glass=1, plas=0, paint=0); a, _ = s.at(s.way, .10 + .85 * t); s.pan(u, n, (-.8, -.75, 1.9), (.5, -.55, 1.75), (-.65, Y1, 2.1), (.60, Y1, 1.85), 30, a, 4)
 def s_switch(s, u, n): c = inout((u - n * .42) / .10); s.put(**BASE, u=u, close=c, arc=math.exp(-max(0, u - n * .42 - .08) * 9) * (c > .9), night=.9); s.pan(u, n, SW + Vector((-.36, -.95, .14)), SW + Vector((.20, -.80, .04)), SW + Vector((0, 0, .02)), SW + Vector((.05, 0, -.03)), 32, SW + Vector((.10, 0, -.06)), 5)
 def s_bulb(s, u, n): on = min(1, max(0, (u - 1.15) / .10)) * (1 if not 1.27 < u < 1.33 else .45); s.put(**BASE, u=u, on=on, night=.92); c = Vector((LX, LY, 2.03)); s.pan(u, n, c + Vector((.22, -.42, -.06)), c + Vector((.06, -.52, .0)), c, c, 32, c + Vector((0, -.02, 0)), 5)
