@@ -1,0 +1,10 @@
+Each prompt ends with: instrumental, 120 bpm, clean mix, steady, no vocals. Film | seed | prompt
+power_trip|68|energetic electro pop, pulsing synth arpeggio, tight drums, punchy bass, curious driving mood
+garden|69|gentle organic groove, kalimba, acoustic guitar, shakers, flute accents, soft bass, fresh growing mood
+shop|70|stylish nu disco, funky bass line, rhythm guitar, handclaps, sparkling keys, opening night mood
+kids|71|cheerful toy orchestra pop, glockenspiel, pizzicato strings, ukulele, light handclaps, playful happy mood
+ac|72|cool chill electronic, smooth rhodes, soft breakbeat, breathy pads, mellow bass, calm cool mood
+lobby|73|sophisticated jazz house, muted trumpet, piano chords, walking bass, crisp hats, welcoming hotel mood
+column|74|industrial cinematic groove, metallic percussion, deep synth bass, driving toms, strong determined mood
+path|75|serene evening ambient groove, nylon guitar, soft hand drums, warm pads, crickets free, peaceful mood
+tower|76|uplifting cinematic pop build, piano ostinato, strings, big drums, warm bass, triumphant mood
