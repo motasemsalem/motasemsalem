@@ -108,7 +108,7 @@ class Shop(Inside):
         g.rotation_euler.x = -.16; g.location.x = -1.35; self.add('seat', g, (0, -.4, .3))
 
     def extra(self, on, night, g):
-        u = g.get('u', 0); q = g.get('open_', 1); n = len(self.sl); lift_ = 2.50 * q; gone = g.get('sign', 0) > 0
+        self.fill.data.energy *= g.get('bright', 1); u = g.get('u', 0); q = g.get('open_', 1); n = len(self.sl); lift_ = 2.50 * q; gone = g.get('sign', 0) > 0
         for o, z in self.sl: zz = z + lift_; o.hide_render = zz > 2.56 or gone; o.location.z = zz
         for o, z in ((self.bot, .0275), (self.hnd, .0325)): o.location.z = z + lift_; o.hide_render = gone
         self.hx.hide_render = gone; self.ltk.default_value = .2 + 7 * on * (g.get('sign', 0) >= 1)
@@ -128,9 +128,9 @@ def s_hook(s, u, n):
         for m in names.split('+'): k[m] = min(1, max(0, (p - t) / d))
         t += d
     q = inout((p - t + .1) / .5); s.put(**fix(k), junk=k['tile2'] < .1, on=q, night=.75 * q, open_=inout((u - .15) / .85), u=u); s.pan(u, n, (.25, -5.6, 1.35), (.0, -6.1, 1.55), (.0, 0, 1.50), (0, 0, 1.72), 24, (0, FY, 1.5), 8)
-def s_bare(s, u, n): s.put(junk=1, open_=inout((u + .5) / 1.6), u=u); s.pan(u, n, (-1.0, 1.9, 1.15), (-.7, 1.5, 1.35), (.2, -2.0, 1.25), (.15, -2.0, 1.3), 20, (0, -2, 1), 7)
-def s_lines(s, u, n): s.put(junk=1, pipes=min(1, .06 + u / (n - .5)), u=u); s.pan(u, n, (-.75, -.7, 1.4), (.25, -.9, 1.35), (-.2, Y1, 1.2), (.2, Y1, 1.15), 23)
-def s_skin(s, u, n): v = u / n; s.put(pipes=1, plas=min(1, .1 + v / .34), paint=min(1, max(0, (v - .36) / .2)), lid=v > .5, tile=min(1, max(0, (v - .44) / .26)), splash=min(1, max(0, (v - .62) / .34)), u=u); s.pan(u, n, (.6, -1.6, 1.5), (.2, -1.5, 1.35), (.0, Y1, 1.35), (0, Y1, 1.05), 22)
+def s_bare(s, u, n): s.put(junk=1, open_=inout((u + .5) / 1.6), bright=2.2, u=u); s.pan(u, n, (-1.0, 1.9, 1.15), (-.7, 1.5, 1.35), (.2, -2.0, 1.25), (.15, -2.0, 1.3), 20, (0, -2, 1), 7)
+def s_lines(s, u, n): s.put(junk=1, pipes=min(1, .06 + u / (n - .5)), bright=4, u=u); s.pan(u, n, (-.75, -.7, 1.4), (.25, -.9, 1.35), (-.2, Y1, 1.2), (.2, Y1, 1.15), 23)
+def s_skin(s, u, n): v = u / n; s.put(pipes=1, plas=min(1, .1 + v / .34), paint=min(1, max(0, (v - .36) / .2)), lid=v > .5, tile=min(1, max(0, (v - .44) / .26)), splash=min(1, max(0, (v - .62) / .34)), bright=4 - 2.8 * inout((v - .2) / .5), u=u); s.pan(u, n, (.6, -1.6, 1.5), (.2, -1.5, 1.35), (.0, Y1, 1.35), (0, Y1, 1.05), 22)
 def s_count(s, u, n): v = u / n; s.put(**upto(5), count=min(1, .06 + v / .58), ctop=min(1, max(0, (v - .62) / .24)), u=u); s.pan(u, n, (-1.35, -1.25, 1.45), (-.75, -1.5, 1.5), (.45, .9, .70), (.4, .9, .85), 23)
 def s_kit(s, u, n): v = u / n; s.put(**upto(7), kit=min(.999, .08 + v / .8), u=u); s.pan(u, n, (1.0, -.95, 1.65), (.35, -1.1, 1.60), (.35, 1.4, 1.42), (.3, 1.4, 1.48), 24)
 def s_sign(s, u, n): v = u / n; q = inout((v - .62) / .14); s.put(**{**upto(10), 'sign': min(1, .05 + v / .55), 'glaz': min(1, v / .3)}, on=q, night=.35 + .4 * q, u=u); s.pan(u, n, (-1.5, -5.0, 1.15), (-1.0, -5.3, 1.35), (0, FY, 2.25), (0, FY, 2.35), 24, (0, FY, 2.8), 7)
