@@ -189,25 +189,25 @@ def ig_carousel(post):
             graph("DELETE", tmp, t)
 
 
-def ig_file(path):
-    """A lighter copy of a reel for Instagram (its upload processing stalls on big files): H.264, 25 MB at most."""
-    if os.path.getsize(path) < 20_000_000:
+def ig_file(path, mb=24):
+    """A lighter copy of a reel for Instagram (its upload processing stalls on big files): H.264, `mb` MB at most."""
+    if os.path.getsize(path) < (mb - 4) * 1_000_000:
         return path
-    out = os.path.join("/tmp", "ig25-" + os.path.basename(path))
+    out = os.path.join("/tmp", f"ig{mb}-" + os.path.basename(path))
     if not os.path.exists(out):
         secs = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path], capture_output=True, text=True, check=True).stdout)
-        rate = min(6000, int(24_000 * 8 / secs) - 128)  # kbit/s
+        rate = min(6000, int(mb * 8000 / secs) - 128)  # kbit/s
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", f"{rate}k", "-bufsize", f"{rate}k",
                         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out], check=True)
     return out
 
 
-def ig_reel(post, container=None, again=False):
+def ig_reel(post, container=None, tries=6):
     """Uploads and publishes a reel. Returns the media id, or ("processing", container) if Instagram is still on it:
     the next run picks it up from there instead of uploading again."""
     t = ig_token()
     if not container:
-        f = ig_file(post["file"])
+        f = ig_file(post["file"], 24 if tries == 6 else 12)  # on a bad day uploads are lost at random, big ones most
         container = graph("POST", f"{IG_ID}/media", t, media_type="REELS", upload_type="resumable", caption=post["caption"], share_to_feed="true")["id"]
         graph("POST", f"https://rupload.facebook.com/ig-api-upload/v21.0/{container}", headers={"Authorization": f"OAuth {t}", "offset": "0", "file_size": str(os.path.getsize(f))}, data=f)
     try:
@@ -215,8 +215,9 @@ def ig_reel(post, container=None, again=False):
     except RuntimeError as e:
         if "still processing" in str(e):
             return ("processing", container)
-        if "lost the upload" in str(e) and not again:
-            return ig_reel(post, again=True)
+        if "lost the upload" in str(e) and tries > 1:  # a lost container is never published, so a new one cannot double the post
+            time.sleep(15)
+            return ig_reel(post, tries=tries - 1)
         raise
     return graph("POST", f"{IG_ID}/media_publish", t, creation_id=container)["id"]
 
