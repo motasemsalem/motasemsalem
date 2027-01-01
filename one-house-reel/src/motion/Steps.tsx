@@ -7,7 +7,7 @@ import { Logo } from "./ReelParts";
 // The step-by-step films: close, detailed shots from scripts/film, one spoken line and one small label each. Sound from scripts/film/reel_sound.py. 24 fps.
 type Tag = { text: string; y: number; x: number; to?: number; at?: number; red?: boolean };  // names a thing in the picture; x slides to "to" with the camera
 type Shot = { id: string; len: number; name?: string; tags?: Tag[] };
-type Film = { dir: string; hook: string[]; end: string[]; shots: Shot[]; clue?: [string, number] };  // clue: the shot and frame where a step was left out on purpose
+type Film = { dir: string; hook: string[]; end: string[]; shots: Shot[]; clue?: [string, number]; endTop?: number };  // endTop: where the last title sits, if not at the top; clue: the shot and frame where a step was left out on purpose
 
 export const FILMS = {
   "stairs": {
@@ -71,7 +71,7 @@ export const FILMS = {
     shots: [{ id: "hook", len: 106 }, { id: "clear", len: 82, name: "تنضيف وطينة جديدة" }, { id: "stone", len: 84, name: "سكّة الحجر" }, { id: "turf", len: 72, name: "النجيلة" }, { id: "plant", len: 78, name: "الشتلة" }, { id: "grow", len: 110, name: "سنة ورا سنة" }, { id: "swing", len: 78, name: "المرجيحة" }, { id: "end", len: 120 }],
   },
   "shop": {
-    dir: "shop", clue: ["kit", 88], hook: ["كل محل ناجح", "بدأ بباب مقفول"], end: ["افتح بابك", "الناس مستنياك"],
+    dir: "shop", clue: ["kit", 88], hook: ["كل محل ناجح", "بدأ بباب مقفول"], end: ["افتح بابك", "الناس مستنياك"], endTop: 1300,
     shots: [{ id: "hook", len: 106 }, { id: "bare", len: 84, name: "أول يوم" }, { id: "lines", len: 86, name: "السباكة والكهربا" }, { id: "skin", len: 98, name: "المحارة والسيراميك" }, { id: "count", len: 88, name: "الكاونتر" }, { id: "kit", len: 94, name: "المكن والرفوف" }, { id: "sign", len: 74, name: "اليافطة" }, { id: "cup", len: 78, name: "أول طلب" }, { id: "end", len: 106 }],
   },
   "kids": {
@@ -168,10 +168,10 @@ const Pin: React.FC<Tag & { len: number }> = ({ text, x, to = x, y, at = 0, red,
   return <div dir="rtl" style={{ position: "absolute", top: y, left: x + (to - x) * (f / len), transform: `translateX(-50%) scale(${.8 + .2 * k})`, opacity: k, background: red ? BRAND.red : BRAND.navy, color: "white", borderRadius: 24, padding: "6px 30px 14px", fontSize: 46, lineHeight: 1.4, whiteSpace: "nowrap", fontFamily: headingFont, fontWeight: 800 }}>{text}</div>;
 };
 
-const Title: React.FC<{ lines: string[]; from: number }> = ({ lines, from }) => {
+const Title: React.FC<{ lines: string[]; from: number; top?: number }> = ({ lines, from, top = 222 }) => {
   const f = useCurrentFrame();
   return (
-    <div dir="rtl" style={{ position: "absolute", top: 222, left: 0, right: 0, textAlign: "center", fontFamily: headingFont, fontWeight: 800 }}>
+    <div dir="rtl" style={{ position: "absolute", top, left: 0, right: 0, textAlign: "center", fontFamily: headingFont, fontWeight: 800 }}>
       {lines.map((t, i) => {
         const k = from < 0 && i === 0 ? 1 : ramp(f, Math.max(0, from) + i * 34, Math.max(0, from) + 10 + i * 34, easeOut);
         return <div key={t} style={{ marginBottom: 14, opacity: k, transform: `translateY(${(1 - k) * -30}px)` }}><span style={{ display: "inline-block", background: i ? BRAND.red : BRAND.navy, color: "white", borderRadius: 34, padding: "10px 46px 20px", fontSize: i ? 66 : 84, lineHeight: 1.4 }}>{t}</span></div>;
@@ -202,7 +202,7 @@ const Quiz: React.FC<{ film: Film }> = ({ film: { dir, shots, clue } }) => {
 };
 
 export const Steps: React.FC<{ film: FilmId; score: boolean }> = ({ film, score }) => {
-  const { dir, hook, end, shots, clue }: Film = FILMS[film];
+  const { dir, hook, end, shots, clue, endTop }: Film = FILMS[film];
   let at = 0, n = 0, last = "";
   return (
     <AbsoluteFill style={{ background: BRAND.navy }}>
@@ -214,7 +214,7 @@ export const Steps: React.FC<{ film: FilmId; score: boolean }> = ({ film, score 
             <Video src={staticFile(`reels/${dir}/${s.id}.mp4`)} muted style={{ width: 1080, height: 1920 }} />
             {s.id === "hook" ? <Title lines={hook} from={-1} /> : null}
             {s.id === "hook" && clue ? <Ask text="في خطوة ناقصة.. هتلاقيها؟" from={46} size={54} top={1430} /> : null}
-            {s.id === "end" ? <Title lines={end} from={4} /> : null}
+            {s.id === "end" ? <Title lines={end} from={4} top={endTop} /> : null}
             {s.name ? <Name n={n} text={s.name} /> : null}
             {s.tags?.map((t) => <Pin key={t.text} {...t} len={s.len} />)}
           </Sequence>
