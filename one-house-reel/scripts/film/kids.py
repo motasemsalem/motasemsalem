@@ -166,7 +166,7 @@ class Kids(Inside):
         self.boy = None
 
     def extra(self, on, night, g):
-        v = g.get('low', 0); self.k['low'].default_value = v; show(self.low, v > 0); seq(self.pk, g.get('wood', 0)); self.mob.rotation_euler.z = g.get('u', 0) * .5; self.shk.default_value = .1 + 5 * on * (night > .2)
+        self.fill.data.energy *= g.get('bright', 1); v = g.get('low', 0); self.k['low'].default_value = v; show(self.low, v > 0); seq(self.pk, g.get('wood', 0)); self.mob.rotation_euler.z = g.get('u', 0) * .5; self.shk.default_value = .1 + 5 * on * (night > .2)
         if self.foam: self.foam.hide_render = g.get('wood', 0) <= 0
         self.dl.data.energy = 6 * on * (g.get('teen', 0) >= 1)
         ms = g.get('mk', (0, 0, 0, 0)); [self.draw(i, p) for i, p in enumerate(ms)]
@@ -182,7 +182,7 @@ def s_hook(s, u, n):
     k = u * 24; q = lambda a, d=9: min(1, max(0, (k - a) / d)); T = (0, 24, 48, 72); v = {}
     for i, name in enumerate(('baby', 'four', 'nine', 'teen')): v[name] = (1 if i == 0 else q(T[i], 12)) * (1 if i == 3 else 1 - q(T[i + 1] - 4, 7))
     s.put(**ROOM, **v, mk=tuple(1 if i == 0 else q(T[i] + 2, 9) for i in range(4)), u=u); s.pan(u, n, C, (.05, -3.1, 1.42), L, (0, 1.6, 1.02), 24, None, 9)
-def s_raw(s, u, n): s.put(junk=1, pipes=min(1, .05 + u / (n - .5)), win=0, u=u); s.pan(u, n, (.9, -2.0, 1.35), (.4, -2.2, 1.4), (-.3, 2.2, 1.3), (-.1, 2.2, 1.25), 23)
+def s_raw(s, u, n): s.put(junk=1, pipes=min(1, .05 + u / (n - .5)), win=0, bright=2.6, u=u); s.pan(u, n, (.9, -2.0, 1.35), (.4, -2.2, 1.4), (-.3, 2.2, 1.3), (-.1, 2.2, 1.25), 23)
 def s_paint(s, u, n): v = u / n; s.put(pipes=1, plas=1, paint=min(1, .08 + v / .3), low=min(1, max(0, (v - .3) / .2)), rail=min(1, max(0, (v - .5) / .12)), lid=1, win=1, wood=min(1, max(0, (v - .42) / .5)), u=u); s.pan(u, n, (.55, -2.5, 1.55), (.2, -2.7, 1.45), (0, 1.8, 1.05), (0, 1.8, .95), 23)
 def s_baby(s, u, n): v = u / n; s.put(**ROOM, baby=min(1, .08 + v / .5), on=inout((v - .6) / .2), night=.55 * inout((v - .55) / .3), u=u); s.pan(u, n, (-.95, -1.9, 1.35), (-.5, -2.0, 1.25), (.45, 1.3, .82), (.25, 1.4, .80), 24)
 def s_mark(s, u, n): s.put(**ROOM, baby=1, mk=(min(1, u / (n - .9)), 0, 0, 0), u=u); s.pan(u, n, (MX + .30, 1.52, .90), (MX + .24, 1.46, .88), (MX + .04, FACE, .79), (MX + .03, FACE, .80), 34, None, 5)

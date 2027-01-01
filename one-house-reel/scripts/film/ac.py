@@ -37,7 +37,7 @@ class Ac(Inside):
         x = UX + UL / 2 + .05
         for y, z, r, cr in ((UY - .06, UZ + .10, .026, .010), (UY + .05, UZ + .17, .021, .006)):
             self.pipe('cu', [(x - .005, y, z), (x + .20, y, z)], cr, self.cop, .1); self.pipe('cu', [(x + .10, y, z), (1.62, y, z), (1.62, Y1 - .02, z), (1.62, Y1 + .2, z)], r, self.ins)
-        self.pipe('cu', [(x - .005, UY + .11, UZ + .06), (1.55, UY + .11, UZ + .06), (1.55, Y1 + .2, UZ + .06)], .007, mat('cbl', '#d9d4c6', .5))
+        self.pipe('cu', [(x - .005, UY - .03, UZ + .072), (1.645, UY - .03, UZ + .072), (1.645, Y1 + .2, UZ + .072)], .0055, mat('cbl', '#141517', .85))      # the power cable: dark and tied to the insulation, so nobody takes it for a drain
         self.drop_(-1, .4, 1.25)
 
     def duct(self):
@@ -63,7 +63,7 @@ class Ac(Inside):
             for y0, y1 in ((Y0, -.9), (-.9, DY)): self.add('lid', slab('gb', (a, y0, hi), (b, y1, hi + .0125), w, 0), (0, 0, -1.0))
         for lo, h_ in (((-W, DY - .0125, z), (W, DY, UZ - .01)), ((-W, DY - .0125, UZ + .10), (W, DY, hi)), ((-W, DY - .0125, UZ - .01), (SL[0], DY, UZ + .10)), ((SL[1], DY - .0125, UZ - .01), (W, DY, UZ + .10))): self.add('lid', slab('gf', lo, h_, w, 0), (0, -1.0, 0))
         bk = self.black; g = empty('grl'); slab('f', (SL[0] - .012, DY - .018, UZ - .022), (SL[1] + .012, DY - .012, UZ - .008), self.wh, .001, g); slab('f', (SL[0] - .012, DY - .018, UZ + .098), (SL[1] + .012, DY - .012, UZ + .112), self.wh, .001, g); slab('bk', (SL[0], DY + .012, UZ - .01), (SL[1], DY + .016, UZ + .10), bk, 0, g)
-        for i in range(5): o = slab('bl', (SL[0], -.014, -.0015), (SL[1], .014, .0015), self.wh, .001, g); o.location = (0, DY + .002, UZ + .004 + i * .021); o.rotation_euler.x = .45
+        for i in range(5): o = slab('bl', (SL[0], -.014, -.0015), (SL[1], .014, .0015), self.wh, .001, g); o.location = ((SL[0] + SL[1]) / 2, DY + .002, UZ + .004 + i * .021); o.rotation_euler.x = .45
         self.add('grille', g, (0, -.5, 0)); self.strip((-W + .1, DY - .03, z + .006), (W - .1, DY - .03, z + .006), (0, DY - .5, z - 1.2), 0)
         for x, y, q in ((-1.35, -1.6, hi), (0, -1.6, hi), (1.35, -1.6, hi), (-1.35, -.2, hi), (1.35, -.2, hi), (-1.3, 1.3, z), (0, 2.3, z), (1.3, 1.3, z)):
             o = lathe('sp', [(.028, q - .003), (.045, q - .003), (.045, q + .004), (.028, q + .004)], self.black, None, 24); o.location = (x, y, 0); e = lathe('se', [(.001, q - .001), (.028, q - .001)], self.em, None, 24); e.location = (x, y, 0); self.add('spot', o); self.add('spot', e); l = self.lamp((x, y, q - .01), (x, y, 0), 0, .05); l.data.spread = math.radians(85); self.lit.append((l, 7))
@@ -87,11 +87,11 @@ class Ac(Inside):
 
     def air(self):
         """Cool air made visible: soft threads that leave the grille and sink into the room."""
-        m = mat('airm', '#bfe4ff', 1); b = m.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value = (.45, .78, 1, 1); b.inputs['Emission Strength'].default_value = .9; b.inputs['Alpha'].default_value = .22; self.th = []; r = random.Random(5)
+        m = mat('airm', '#bfe4ff', 1); b = m.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value = (.30, .68, 1, 1); b.inputs['Emission Strength'].default_value = 1.1; b.inputs['Alpha'].default_value = .34; self.th = []; r = random.Random(5)
         for i in range(34):
             x = SL[0] + .05 + (SL[1] - SL[0] - .10) * i / 33; ph = r.random() * 6; P = []
-            for k in range(34): t = k / 33; P.append((x + (x - .34) * .7 * t + .05 * math.sin(ph + t * 6) * t, DY - .04 - 1.55 * t, UZ + .045 - .10 * t - 1.05 * t * t + .05 * math.sin(ph + t * 8) * t))
-            self.th.append(([sweep('a', [P[k], P[k + 1]], .0024 * math.sin(math.pi * (k + 1) / 34) + .0003, m, sides=6) for k in range(33)], r.random()))
+            for k in range(34): t = k / 33; P.append((x + (x - .34) * .7 * t + .05 * math.sin(ph + t * 6) * t, DY - .04 - 1.20 * t, UZ + .045 - .30 * t - 1.55 * t * t + .05 * math.sin(ph + t * 8) * t))
+            self.th.append(([sweep('a', [P[k], P[k + 1]], .0032 * math.sin(math.pi * (k + 1) / 34) + .0003, m, sides=6) for k in range(33)], r.random()))
         self.arr = [o for L, _ in self.th for o in L]; [setattr(o, 'visible_shadow', False) for o in self.arr]
 
     def out(self):
