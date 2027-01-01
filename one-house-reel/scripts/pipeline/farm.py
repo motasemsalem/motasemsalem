@@ -1,5 +1,6 @@
-"""farm.py <film>: for a second machine. Installs what the film needs, draws every frame of every shot with two workers,
-encodes each shot when it is complete and pushes it to the branch claude/render-<film>. Run it again to resume."""
+"""farm.py <film> [shot,shot]: for a second machine. Installs what the film needs, draws every frame of every shot with two workers,
+encodes each shot when it is complete and pushes it to the branch claude/render-<film>. Run it again to resume.
+With a list of shots only those are drawn, by one worker (the garden needs 7.5 GB a worker once the tree is in)."""
 import glob, os, re, subprocess, sys, time
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')); os.chdir(ROOT)
 F = sys.argv[1]; UP = f"{os.environ.get('FILM_TMP') or ROOT + '/.work'}/up/{F}"; OUT = f'public/reels/{F}'; BR = f'claude/render-{F}'; PUSH = os.environ.get('PUSH', '1') == '1'
@@ -17,6 +18,7 @@ if subprocess.run('python3 -c "import bpy, scipy, PIL"', shell=True, stderr=subp
 if not sh('command -v ffmpeg >/dev/null'): assert sh('apt-get update -qq && apt-get install -y -qq ffmpeg', 2)
 assert sh('python3 scripts/film/fetch.py > /tmp/fetch.log 2>&1', 3), 'assets: see /tmp/fetch.log'
 t = open(f'scripts/film/{F}.py').read(); t = t[t.rindex('SHOTS = {'):]; SH = {a: round(float(b) * 24) for a, b in re.findall(r"'(\w+)': \(([\d.]+)", t)}
+if len(sys.argv) > 2: SH = {a: SH[a] for a in sys.argv[2].split(',')}
 os.makedirs(UP, exist_ok=True); os.makedirs(OUT, exist_ok=True); sent = set()
 have = lambda a: len(glob.glob(f'{UP}/{a}/f*.png'))
 
@@ -30,7 +32,7 @@ def send():
 
 
 L = [[], []]; w = [0, 0]; P = []
-for a in sorted((a for a in SH if have(a) < SH[a]), key=lambda a: have(a) - SH[a]): i = w[0] > w[1]; L[i].append(a); w[i] += SH[a] - have(a)
+for a in sorted((a for a in SH if have(a) < SH[a]), key=lambda a: have(a) - SH[a]): i = w[0] > w[1] and len(sys.argv) < 3; L[i].append(a); w[i] += SH[a] - have(a)
 for i, l in enumerate(L):
     if l: P.append(subprocess.Popen(f'python3 scripts/film/{F}.py {UP} 60 7 {",".join(l)} 1', shell=True, stdout=open(f'{UP}/w{i}.log', 'a'), stderr=subprocess.STDOUT))
 k = 0
