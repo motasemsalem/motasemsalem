@@ -19,6 +19,19 @@ def leafy(t):
         h = m.node_tree.nodes.new('ShaderNodeHueSaturation'); h.inputs['Value'].default_value, h.inputs['Saturation'].default_value = 5.0, 1.1; m.node_tree.links.new(k[0].from_socket, h.inputs['Color']); m.node_tree.links.new(h.outputs[0], b.inputs['Base Color'])
 
 
+def limb(name, pts, r0, r1, m, parent=None, sides=20):
+    """A real-looking bough: a smooth path from the tree (offsets from its foot), thick where it leaves the trunk, thin and a little crooked at the tip."""
+    P = [Vector((TX + x, TY + y, z)) for x, y, z in pts]; P = [P[0] * 2 - P[1]] + P + [P[-1] * 2 - P[-2]]; C = []
+    for a, b, c, d in zip(P, P[1:], P[2:], P[3:]):
+        C += [.5 * (2 * b + (c - a) * s + (2 * a - 5 * b + 4 * c - d) * s * s + (3 * b - a - 3 * c + d) * s ** 3) for s in (i / 14 for i in range(14))]
+    C.append(P[-2]); q = sweep(name, [tuple(p) for p in C], 1, m, sides=sides, parent=parent); n = len(C)
+    for i, p in enumerate(C):
+        u = i / (n - 1); r = (r0 + (r1 - r0) * u ** .6) * (1 + .07 * math.sin(i * .9) + .05 * math.sin(i * 2.3))
+        for j in range(sides):
+            v = q.data.vertices[i * sides + j]; w = Vector(C[i]); v.co = w + (v.co - w) * r * (1 + .05 * math.sin(j * 1.9 + i * .35) + .03 * math.sin(j * 3.1 - i * .6))
+    return q
+
+
 class Garden(Pool):
     def steelwork(self): pass
     def shell(self): pass
@@ -62,7 +75,7 @@ class Garden(Pool):
         g = self.can = empty('can'); cm = mat('canm', '#c8442f', .3, .2, coat=.5); lathe('cb', [(.001, 0), (.11, 0), (.12, .02), (.115, .22), (.10, .24), (.001, .24)], cm, g, 40); sweep('cs', [(.10, 0, .05), (.22, 0, .16), (.34, 0, .30)], .016, cm, sides=14, parent=g); q = lathe('cr', [(.001, 0), (.045, 0), (.02, -.05), (.001, -.05)], cm, g, 24); q.location = (.355, 0, .315); q.rotation_euler.y = .85; sweep('ch', arc([(-.09, 0, .20), (-.20, 0, .26), (-.16, 0, .08), (-.11, 0, .06)], .05), .009, cm, sides=10, parent=g)
         self.sun2 = light('sw2', 'AREA', (5.3, -8.6, 2.2), (TX - .5, TY - 1.1, .9), 0, 1.6, '#fff0d8'); dm = mat('drop', '#eaf6fb', .05); self.dr2 = [ball('dr', .011, (0, 0, -50), dm, None, (1, 1, 1.8), 8) for _ in range(60)]
         # the swing on its bough
-        g = self.swg = empty('swg', None, (TX - .55, TY - 1.35, 2.75)); rp = bumpy(mat('rope', '#c9ae82', .9), 260, .5, .001); wd = pbr('teak', 'red_oak_veneer', .9, value=.9, rough=.55); [sweep('rp', [(s * .24, 0, 0), (s * .24, 0, -2.18)], .010, rp, sides=10, parent=g) for s in (-1, 1)]; slab('sw', (-.32, -.12, -2.21), (.32, .12, -2.17), wd, .010, g); self.bgh = sweep('bgh', arc([(TX - .08, TY + .02, 1.40), (TX + .04, TY - .65, 2.30), (TX - .08, TY - 1.27, 2.74), (TX - 1.15, TY - 1.43, 2.80)], .22, 8), .042, bumpy(mat('bark', '#4d3a2d', .9), 40, 1, .012), sides=18); ball('bgt', .042, (TX - 1.15, TY - 1.43, 2.80), self.bgh.data.materials[0], self.bgh, (1, 1, 1), 16); self.fu = []
+        g = self.swg = empty('swg', None, (TX - .55, TY - 1.35, 2.75)); rp = bumpy(mat('rope', '#c9ae82', .9), 260, .5, .001); wd = pbr('teak', 'red_oak_veneer', .9, value=.9, rough=.55); [sweep('rp', [(s * .24, 0, 0), (s * .24, 0, -2.18)], .010, rp, sides=10, parent=g) for s in (-1, 1)]; slab('sw', (-.32, -.12, -2.21), (.32, .12, -2.17), wd, .010, g); self.bgh = limb('bgh', [(.50, -.92, 1.86), (.40, -1.02, 2.18), (.20, -1.13, 2.48), (-.12, -1.25, 2.67), (-.55, -1.36, 2.77), (-1.0, -1.44, 2.83), (-1.45, -1.60, 2.98), (-1.85, -1.66, 3.22)], .105, .018, bk := bumpy(speckled('bark', '#6a4a33', '#3c2a1e', '#8a6a4c', 34, .95, .1, .9, .02), 45, 1, .012)); [limb('bgt', q, a, .007, bk, self.bgh) for a, q in ((.032, [(-.98, -1.43, 2.83), (-1.18, -1.60, 2.98), (-1.30, -1.82, 3.24)]), (.028, [(-1.30, -1.54, 2.92), (-1.55, -1.42, 2.96), (-1.85, -1.30, 3.06)]), (.030, [(.02, -1.20, 2.61), (-.05, -1.38, 2.86), (-.20, -1.52, 3.16)]))]; self.fu = []
         g = empty('bnc'); [slab('b', (-.75, -.20 + k * .10, .42), (.75, -.12 + k * .10, .455), wd, .006, g) for k in range(5)]; [slab('bl', (s * .6 - .03, -.18, 0), (s * .6 + .03, .26, .42), self.black, .004, g) for s in (-1, 1)]; [slab('bb', (-.75, .27 + .02 * k, .56 + k * .12), (.75, .295 + .02 * k, .64 + k * .12), wd, .006, g) for k in range(3)]; g.location = (2.9, B1 - .75, .0); self.fu.append((g, Vector((0, 0, .8))))
         em = self.gl2 = mat('blb', '#ffdca8', .4); q = em.node_tree.nodes['Principled BSDF']; q.inputs['Emission Color'].default_value = (1, .58, .24, 1); self.glk = q.inputs['Emission Strength']; self.lg, self.bol = [], []
         for a_, b_ in (PATH[1], PATH[4], PATH[7]):
