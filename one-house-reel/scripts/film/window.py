@@ -48,7 +48,8 @@ class Window(Inside):
             pr.append(o)
         pts = [(x, Z1 - G / 2) for x in np.arange(X0 + .01, X1, .016)] + [(X1 - G / 2, z) for z in np.arange(Z1 - .01, Z0, -.016)] + [(x, Z0 + G / 2) for x in np.arange(X1 - .01, X0, -.016)] + [(X0 + G / 2, z) for z in np.arange(Z0 + .01, Z1, .016)]
         for x, z in pts: o = copy(r.choice(pr), (float(x), FY0 + r.uniform(-.012, .002), float(z)), (r.random() * 6,) * 3); self.fm.append((o, r.uniform(.85, 1.35)))
-        self.rv = [slab('rv', lo, hi, self.plas, 0) for lo, hi in (((X0 - .002, Y1 - .001, Z0), (X0 + G + .002, FY0 + .004, Z1)), ((X1 - G - .002, Y1 - .001, Z0), (X1 + .002, FY0 + .004, Z1)), ((X0, Y1 - .001, Z1 - G - .002), (X1, FY0 + .004, Z1 + .002)))]
+        self.rv = [slab('rv', lo, hi, self.plas, 0) for lo, hi in (((X0 - .002, Y1 - .020, Z0), (X0 + G + .006, FY0 + .004, Z1)), ((X1 - G - .006, Y1 - .020, Z0), (X1 + .002, FY0 + .004, Z1)), ((X0, Y1 - .020, Z1 - G - .006), (X1, FY0 + .004, Z1 + .002)))]
+        self.rvp = mat('rvp', '#e6ddce', .8)
         self.fp = pts; g = self.gun = empty('gun'); lathe('can', [(.001, 0), (.032, 0), (.032, .20), (.015, .225), (.001, .225)], mat('can', '#e8641f', .3, .3), g, 36); sweep('nz', [(0, 0, -.02), (0, 0, -.16)], .004, self.yel, sides=10, parent=g); slab('gr', (-.014, -.09, -.045), (.014, .02, -.005), self.black, .006, g); g.rotation_euler = (1.15, 0, 0)
 
     def sill(self):
@@ -68,10 +69,10 @@ class Window(Inside):
 
     def seal(self):
         """A bead of silicone where frame meets wall and sill."""
-        si = mat('sili', '#f3f2ee', .22, coat=.4); a, b, c, d = self.fr; y = FY0 - .001; t = .0145; self.sb = []; P_ = [(X1 - t, Z0 + .026), (X1 - t, Z1 - t), (X0 + t, Z1 - t), (X0 + t, Z0 + .026), (X1 - t, Z0 + .026)]
+        si = mat('sili', '#f3f2ee', .22, coat=.4); a, b, c, d = self.fr; y = FY0 - .002; t = .0255; self.sb = []; P_ = [(X1 - t, Z0 + .026), (X1 - t, Z1 - t), (X0 + t, Z1 - t), (X0 + t, Z0 + .026), (X1 - t, Z0 + .026)]
         for p, q in zip(P_, P_[1:]):
             n = 24
-            for i in range(n): u, v = i / n, (i + 1.02) / n; self.sb.append(sweep('sb', [(p[0] + (q[0] - p[0]) * u, y, p[1] + (q[1] - p[1]) * u), (p[0] + (q[0] - p[0]) * v, y, p[1] + (q[1] - p[1]) * v)], .0052, si, sides=10))
+            for i in range(n): u, v = i / n, (i + 1.02) / n; self.sb.append(sweep('sb', [(p[0] + (q[0] - p[0]) * u, y, p[1] + (q[1] - p[1]) * u), (p[0] + (q[0] - p[0]) * v, y, p[1] + (q[1] - p[1]) * v)], (.0065), si, sides=10))
         g = self.sg = empty('sg'); sweep('t', [(0, 0, .05), (0, 0, .27)], .024, mat('tube', '#f1efe9', .4), sides=24, parent=g); lathe('tn', [(.003, 0), (.012, .05), (.024, .052)], self.yel, g, 20); sweep('rd', [(0, 0, .27), (0, 0, .42)], .004, self.galv, sides=8, parent=g); slab('gh', (-.012, -.10, .26), (.012, .03, .29), mat('drl', '#2f7fa8', .4), .005, g); g.rotation_euler = (1.0, .25, 0)
 
     def room_(self):
@@ -91,7 +92,7 @@ class Window(Inside):
             q = self.grp['screw']; i = min(len(q) - 1, int(s * len(q))); o = q[i]; at = Vector(o['at'] if 'at' in o else o.location); d = Vector((1 if at.x < -.5 else -1 if at.x > .5 else 0, 0, 0 if abs(at.x) > .5 else 1)); self.dr.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); self.dr.location = at + d * (.135 + .1 * abs(math.sin(s * len(q) * math.pi)) ** 4)
         f = g.get('foam', 0); n = len(self.fm)
         for i, (o, r) in enumerate(self.fm): t = min(1, max(0, (f * 1.15 * n - i) / (.15 * n))); o.hide_render = t <= 0 or g.get('sash', 0) > 0; k = r * (.45 + .75 * ease(t)) * (1 if g.get('plas', 0) < 1 else 1); o.scale = (k, k * (1 if g.get('trim', 0) <= 0 else .5), k)
-        show(self.rv, g.get('plas', 0) >= 1)
+        show(self.rv, self.k['plas'].default_value >= 1); m = self.rvp if self.k['paint'].default_value >= 1 else self.plas; [o.data.materials.__setitem__(0, m) for o in self.rv]
         show(tree(self.gun), 0 < f < .87)
         if 0 < f < .87: x, z = self.fp[min(n - 1, int(f * 1.15 * n))]; self.gun.location = (float(x), FY0 - .155, float(z) + .075)
         h = g.get('sash', 0)
@@ -121,7 +122,7 @@ def s_frame(s, u, n): v = u / n; s.put(junk=1, tape=1, frame=min(1, .05 + v / .3
 def s_foam(s, u, n): s.put(junk=1, tape=1, frame=1, screw=1, foam=min(1, .10 + u / (n * 1.05))); s.pan(u, n, (-.1, .35, 1.75), (.30, .45, 1.55), (.15, 1.75, 2.0), (.75, 1.75, 1.75), 28, (.5, Y1, 1.9), 5)
 def s_plas(s, u, n): v = u / n; s.put(tape=1, frame=1, screw=1, foam=1, trim=1, plas=min(1, .05 + v / .52), sill=min(1, max(0, (v - .56) / .30))); s.pan(u, n, (-.9, -.7, 1.6), (-.55, -.25, 1.42), (.2, 1.7, 1.5), (.1, 1.7, 1.0), 24, (0, Y1, 1.1), 6)
 def s_sash(s, u, n): s.put(**upto(6), trim=1, sash=min(1, .03 + u / (n - .5))); s.pan(u, n, (.8, -.75, 1.5), (.4, -.85, 1.48), (-.1, 1.7, 1.48), (0, 1.7, 1.48), 24, (0, Y1, 1.4), 6)
-def s_seal(s, u, n): v = u / n; s.put(**upto(7), seal=min(1, .16 + v / .62), net=min(1, max(0, (v - .62) / .28)), open_=inout((v - .5) / .15)); s.pan(u, n, (.35, .50, 1.35), (-.35, -.45, 1.45), (.85, 1.75, 1.25), (-.3, 1.75, 1.5), 27, (0, Y1, 1.3), 5)
+def s_seal(s, u, n): v = u / n; s.put(**upto(7), seal=min(1, .02 + v / .66), net=min(1, max(0, (v - .62) / .28)), open_=inout((v - .5) / .15)); s.pan(u, n, (.45, -.05, 1.42), (-.30, -.60, 1.48), (.45, 1.75, 1.50), (-.05, 1.75, 1.50), 23, (0, Y1, 1.3), 5)
 def s_end(s, u, n): q = inout((u - 1.3) / 1.2); s.put(**{**DONE, 'furn': min(1, .05 + u / 1.4)}, on=q, night=.55 * q, open_=.75 * inout((u - .8) / 1.2)); s.pan(u, n, (.55, -.7, 1.30), (.10, -2.0, 1.38), (.15, 1.7, 1.2), (0, 1.7, 1.30), 23)
 
 
