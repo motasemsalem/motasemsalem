@@ -7,7 +7,7 @@ import { Logo } from "./ReelParts";
 // The step-by-step films: close, detailed shots from scripts/film, one spoken line and one small label each. Sound from scripts/film/reel_sound.py. 24 fps.
 type Tag = { text: string; y: number; x: number; to?: number; at?: number; red?: boolean };  // names a thing in the picture; x slides to "to" with the camera
 type Shot = { id: string; len: number; name?: string; tags?: Tag[] };
-type Film = { dir: string; hook: string[]; end: string[]; shots: Shot[]; clue?: [string, number]; endTop?: number };  // endTop: where the last title sits, if not at the top; clue: the shot and frame where a step was left out on purpose
+type Film = { dir: string; hook: string[]; end: string[]; shots: Shot[]; clue?: [string, number]; hookTop?: number; endTop?: number };  // hookTop, endTop: where the first and last titles sit, if not at the top; clue: the shot and frame where a step was left out on purpose
 
 export const FILMS = {
   "stairs": {
@@ -79,7 +79,7 @@ export const FILMS = {
     shots: [{ id: "hook", len: 110 }, { id: "raw", len: 84, name: "الحيطان والكهربا" }, { id: "paint", len: 92, name: "الدهان والأرضية" }, { id: "baby", len: 98, name: "أول سنة" }, { id: "mark", len: 72, name: "أول علامة" }, { id: "four", len: 92, name: "أربع سنين" }, { id: "nine", len: 92, name: "تسع سنين" }, { id: "teen", len: 92, name: "سبعتاشر سنة" }, { id: "end", len: 112 }],
   },
   "ac": {
-    dir: "ac", clue: ["cu", 30], hook: ["ساقعة.. منين؟", "بص فوق السقف"], end: ["أحسن شغل", "محدّش بياخد باله منه"],
+    dir: "ac", clue: ["cu", 30], hook: ["ساقعة.. منين؟", "بص فوق السقف"], end: ["أحسن شغل", "محدّش بياخد باله منه"], hookTop: 820, endTop: 800,
     shots: [{ id: "hook", len: 110 }, { id: "unit", len: 96, name: "المكنة تتعلّق" }, { id: "cu", len: 92, name: "مواسير النحاس" }, { id: "duct", len: 90, name: "مجاري الهوا" }, { id: "lid", len: 88, name: "السقف يقفل" }, { id: "grille", len: 84, name: "خط الهوا" }, { id: "live", len: 84, name: "الأوضة" }, { id: "end", len: 110 }],
   },
   "lobby": {
@@ -202,7 +202,7 @@ const Quiz: React.FC<{ film: Film }> = ({ film: { dir, shots, clue } }) => {
 };
 
 export const Steps: React.FC<{ film: FilmId; score: boolean }> = ({ film, score }) => {
-  const { dir, hook, end, shots, clue, endTop }: Film = FILMS[film];
+  const { dir, hook, end, shots, clue, hookTop, endTop }: Film = FILMS[film];
   let at = 0, n = 0, last = "";
   return (
     <AbsoluteFill style={{ background: BRAND.navy }}>
@@ -212,7 +212,7 @@ export const Steps: React.FC<{ film: FilmId; score: boolean }> = ({ film, score 
         return (
           <Sequence key={s.id} from={from} durationInFrames={s.len} layout="none">
             <Video src={staticFile(`reels/${dir}/${s.id}.mp4`)} muted style={{ width: 1080, height: 1920 }} />
-            {s.id === "hook" ? <Title lines={hook} from={-1} /> : null}
+            {s.id === "hook" ? <Title lines={hook} from={-1} top={hookTop} /> : null}
             {s.id === "hook" && clue ? <Ask text="في خطوة ناقصة.. هتلاقيها؟" from={46} size={54} top={1430} /> : null}
             {s.id === "end" ? <Title lines={end} from={4} top={endTop} /> : null}
             {s.name ? <Name n={n} text={s.name} /> : null}
