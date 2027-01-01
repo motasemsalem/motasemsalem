@@ -43,6 +43,8 @@ class Lobby(Inside):
         for i in range(n): self.add('flute', copy(o, (W - .038, Y0 + L * (i + .5), 0)), (0, 0, 1.4))
 
     def lift(self):
+        a, b, k = Y1 + .125, Y1 + 1.62, mat('shw', '#6f6a63', .95); [slab('sh', lo, hi, k, 0) for lo, hi in (((-.95, b, UP - 1.2), (.95, b + .1, 5)), ((-.95, a, UP - 1.2), (-.80, b, 5)), ((.80, a, UP - 1.2), (.95, b, 5)))]; slab('sh', (-.95, a, UP - 1.3), (.95, b, UP - 1.2), self.conc, 0); slab('sh', (-.95, a, 5), (.95, b + .1, 5.1), self.conc, 0)      # the shaft is there from the start: nothing of the street shows through it
+        [slab('rl', (x - .02, b - .09, UP - 1.2), (x + .02, b - .01, 5), self.galv, .002) for x in (-.34, .34)]; [slab('rb', (-.45, b - .012, z), (.45, b, z + .05), self.galv, .002) for z in (UP + .35, UP + 1.55)]; self.shl = light('shl', 'AREA', (0, Y1 + .55, 4.6), (0, Y1 + 1.0, 0), 7, .5, '#ffe2b8')
         g = empty('lf'); s = self.inox; y = Y1 - .075
         for lo, hi in (((-LX - .10, y, UP), (-LX, Y1 + .02, LZ + .10)), ((LX, y, UP), (LX + .10, Y1 + .02, LZ + .10)), ((-LX + .001, y, LZ), (LX - .001, Y1 + .02, LZ + .10))): slab('fr', lo, hi, self.br, .003, g)
         for lo, hi, m in (((-.62, Y1 + .06, UP - .04), (.62, Y1 + 1.35, UP), self.dark), ((-.62, Y1 + 1.33, UP), (.62, Y1 + 1.36, 2.9), s), ((-.64, Y1 + .06, UP), (-.61, Y1 + 1.36, 2.9), self.wal), ((.61, Y1 + .06, UP), (.64, Y1 + 1.36, 2.9), self.wal), ((-.62, Y1 + .06, 2.72), (.62, Y1 + 1.36, 2.76), self.wht_())): slab('cb', lo, hi, m, 0, g)
@@ -86,6 +88,7 @@ class Lobby(Inside):
         self.add('entry', g, (0, -.5, 0))
 
     def extra(self, on, night, g):
+        self.fill.data.energy *= g.get('bright', 1); self.shl.data.energy = 7 * (g.get('lift', 0) <= 0)
         q = g.get('door', 0); self.btk.default_value = 5 * g.get('call', on)
         if g.get('lift', 0) >= 1:
             for s, o in self.dr: o.location.x = o['x'] + s * (LX - .02) * q
@@ -104,7 +107,7 @@ def s_hook(s, u, n):
         for m in names.split('+'): k[m] = min(1, max(0, (p - t) / d))
         t += d
     q = inout((p - t + .1) / .5); s.put(**fix(k), junk=k['tile2'] < .1, on=q, night=.75 * q, u=u); s.pan(u, n, (.25, -3.7, 1.55), (.0, -4.1, 1.55), (0, 3, 1.45), (0, 3, 1.55), 21, (0, 1, 1), 9)
-def s_bare(s, u, n): s.put(junk=1, pipes=min(1, .1 + u / (n * .8)), u=u); s.pan(u, n, (-1.0, -1.6, 1.5), (-.5, -1.3, 1.45), (.3, 3, .95), (.1, 3, 1.05), 22)
+def s_bare(s, u, n): s.put(junk=1, pipes=min(1, .1 + u / (n * .8)), bright=2.4, u=u); s.pan(u, n, (-1.0, -1.6, 1.5), (-.5, -1.3, 1.45), (.3, 3, .95), (.1, 3, 1.05), 22)
 def s_steps(s, u, n): v = u / n; s.put(pipes=1, plas=1, tile=min(1, .1 + v / .45), steps=min(1, max(0, (v - .22) / .6)), u=u); s.pan(u, n, (1.1, -1.5, 1.45), (.6, -1.1, 1.3), (-.2, 2.2, .35), (-.1, 2.4, .40), 23)
 def s_walls(s, u, n): v = u / n; s.put(pipes=1, plas=1, tile=1, steps=1, stone=min(1, .08 + v / .5), flute=min(1, max(0, (v - .4) / .45)), u=u); s.pan(u, n, (.7, -1.9, 1.5), (-.4, -1.8, 1.5), (-.7, 2.6, 1.6), (.5, 2.6, 1.6), 21)
 def s_lift(s, u, n): v = u / n; s.put(**{**upto(7), 'lift': min(1, .1 + v / .34)}, on=inout((v - .25) / .2) * .9, night=.4, door=inout((v - .5) / .34), call=1 if v > .42 else 0, u=u); s.pan(u, n, (.75, 1.6, 1.85), (.35, 1.9, 1.75), (.05, Y1, 1.70), (.0, Y1, 1.62), 26)
