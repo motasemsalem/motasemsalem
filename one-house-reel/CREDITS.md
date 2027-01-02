@@ -162,3 +162,7 @@ Poster frames of [Pexels](https://www.pexels.com/) videos, under the [Pexels Lic
 ## Posts from 8 January (`public/post-photos/n-*.jpg`)
 
 [Pexels](https://www.pexels.com/) photos, under the [Pexels License](https://www.pexels.com/license/): `n-col-crew` [24889953](https://www.pexels.com/photo/24889953/), `n-col-bars` [37733208](https://www.pexels.com/photo/37733208/), `n-col-cage` [29299824](https://www.pexels.com/photo/29299824/), `n-col-form` [39869453](https://www.pexels.com/photo/39869453/), `n-col-plumb` [41640873](https://www.pexels.com/photo/41640873/), `n-studs` [29301863](https://www.pexels.com/photo/29301863/), `n-boards-up` [6474313](https://www.pexels.com/photo/6474313/), `n-joint` [6474123](https://www.pexels.com/photo/6474123/), `n-ceil-sand` [6474295](https://www.pexels.com/photo/6474295/), `n-ceil-room` [6474129](https://www.pexels.com/photo/6474129/), `n-washer` [7031767](https://www.pexels.com/photo/7031767/), `n-lap` [38520003](https://www.pexels.com/photo/38520003/), `n-frame-day` [41640872](https://www.pexels.com/photo/41640872/), `n-wallpaper` [5641766](https://www.pexels.com/photo/5641766/).
+
+## «أبو الهول مناخيره اتكسرت إزاي؟» (`scripts/film/sphinx.py`)
+
+3D models under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for the film (joined, rescaled, recoloured, the nose cut): "Crystal Palace Sphinx" by artfletch and "Plateau de Gizeh" by pierre391, both on Sketchfab, taken from [Objaverse](https://huggingface.co/datasets/allenai/objaverse). Credited in the post too. Voice and score: ElevenLabs.

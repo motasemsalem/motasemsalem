@@ -1876,6 +1876,23 @@ https://onehouse-eg.web.app/design
 #ون_هاوس #كهرباء #تأسيس_كهرباء #تشطيبات""",
     },
     {
+        "id": "reel-sphinx",
+        "file": "renders/reels/sphinx.mp4",
+        "video": True,
+        "caption": """تعرف أبو الهول مناخيره اتكسرت إزاي؟ 👃💥
+اشترى وحدة حمّام جاهزة مش على مقاسه.. وفتح بابها 🤦‍♂️
+
+إنت بقى اكتب مقاس حمّامك، واختار الشكل واللون، وشوف وحدتك قدامك قبل ما تتعمل:
+https://onehouse-eg.web.app/studio/unit
+
+منشن حد فتح باب وخبط في حاجة 😂
+
+الحكاية هزار طبعًا 😄
+3D: Crystal Palace Sphinx (artfletch) + Plateau de Gizeh (pierre391), CC BY 4.0
+
+#ون_هاوس #وحدات_حمام #ابو_الهول #حمامات""",
+    },
+    {
         "id": "reel-garden",
         "file": "renders/reels/garden.mp4",
         "video": True,

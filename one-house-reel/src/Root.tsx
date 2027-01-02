@@ -27,6 +27,7 @@ import { DESIGN_FRAMES, DesignUnit } from "./motion/DesignUnit";
 import { GUIDE_FRAMES, StudioGuide } from "./motion/StudioGuide";
 import { StudioReel, studioFrames } from "./motion/StudioReel";
 import { SAME_FRAMES, SameHouse } from "./motion/SameHouse";
+import { SPHINX_FRAMES, SphinxStory } from "./motion/SphinxStory";
 import { filmFrames, Steps } from "./motion/Steps";
 import { SMALL_ROOM_FRAMES, SmallRoom } from "./motion/SmallRoom";
 import { BEHIND_WALL_FRAMES, BehindWall } from "./motion/BehindWall";
@@ -50,6 +51,7 @@ export const RemotionRoot: React.FC = () => {
       {(["kitchen", "wardrobe", "home"] as const).map((n) => <Composition key={n} id={`Studio-${n}`} component={StudioReel} durationInFrames={studioFrames(n)} fps={24} width={1080} height={1920} defaultProps={{ film: n, sound: false }} />)}
       <Composition id="StudioGuide" component={StudioGuide} durationInFrames={GUIDE_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ sound: false }} />
       <Composition id="SameHouse" component={SameHouse} durationInFrames={SAME_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ fx: false, track: false }} />
+      <Composition id="SphinxStory" component={SphinxStory} durationInFrames={SPHINX_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ score: true }} />
       <Composition id="OneRoom" component={Steps} durationInFrames={filmFrames("one-room")} fps={24} width={1080} height={1920} defaultProps={{ film: "one-room" as const, score: true }} />
       <Composition id="Stairs" component={Steps} durationInFrames={filmFrames("stairs")} fps={24} width={1080} height={1920} defaultProps={{ film: "stairs" as const, score: true }} />
       <Composition id="Tank" component={Steps} durationInFrames={filmFrames("tank")} fps={24} width={1080} height={1920} defaultProps={{ film: "tank" as const, score: true }} />
