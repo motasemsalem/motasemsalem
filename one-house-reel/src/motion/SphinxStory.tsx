@@ -78,7 +78,7 @@ const Chat: React.FC = () => {
         <div><div style={{ fontSize: 50, fontWeight: 800, color: BRAND.navy, lineHeight: 1.3 }}>ون هاوس</div><div style={{ fontSize: 34, fontWeight: 500, color: "#7b8797" }}>استوديو الوحدات</div></div>
       </div>
       <div style={{ position: "absolute", left: 34, right: 34, top: 250, display: "flex", alignItems: "flex-end", gap: 18, opacity: Math.min(1, m * 2), transform: `scale(${0.6 + 0.4 * m})`, transformOrigin: "0% 100%" }}>
-        <div style={{ width: 170, height: 170, flex: "none", borderRadius: 90, overflow: "hidden", position: "relative", background: "#9fc0ea", border: "6px solid white", boxShadow: "0 8px 26px rgba(6,36,72,.25)" }}><Img src={r3("still.png")} style={{ position: "absolute", width: 330, left: -84, top: -138 }} /></div>
+        <div style={{ width: 170, height: 170, flex: "none", borderRadius: 90, overflow: "hidden", position: "relative", background: "#9fc0ea", border: "6px solid white", boxShadow: "0 8px 26px rgba(6,36,72,.25)" }}><Img src={r3("still.png")} style={{ position: "absolute", width: 330, left: -86, top: -188 }} /></div>
         <div dir="rtl" style={{ background: "#e9edf3", color: BRAND.navy, borderRadius: "44px 44px 44px 10px", padding: "30px 36px 36px", fontSize: 50, fontWeight: 700, whiteSpace: "nowrap" }}>عاوز وحدة على مقاسي</div>
       </div>
       <div style={{ position: "absolute", left: 44, right: 44, top: 520, display: "flex", justifyContent: "flex-end", opacity: Math.min(1, a * 2), transform: `scale(${0.6 + 0.4 * a})`, transformOrigin: "100% 100%" }}>
@@ -110,10 +110,10 @@ const Wipe: React.FC<{ at: number }> = ({ at }) => {  // the red sheet that arri
 
 // ---------- the invitation ----------
 const Cta: React.FC = () => {
-  const f = useCurrentFrame(), l = ramp(f, 0, 9, backOut), t = ramp(f, 3, 12, backOut), b = ramp(f, 14, 23, backOut), s = ramp(f, 6, 20, backOut), c = ramp(f, 26, 40, easeInOut), press = Math.exp(-Math.abs(f - 43) / 2.2), ring = (f - 43) / 14;
+  const f = useCurrentFrame() + 4, l = ramp(f, 0, 9, backOut), t = ramp(f, 3, 12, backOut), b = ramp(f, 14, 23, backOut), s = ramp(f, 6, 20, backOut), c = ramp(f, 30, 44, easeInOut), press = Math.exp(-Math.abs(f - 47) / 2.2), ring = (f - 47) / 14;
   return (
     <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 30%, #ffffff, #e3e9f1)", fontFamily: headingFont }}>
-      <Img src={r3("still.png")} style={{ position: "absolute", width: 1000, left: 50, top: 905 + (1 - s) * 1100 + Math.sin(f / 15) * 6, transform: `rotate(${Math.sin(f / 21) * 0.8}deg)` }} />
+      <Img src={r3("still.png")} style={{ position: "absolute", width: 1000, left: 50, top: 590 + (1 - s) * 1400 + Math.sin(f / 15) * 6, transform: `rotate(${Math.sin(f / 21) * 0.8}deg)` }} />
       <div style={{ position: "absolute", top: 215, left: 0, right: 0, textAlign: "center", transform: `scale(${l})` }}><Img src={staticFile("brand/logo-color.png")} style={{ height: 190 }} /></div>
       <div dir="rtl" style={{ position: "absolute", top: 440, left: 0, right: 0, textAlign: "center", fontWeight: 900, lineHeight: 1.3, transform: `scale(${0.6 + 0.4 * t})`, opacity: Math.min(1, t * 2) }}>
         <div style={{ fontSize: 138, color: BRAND.red }}>صمّم وحدتك</div><div style={{ fontSize: 96, color: BRAND.navy }}>دلوقتي</div>
@@ -130,11 +130,11 @@ const Cta: React.FC = () => {
 export const SphinxStory: React.FC<{ score: boolean }> = ({ score }) => (
   <AbsoluteFill style={{ background: "#c9a06a" }}>
     <Sequence durationInFrames={AT.buy}><Shot id="hook" /><Say lines={["تعرف أبو الهول", "مناخيره اتكسرت", "إزاي؟"]} at={[2, 22, 44]} top={230} size={112} red={2} /></Sequence>
-    <Sequence from={AT.buy} durationInFrames={AT.bang - AT.buy}><Shot id="buy" /><Say lines={["اشترى وحدة حمام جاهزة", "مش على مقاسه!"]} at={[2, 50]} red={1} size={82} top={230} /></Sequence>
+    <Sequence from={AT.buy} durationInFrames={AT.bang - AT.buy}><Shot id="buy" /><Say lines={["اشترى وحدة حمام جاهزة", "مش على مقاسه!"]} at={[2, 50]} red={1} size={74} top={230} /></Sequence>
     <Sequence from={AT.bang} durationInFrames={AT.sad - AT.bang}><Bang /></Sequence>
     <Sequence from={AT.sad} durationInFrames={AT.mg - AT.sad}><Shot id="sad" /><Say lines={["ومن يومها", "وهو قاعد ساكت."]} at={[4, 29]} top={215} /></Sequence>
     <Sequence from={AT.mg} durationInFrames={AT.fit - AT.mg}><Motion /></Sequence>
-    <Sequence from={AT.fit} durationInFrames={AT.near - AT.fit}><Shot id="fit" /><Say lines={["واتعملت له", "على مقاسه بالظبط"]} at={[2, 20]} top={190} size={88} red={1} /></Sequence>
+    <Sequence from={AT.fit} durationInFrames={AT.near - AT.fit}><Shot id="fit" /><Say lines={["واتعملت له", "على مقاسه بالظبط"]} at={[2, 20]} top={135} size={84} red={1} /></Sequence>
     <Sequence from={AT.near} durationInFrames={AT.cta - AT.near}><Shot id="near" /><Say lines={["إنت بقى مش لازم", "تخسر مناخيرك!"]} at={[3, 32]} top={195} red={1} /></Sequence>
     <Wipe at={AT.mg} />
     <Sequence from={AT.cta}><Cta /></Sequence>
